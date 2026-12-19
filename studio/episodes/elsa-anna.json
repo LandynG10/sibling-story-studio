@@ -1,0 +1,82 @@
+{
+  "id": "elsa-anna",
+  "title": "What If Elsa and Anna Were Your Sisters?",
+  "guest": "Elsa and Anna",
+  "continuity": "Original fictional alternate universe based on the general Frozen premise; lore reference https://movies.disney.com/frozen/; rights review pending.",
+  "status": "first_draft",
+  "target_seconds": 315,
+  "rights_status": "pending_review",
+  "voice": "studio-narrator-v1 (Muse or approved external WAV)",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "cookie",
+      "camera": "close on bottle frozen solid then two sisters reacting",
+      "action": "Baby reaches for milk; ice forms on bottle; Anna tries warm blanket.",
+      "mood": "comedy to emotional payoff",
+      "narration": "You're one year old, and you have two older sisters. One of them is so excited to have a brother that she has planned eighteen birthday parties in advance. The other accidentally turns your bottle into a popsicle. You live in Arendelle. Your sisters are Elsa and Anna. You don't understand royal politics, but you do understand that lunch is currently frozen solid. Anna attempts to solve the problem by wrapping you both in a blanket. Elsa fixes it. Then Anna asks if you want to build something out of snow. You are one. You barely know how to sit up."
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "calendar",
+      "camera": "royal bedroom wide, insert thermostat drawing",
+      "action": "Boy draws sun on sign, Elsa cools room, Anna arrives with army of blankets.",
+      "mood": "comedy to emotional payoff",
+      "narration": "At four, you develop a complicated relationship with temperature. The castle has beautiful rooms, beautiful windows, and exactly one normal corner where your feet aren't cold. You draw a sun on a piece of paper and hang it above your bed. It is an official request for summer. Elsa respects the request. Anna sees the drawing and invites the entire household to celebrate your artwork. Olaf arrives. He has several questions about whether the sun is actually your friend. You explain that you just want to take your socks off. Olaf thinks this sounds like a dangerous lifestyle choice. He doesn't even have feet that work like yours."
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "camera": "school project close-up, courtyard wide, reaction inserts",
+      "action": "Boy draws weather chart; Anna recruits helpers; Elsa makes a miniature ice model.",
+      "mood": "comedy to emotional payoff",
+      "narration": "At eight, your school asks everyone to build a model of their hometown. You make a little paper castle. It is perfectly fine. Anna sees it and decides it would be more realistic if it had people, so she brings in enough figurines to populate a small country. Elsa sees Anna struggling with the lake and makes a beautiful miniature ice sculpture. Your teacher asks you to explain how you made it. You pause. You made the one crooked paper roof. The rest is a collaboration between royalty, magic, and enthusiasm. You receive an excellent grade. In your next project, you specifically request that nobody improve it. They improve your sign that says nobody improve it."
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "camera": "market tracking then two-shot on bench",
+      "action": "Boy buys treats alone, sisters appear separately and accidentally plan same surprise.",
+      "mood": "comedy to emotional payoff",
+      "narration": "At twelve, you are desperate to go to the market by yourself. Anna says yes, then asks what time you're going, what stall you're visiting, and whether you want someone to walk with you. Elsa says she understands the need for privacy. You make it to the market. Anna is at the pastry stall buying you a surprise. Elsa is at the stationery stall buying a surprise of her own. Olaf is sitting next to Sven loudly explaining that everybody is keeping a secret from you. You decide being royal is just having every member of your family in every direction at once. You go home with three pastries, a notebook, and zero privacy."
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "clipboard",
+      "camera": "winter festival prep, fast cuts, close on teen stepping back",
+      "action": "Sisters discuss event, boy juggles lists, puts clipboard down.",
+      "mood": "comedy to emotional payoff",
+      "narration": "At sixteen, the kingdom is preparing for a winter festival. Anna wants everybody together. Elsa wants to make sure everything is safe and manageable. Both come to you with suggestions. You make a list, then a second list, then a list for the lists. Kristoff asks if you'd like a quiet afternoon away from the castle. You almost cry. You realize you've become the family's unpaid mediator. When the sisters start debating the seating arrangement, you tell them you love them, but you need them to talk to each other. You can't solve every weather problem or every social problem. Anna looks surprised. Elsa puts her list down. The courtyard stays at a perfectly reasonable temperature."
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "card",
+      "camera": "warm dining room wide, sun drawing insert",
+      "action": "Adult hangs childhood sun drawing; sisters set independent tasks; Olaf observes.",
+      "mood": "comedy to emotional payoff",
+      "narration": "At twenty-one, you return to Arendelle for your birthday. You've requested one thing: a normal breakfast. Anna has a guest list. Elsa has a menu. You see where this is going. But this time, Anna asks who you actually want there. Elsa asks whether you'd prefer warm or cold food. You take your childhood sun drawing out of a drawer and hang it over the table. Anna laughs because she remembers the socks. Elsa smiles because she remembers the bottle. Olaf asks whether the sun is still accepting applications for friendship. You tell him absolutely. Just from a safe distance."
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "cookie",
+      "camera": "close on cereal bowl then pullback to family",
+      "action": "Boy eats cereal; Elsa chills orange juice only; Anna passes pastries; Olaf leans in.",
+      "mood": "comedy to emotional payoff",
+      "narration": "Your cereal is a normal temperature. Your sisters are beside you, arguing gently about which pastry is best. You realize that the best part about growing up with them wasn't living in a castle or having magical snow days. It was learning that being loved doesn't mean you have to be in charge of everyone else's happiness. You can be the brother. You can let them be the sisters. You can even eat breakfast without a royal planning committee. Then Elsa asks if you'd like an ice cube in your juice. You carefully cover the cereal bowl with your hand. Some childhood lessons never leave you. Which siblings should be next?"
+    }
+  ]
+}
