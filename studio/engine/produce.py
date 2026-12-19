@@ -76,7 +76,7 @@ def boy(d,x,ground,age,t,scale=1,pose=0):
             d.rounded_rectangle((xx-10*scale,hip,xx+10*scale,heel-9*scale),radius=5*scale,fill='#33303a',outline=INK,width=sw)
             d.rounded_rectangle((xx-14*scale,heel-15*scale,xx+18*scale,heel),radius=6*scale,fill='#f8e8c7',outline=INK,width=sw)
         d.rounded_rectangle((cx-torso_w/2,cy+r*.9,cx+torso_w/2,hip),radius=10*scale,fill=ORANGE,outline=INK,width=sw)
-        d.rounded_rectangle((cx+torso_w*.10,cy+r*1.15,cx+torso_w*.33,cy+r*1.25),radius=2,fill='#f8e8c7')
+        d.rectangle((cx+torso_w*.10,cy+r*1.15,cx+torso_w*.33,cy+r*1.25),fill='#f8e8c7')
         for side in (-1,1):
             shoulder=(cx+side*torso_w*.48,cy+r*1.12)
             hand=(cx+side*(torso_w*.78+pose*20*scale),cy+r*1.2+body*.22+side*math.sin(t*4)*8*scale-pose*20*scale)
@@ -99,20 +99,129 @@ def boy(d,x,ground,age,t,scale=1,pose=0):
         line(d,[(ex-r*.23,cy-r*.47),(ex+r*.20,cy-r*.5)],width=max(2,round(4*scale)))
     d.arc((cx+r*.05,cy+r*.18,cx+r*.62,cy+r*.50),0,120,fill=INK,width=sw)
 
-def guest(d,x,y,t,annoyed=True):
-    """Generic placeholder for guest blocking; not final or official character art."""
-    d.rounded_rectangle((x-48,y-180,x+48,y-25),radius=30,fill='#2d524d',outline=INK,width=4)
-    d.rounded_rectangle((x-43,y-70,x-9,y),radius=8,fill='#26343b',outline=INK,width=4)
-    d.rounded_rectangle((x+9,y-70,x+43,y),radius=8,fill='#26343b',outline=INK,width=4)
-    d.rounded_rectangle((x-53,y-256,x+53,y-147),radius=31,fill='#91a87c',outline=INK,width=4)
-    for dx in (-22,22):
-        d.ellipse((x+dx-15,y-221,x+dx+15,y-191),fill='#f5efce',outline=INK,width=3)
-        d.ellipse((x+dx-4,y-214,x+dx+5,y-197),fill=INK)
-        line(d,[(x+dx-15,y-232+(5 if dx<0 else 0)),(x+dx+13,y-227+(0 if dx<0 else -5))],width=5)
-    line(d,[(x-17,y-175),(x+17,y-175-(3 if annoyed else -4))],width=3)
-    reach=math.sin(t*3)*16
-    line(d,[(x-43,y-158),(x-75,y-140+reach),(x-95,y-160+reach)],width=14,fill='#2d524d')
-    d.ellipse((x-104,y-168+reach,x-86,y-150+reach),fill='#91a87c',outline=INK,width=2)
+def guest_grinch(d,x,y,t,annoyed=True):
+    """Grinch as older brother, matched to the approved ChatGPT reference:
+    humanized lanky teen, pale olive skin, long narrow face, pointed chin,
+    spiky dark green hair, heavy angled brows, half lidded eyes, small
+    downturned mouth, dark teal cable knit sweater, black pants, cream
+    sneakers. No fur, no snout, no Santa suit."""
+    skin='#b7bd7a'; sweater='#22484a'; hair='#2c3a22'
+    # legs and sneakers
+    for side in (-1,1):
+        d.rounded_rectangle((x+side*26-13,y-150,x+side*26+13,y-16),radius=7,fill='#26222a',outline=INK,width=4)
+        d.rounded_rectangle((x+side*26-22,y-20,x+side*26+24,y),radius=8,fill='#f8e8c7',outline=INK,width=4)
+    # tall thin torso, teal sweater with cable lines
+    d.rounded_rectangle((x-46,y-300,x+46,y-140),radius=22,fill=sweater,outline=INK,width=4)
+    for dx in (-26,-9,9,26):
+        line(d,[(x+dx,y-292),(x+dx-4,y-220),(x+dx,y-150)],fill='#173336',width=3)
+    # long arms, crossed when annoyed, one reaching otherwise
+    if annoyed:
+        line(d,[(x-42,y-278),(x+38,y-205)],fill=sweater,width=24)
+        line(d,[(x+42,y-278),(x-38,y-205)],fill=sweater,width=24)
+        line(d,[(x-42,y-278),(x+38,y-205)],width=3)
+        line(d,[(x+42,y-278),(x-38,y-205)],width=3)
+    else:
+        reach=math.sin(t*3)*10
+        line(d,[(x-42,y-278),(x-72,y-190+reach)],fill=sweater,width=24)
+        line(d,[(x+42,y-278),(x+78,y-250)],fill=sweater,width=24)
+        d.ellipse((x+70,y-262,x+90,y-242),fill=skin,outline=INK,width=3)
+        d.ellipse((x-82,y-202+reach,x-62,y-182+reach),fill=skin,outline=INK,width=3)
+    # long narrow face with pointed chin
+    d.polygon([(x-40,y-392),(x+40,y-392),(x+34,y-322),(x,y-296),(x-34,y-322)],fill=skin,outline=INK,width=4)
+    d.ellipse((x-50,y-360,x-34,y-330),fill=skin,outline=INK,width=3)
+    d.ellipse((x+34,y-360,x+50,y-330),fill=skin,outline=INK,width=3)
+    # spiky dark green hair
+    d.polygon([(x-44,y-376),(x-58,y-404),(x-34,y-398),(x-38,y-430),(x-14,y-406),(x-2,y-440),(x+14,y-404),(x+38,y-428),(x+34,y-398),(x+54,y-410),(x+44,y-376),(x+18,y-392),(x-20,y-392)],fill=hair,outline=INK,width=3)
+    # heavy angled brows, half lidded eyes, tired lines
+    line(d,[(x-32,y-368),(x-6,y-358)],width=7)
+    line(d,[(x+32,y-368),(x+6,y-358)],width=7)
+    for dx in (-18,18):
+        d.ellipse((x+dx-13,y-356,x+dx+13,y-332),fill='#fff6da',outline=INK,width=3)
+        d.rectangle((x+dx-13,y-358,x+dx+13,y-346),fill=skin)
+        line(d,[(x+dx-13,y-346),(x+dx+13,y-346)],width=3)
+        d.ellipse((x+dx-4,y-348,x+dx+5,y-336),fill=INK)
+        d.arc((x+dx-11,y-338,x+dx+11,y-324),20,160,fill='#7d844e',width=2)
+    # small nose, downturned mouth, no teeth
+    line(d,[(x+2,y-340),(x-3,y-326),(x+4,y-324)],width=3)
+    if annoyed:
+        d.arc((x-14,y-322,x+16,y-302),200,340,fill=INK,width=4)
+    else:
+        d.arc((x-12,y-326,x+16,y-306),20,150,fill=INK,width=4)
+
+def guest_santa(d,x,y,t,annoyed=True):
+    """Santa as older brother: red suit, white beard, hat, black belt."""
+    skin='#f2c79b'
+    for side in (-1,1):
+        d.rounded_rectangle((x+side*30-16,y-130,x+side*30+16,y-14),radius=7,fill='#8e2f26',outline=INK,width=4)
+        d.rounded_rectangle((x+side*30-24,y-18,x+side*30+26,y),radius=8,fill='#26222a',outline=INK,width=4)
+    d.rounded_rectangle((x-58,y-290,x+58,y-120),radius=26,fill='#b23a2e',outline=INK,width=4)
+    d.rectangle((x-58,y-190,x+58,y-162),fill='#26222a')
+    d.rectangle((x-16,y-188,x+16,y-164),outline='#dfba65',width=5)
+    d.rectangle((x-7,y-290,x+7,y-190),fill='#fff6ea')
+    for side in (-1,1):
+        line(d,[(x+side*52,y-268),(x+side*84,y-190)],fill='#b23a2e',width=26)
+        d.ellipse((x+side*84-11,y-202,x+side*84+11,y-180),fill=skin,outline=INK,width=3)
+    d.ellipse((x-42,y-392,x+42,y-306),fill=skin,outline=INK,width=4)
+    d.polygon([(x-44,y-348),(x+44,y-348),(x+30,y-252),(x,y-232),(x-30,y-252)],fill='#fff6ea',outline=INK,width=3)
+    d.polygon([(x-46,y-378),(x+30,y-430),(x+58,y-372),(x+34,y-360),(x-40,y-362)],fill='#b23a2e',outline=INK,width=4)
+    d.rounded_rectangle((x-48,y-382,x+48,y-360),radius=10,fill='#fff6ea',outline=INK,width=3)
+    d.ellipse((x+46,y-382,x+72,y-356),fill='#fff6ea',outline=INK,width=3)
+    for dx in (-18,18):
+        d.ellipse((x+dx-11,y-352,x+dx+11,y-332),fill='#fff',outline=INK,width=3)
+        d.ellipse((x+dx-4,y-346,x+dx+4,y-336),fill=INK)
+    d.ellipse((x-8,y-338,x+10,y-322),fill='#e59a7d',outline=INK,width=3)
+    d.ellipse((x-34,y-334,x-16,y-320),fill='#e59a7d')
+    d.ellipse((x+18,y-334,x+36,y-320),fill='#e59a7d')
+
+def guest_sisters(d,x,y,t,annoyed=True):
+    """Elsa and Anna as sisters: Elsa platinum braid ice blue gown,
+    Anna auburn braids green dress with black bodice."""
+    # Anna, right and slightly shorter
+    ax=x+58
+    d.polygon([(ax-40,y-190),(ax+40,y-190),(ax+52,y),(ax-52,y)],fill='#3f6b4f',outline=INK,width=4)
+    d.rounded_rectangle((ax-34,y-282,ax+34,y-182),radius=16,fill='#26222a',outline=INK,width=4)
+    d.ellipse((ax-36,y-378,ax+36,y-300),fill='#f6cfa8',outline=INK,width=4)
+    d.pieslice((ax-40,y-392,ax+40,y-312),180,360,fill='#a8542e',outline=INK,width=3)
+    for side in (-1,1):
+        for i in range(4):
+            d.ellipse((ax+side*38-11,y-330+i*26,ax+side*38+11,y-306+i*26),fill='#a8542e',outline=INK,width=3)
+    for dx in (-15,15):
+        d.ellipse((ax+dx-10,y-344,ax+dx+10,y-324),fill='#fff',outline=INK,width=3)
+        d.ellipse((ax+dx-4,y-338,ax+dx+4,y-328),fill='#2e6b6b')
+    d.arc((ax-12,y-326,ax+14,y-306),20,150,fill=INK,width=3)
+    # Elsa, left and taller
+    ex=x-58
+    d.polygon([(ex-42,y-210),(ex+42,y-210),(ex+58,y),(ex-58,y)],fill='#a8d4e8',outline=INK,width=4)
+    d.rounded_rectangle((ex-36,y-306,ex+36,y-200),radius=16,fill='#7fb8d8',outline=INK,width=4)
+    d.ellipse((ex-38,y-404,ex+38,y-322),fill='#f8dcc0',outline=INK,width=4)
+    d.pieslice((ex-42,y-420,ex+42,y-336),180,360,fill='#f2e3b3',outline=INK,width=3)
+    for i in range(5):
+        d.ellipse((ex+34-12,y-350+i*28,ex+34+12,y-324+i*28),fill='#f2e3b3',outline=INK,width=3)
+    for dx in (-16,16):
+        d.ellipse((ex+dx-11,y-368,ex+dx+11,y-346),fill='#fff',outline=INK,width=3)
+        d.ellipse((ex+dx-4,y-362,ex+dx+4,y-352),fill='#3a7ca8')
+    line(d,[(ex-26,y-376),(ex-6,y-380)],width=4)
+    line(d,[(ex+26,y-376),(ex+6,y-380)],width=4)
+    d.arc((ex-11,y-348,ex+13,y-330),20,150,fill='#b45a6b',width=3)
+
+def dog_max(d,x,y,t):
+    """Small shaggy brown dog with floppy ears, from the reference collage."""
+    body='#9a6b42'; dark='#6e4a2c'
+    d.ellipse((x-52,y-58,x+44,y-8),fill=body,outline=INK,width=4)
+    d.ellipse((x+22,y-96,x+86,y-34),fill=body,outline=INK,width=4)
+    d.ellipse((x+24,y-104,x+52,y-52),fill=dark,outline=INK,width=3)
+    d.ellipse((x+58,y-78,x+76,y-58),fill='#fff6da',outline=INK,width=3)
+    d.ellipse((x+64,y-72,x+73,y-62),fill=INK)
+    d.ellipse((x+78,y-62,x+92,y-48),fill=INK)
+    d.arc((x+58,y-58,x+88,y-36),20,140,fill=INK,width=3)
+    for dx in (-36,26):
+        d.rounded_rectangle((x+dx-9,y-34,x+dx+9,y),radius=6,fill=dark,outline=INK,width=3)
+    wag=math.sin(t*6)*10
+    line(d,[(x-50,y-48),(x-76,y-72+wag)],fill=dark,width=10)
+
+GUESTS={'grinch':guest_grinch,'santa':guest_santa,'elsa-anna':guest_sisters}
+def guest(d,x,y,t,annoyed=True,episode_id='grinch'):
+    GUESTS.get(episode_id,guest_grinch)(d,x,y,t,annoyed)
 
 def tree(d,x,y,lit):
     d.rectangle((x-11,y-38,x+11,y),fill='#604438')
@@ -171,7 +280,8 @@ def make_frame(ep,t,cc,cap):
     # Character staging changes every few seconds rather than one static slide.
     shot=int(dtime//4)%4
     bx=[430,360,475,385][shot]; gx=[680,670,735,650][shot]
-    guest(d,gx,438,dtime)
+    guest(d,gx,438,dtime,episode_id=ep.get('id','grinch'))
+    if ep.get('id')=='grinch': dog_max(d,150,452,dtime)
     boy(d,bx,435,a,dtime,scale=1.1,pose=shot%2)
     prop(d,cc['prop'],[560,520,610,535][shot],410)
     # Subtitle and subtle age marker; no claim of exact voice sync.
