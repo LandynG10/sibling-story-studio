@@ -1,7 +1,7 @@
 """Offline animatic and Muse handoff for Sibling Story Studio.
 Render is a blocking prototype, not final character art or lip-sync.
 """
-import argparse, json, math, pathlib, shutil, subprocess, textwrap
+import argparse, json, math, pathlib, re, shutil, subprocess, textwrap
 from PIL import Image, ImageDraw, ImageFont
 
 AGES=(1,4,8,12,16,21)
@@ -60,30 +60,54 @@ def prepare(ep,out):
 def line(d,pts,fill=INK,width=4):
     d.line(pts,fill=fill,width=width,joint='curve')
 
-def boy(d,x,ground,age,t,scale=1,pose=0):
+def boy(d,x,ground,age,t,scale=1,pose='idle',expression='happy'):
     """Reusable age-scaled stylized puppet; normalized shape geometry, original."""
     base={1:90,4:145,8:190,12:235,16:270,21:300}[age]*scale
     r=base*(.27 if age<=4 else .20 if age<=12 else .17)
     body=base-r*2
-    bob=math.sin(t*4)*3*scale
+    bob=math.sin(t*(7 if pose in ('walk','laugh','clap') else 4))*(5 if pose in ('walk','laugh') else 3)*scale
     top=ground-base+bob; cx=x; cy=top+r
     sw=max(2,round(3*scale)); torso_w=r*1.4
     heel=ground
     if age>1:
         hip=cy+r+body*.36
         for side in (-1,1):
-            xx=cx+side*torso_w*.24
+            stride=math.sin(t*7)*16*scale*side if pose=='walk' else 0
+            xx=cx+side*torso_w*.24+stride
             d.rounded_rectangle((xx-10*scale,hip,xx+10*scale,heel-9*scale),radius=5*scale,fill='#33303a',outline=INK,width=sw)
             d.rounded_rectangle((xx-14*scale,heel-15*scale,xx+18*scale,heel),radius=6*scale,fill='#f8e8c7',outline=INK,width=sw)
         d.rounded_rectangle((cx-torso_w/2,cy+r*.9,cx+torso_w/2,hip),radius=10*scale,fill=ORANGE,outline=INK,width=sw)
         d.rectangle((cx+torso_w*.10,cy+r*1.15,cx+torso_w*.33,cy+r*1.25),fill='#f8e8c7')
-        for side in (-1,1):
+        wave=math.sin(t*6)*10*scale
+        hand_targets={
+            'reach':[(-.75,-.15),(.95,-.35)], 'clap':[(.18,.55),(.42,.55)],
+            'carry':[(.15,.72),(.62,.72)], 'point':[(-.72,.72),(1.05,.18)],
+            'hide':[(.02,.08),(.58,.08)], 'present':[(-.72,.72),(.92,.48)],
+            'write':[(-.55,.72),(.58,.68)], 'laugh':[(.02,.86),(.62,.86)],
+            'toast':[(-.72,.72),(.88,-.18)], 'shrug':[(-.95,.28),(.95,.28)],
+            'wave':[(-.72,.72),(.9,-.28)], 'decorate':[(-.65,.65),(.9,-.42)],
+            'inspect':[(-.55,.68),(.68,.58)], 'sit':[(-.62,.82),(.72,.82)],
+        }
+        targets=hand_targets.get(pose)
+        for idx,side in enumerate((-1,1)):
             shoulder=(cx+side*torso_w*.48,cy+r*1.12)
-            hand=(cx+side*(torso_w*.78+pose*20*scale),cy+r*1.2+body*.22+side*math.sin(t*4)*8*scale-pose*20*scale)
-            line(d,[shoulder,hand],INK,max(5,round(17*scale)))
-            line(d,[shoulder,hand],ORANGE,max(3,round(11*scale)))
+            if targets:
+                tx,ty=targets[idx]
+                hand=(cx+tx*r*1.25,cy+r*ty+body*.18+(wave if pose=='clap' and idx else -wave if pose=='wave' and idx else 0))
+            elif pose=='walk':
+                hand=(cx+side*torso_w*.78,cy+r*1.2+body*.22+side*math.sin(t*7)*18*scale)
+            else:
+                hand=(cx+side*torso_w*.78,cy+r*1.2+body*.22+side*math.sin(t*4)*8*scale)
+            elbow=((shoulder[0]+hand[0])/2+side*8*scale,(shoulder[1]+hand[1])/2+12*scale)
+            line(d,[shoulder,elbow,hand],INK,max(5,round(17*scale)))
+            line(d,[shoulder,elbow,hand],ORANGE,max(3,round(11*scale)))
             d.ellipse((hand[0]-6*scale,hand[1]-6*scale,hand[0]+6*scale,hand[1]+6*scale),fill=SKIN,outline=INK,width=sw)
     else:
+        for side in (-1,1):
+            hand=(cx+side*r*(1.15 if pose in ('reach','clap') else .9),cy+r*(.15 if pose=='reach' else .45)+math.sin(t*7+side)*4*scale)
+            line(d,[(cx+side*r*.55,cy+r*.95),hand],INK,max(5,round(15*scale)))
+            line(d,[(cx+side*r*.55,cy+r*.95),hand],ORANGE,max(3,round(9*scale)))
+            d.ellipse((hand[0]-6*scale,hand[1]-6*scale,hand[0]+6*scale,hand[1]+6*scale),fill=SKIN,outline=INK,width=sw)
         d.ellipse((cx-r*.8,cy+r*.7,cx+r*.8,heel),fill=ORANGE,outline=INK,width=sw)
         for side in (-1,1):
             d.ellipse((cx+side*r*.7-12*scale,heel-17*scale,cx+side*r*.7+12*scale,heel),fill='#f8e8c7',outline=INK,width=sw)
@@ -96,10 +120,24 @@ def boy(d,x,ground,age,t,scale=1,pose=0):
         eyeheight=r*(.055 if int(t*2)%13==0 else .33)
         d.ellipse((ex-r*.23,cy-eyeheight,ex+r*.23,cy+eyeheight),fill='#fff0d8',outline=INK,width=sw)
         d.ellipse((ex+r*.02,cy-eyeheight*.76,ex+r*.14,cy+eyeheight*.76),fill=INK)
-        line(d,[(ex-r*.23,cy-r*.47),(ex+r*.20,cy-r*.5)],width=max(2,round(4*scale)))
-    d.arc((cx+r*.05,cy+r*.18,cx+r*.62,cy+r*.50),0,120,fill=INK,width=sw)
+        brow_y=cy-r*(.58 if expression in ('surprised','cry') else .47)
+        line(d,[(ex-r*.23,brow_y),(ex+r*.20,brow_y-r*.03)],width=max(2,round(4*scale)))
+        if expression=='cry':
+            tear_y=cy+eyeheight+((t*45+dx*30)%28)*scale
+            d.ellipse((ex-3*scale,tear_y,ex+3*scale,tear_y+9*scale),fill='#7fb8d8')
+    if expression=='cry':
+        d.arc((cx+r*.08,cy+r*.34,cx+r*.58,cy+r*.62),200,340,fill=INK,width=sw)
+    elif expression=='surprised':
+        d.ellipse((cx+r*.22,cy+r*.28,cx+r*.46,cy+r*.52),fill='#7a3b2e',outline=INK,width=sw)
+    elif expression=='deadpan':
+        line(d,[(cx+r*.12,cy+r*.38),(cx+r*.55,cy+r*.38)],width=sw)
+    elif expression=='embarrassed':
+        d.ellipse((cx-r*.72,cy+r*.18,cx-r*.35,cy+r*.42),fill='#e59a7d')
+        d.arc((cx+r*.08,cy+r*.22,cx+r*.58,cy+r*.48),15,130,fill=INK,width=sw)
+    else:
+        d.arc((cx+r*.05,cy+r*.18,cx+r*.62,cy+r*.50),0,120,fill=INK,width=sw)
 
-def guest_grinch(d,x,y,t,annoyed=True):
+def guest_grinch(d,x,y,t,annoyed=True,pose='crossed'):
     """Grinch as older brother, matched to the approved ChatGPT reference:
     humanized lanky teen, pale olive skin, long narrow face, pointed chin,
     spiky dark green hair, heavy angled brows, half lidded eyes, small
@@ -114,18 +152,39 @@ def guest_grinch(d,x,y,t,annoyed=True):
     d.rounded_rectangle((x-46,y-300,x+46,y-140),radius=22,fill=sweater,outline=INK,width=4)
     for dx in (-26,-9,9,26):
         line(d,[(x+dx,y-292),(x+dx-4,y-220),(x+dx,y-150)],fill='#173336',width=3)
-    # long arms, crossed when annoyed, one reaching otherwise
-    if annoyed:
-        line(d,[(x-42,y-278),(x+38,y-205)],fill=sweater,width=24)
-        line(d,[(x+42,y-278),(x-38,y-205)],fill=sweater,width=24)
-        line(d,[(x-42,y-278),(x+38,y-205)],width=3)
-        line(d,[(x+42,y-278),(x-38,y-205)],width=3)
-    else:
-        reach=math.sin(t*3)*10
-        line(d,[(x-42,y-278),(x-72,y-190+reach)],fill=sweater,width=24)
-        line(d,[(x+42,y-278),(x+78,y-250)],fill=sweater,width=24)
-        d.ellipse((x+70,y-262,x+90,y-242),fill=skin,outline=INK,width=3)
-        d.ellipse((x-82,y-202+reach,x-62,y-182+reach),fill=skin,outline=INK,width=3)
+    # Acting arms: every narration beat gets a readable gesture.
+    sway=math.sin(t*5)*7
+    arm_targets={
+        'crossed':[(38,-205),(-38,-205)], 'cry':[(-18,-330),(22,-330)],
+        'write':[(-58,-205),(-18,-198)], 'take':[(-88,-238),(58,-205)],
+        'give':[(-92,-222),(58,-205)], 'inspect':[(-62,-228),(62,-228)],
+        'place':[(-70,-300),(58,-210)], 'point':[(-96,-258),(58,-205)],
+        'furious':[(-78,-300),(78,-300)], 'remove':[(-82,-318),(62,-215)],
+        'leave':[(-72,-190+sway),(72,-190-sway)], 'scarf':[(-58,-238),(58,-238)],
+        'talk':[(-76,-238+sway),(76,-252-sway)], 'notice':[(-70,-250),(82,-300)],
+        'build':[(-58,-190+sway),(58,-190-sway)], 'freeze':[(-84,-272),(84,-272)],
+        'recount':[(-88,-300),(70,-220)], 'curtains':[(-96,-300),(58,-215)],
+        'agree':[(-58,-205),(70,-248)], 'cocoa':[(-62,-225),(62,-225)],
+        'laugh':[(-48,-185),(48,-185)], 'clipboard':[(-62,-225),(62,-225)],
+        'vindicated':[(-96,-285),(58,-205)], 'sit':[(-62,-175),(62,-175)],
+        'door':[(-88,-245),(58,-205)], 'pour':[(-78,-240),(62,-215)],
+        'window':[(-92,-285),(58,-205)], 'soft':[(-62,-205),(62,-205)],
+        'toast':[(-58,-205),(82,-300)], 'wave':[(-62,-205),(84,-318+sway)],
+        'carry':[(-58,-220),(58,-220)], 'present':[(-88,-232),(58,-205)],
+        'decorate':[(-82,-318),(62,-215)], 'walk':[(-72,-190+sway),(72,-190-sway)],
+        'shrug':[(-88,-255),(88,-255)],
+    }
+    targets=arm_targets.get(pose,arm_targets['crossed'] if annoyed else arm_targets['soft'])
+    for idx,(tx,ty) in enumerate(targets):
+        side=-1 if idx==0 else 1
+        shoulder=(x+side*42,y-278); hand=(x+tx,y+ty)
+        elbow=((shoulder[0]+hand[0])/2+side*10,(shoulder[1]+hand[1])/2+16)
+        line(d,[shoulder,elbow,hand],fill=sweater,width=24)
+        line(d,[shoulder,elbow,hand],width=3)
+        d.ellipse((hand[0]-10,hand[1]-10,hand[0]+10,hand[1]+10),fill=skin,outline=INK,width=3)
+    if pose=='scarf':
+        d.rounded_rectangle((x-62,y-348,x+62,y-238),radius=28,fill='#e8dcc0',outline=INK,width=4)
+        for dx in (-38,-14,12,38): line(d,[(x+dx,y-340),(x+dx-5,y-248)],fill='#c9b98f',width=3)
     # long narrow face with pointed chin
     d.polygon([(x-40,y-392),(x+40,y-392),(x+34,y-322),(x,y-296),(x-34,y-322)],fill=skin,outline=INK,width=4)
     d.ellipse((x-50,y-360,x-34,y-330),fill=skin,outline=INK,width=3)
@@ -133,8 +192,9 @@ def guest_grinch(d,x,y,t,annoyed=True):
     # spiky dark green hair
     d.polygon([(x-44,y-376),(x-58,y-404),(x-34,y-398),(x-38,y-430),(x-14,y-406),(x-2,y-440),(x+14,y-404),(x+38,y-428),(x+34,y-398),(x+54,y-410),(x+44,y-376),(x+18,y-392),(x-20,y-392)],fill=hair,outline=INK,width=3)
     # heavy angled brows, half lidded eyes, tired lines
-    line(d,[(x-32,y-368),(x-6,y-358)],width=7)
-    line(d,[(x+32,y-368),(x+6,y-358)],width=7)
+    brow_drop=10 if pose in ('furious','recount','vindicated') else -5 if pose in ('laugh','soft','toast','cry') else 0
+    line(d,[(x-32,y-368+brow_drop),(x-6,y-358+brow_drop)],width=7)
+    line(d,[(x+32,y-368+brow_drop),(x+6,y-358+brow_drop)],width=7)
     for dx in (-18,18):
         d.ellipse((x+dx-13,y-356,x+dx+13,y-332),fill='#fff6da',outline=INK,width=3)
         d.rectangle((x+dx-13,y-358,x+dx+13,y-346),fill=skin)
@@ -143,12 +203,21 @@ def guest_grinch(d,x,y,t,annoyed=True):
         d.arc((x+dx-11,y-338,x+dx+11,y-324),20,160,fill='#7d844e',width=2)
     # small nose, downturned mouth, no teeth
     line(d,[(x+2,y-340),(x-3,y-326),(x+4,y-324)],width=3)
-    if annoyed:
+    if pose=='laugh':
+        d.pieslice((x-17,y-330,x+19,y-298),0,180,fill='#5c2e2e',outline=INK,width=3)
+    elif pose in ('soft','toast','agree','door','pour'):
+        d.arc((x-12,y-326,x+16,y-306),20,150,fill=INK,width=4)
+    elif pose=='cry':
+        d.arc((x-14,y-320,x+16,y-298),200,340,fill=INK,width=4)
+        for dx in (-18,18):
+            tear_y=y-330+((t*42+dx)%30)
+            d.ellipse((x+dx-3,tear_y,x+dx+3,tear_y+9),fill='#7fb8d8')
+    elif annoyed:
         d.arc((x-14,y-322,x+16,y-302),200,340,fill=INK,width=4)
     else:
         d.arc((x-12,y-326,x+16,y-306),20,150,fill=INK,width=4)
 
-def guest_santa(d,x,y,t,annoyed=True):
+def guest_santa(d,x,y,t,annoyed=True,pose='soft'):
     """Santa as older brother: red suit, white beard, hat, black belt."""
     skin='#f2c79b'
     for side in (-1,1):
@@ -173,7 +242,7 @@ def guest_santa(d,x,y,t,annoyed=True):
     d.ellipse((x-34,y-334,x-16,y-320),fill='#e59a7d')
     d.ellipse((x+18,y-334,x+36,y-320),fill='#e59a7d')
 
-def guest_sisters(d,x,y,t,annoyed=True):
+def guest_sisters(d,x,y,t,annoyed=True,pose='soft'):
     """Elsa and Anna as sisters: Elsa platinum braid ice blue gown,
     Anna auburn braids green dress with black bodice."""
     # Anna, right and slightly shorter
@@ -204,7 +273,7 @@ def guest_sisters(d,x,y,t,annoyed=True):
     line(d,[(ex+26,y-376),(ex+6,y-380)],width=4)
     d.arc((ex-11,y-348,ex+13,y-330),20,150,fill='#b45a6b',width=3)
 
-def dog_max(d,x,y,t):
+def dog_max(d,x,y,t,pose='idle'):
     """Small shaggy brown dog with floppy ears, from the reference collage."""
     body='#9a6b42'; dark='#6e4a2c'
     d.ellipse((x-52,y-58,x+44,y-8),fill=body,outline=INK,width=4)
@@ -216,12 +285,24 @@ def dog_max(d,x,y,t):
     d.arc((x+58,y-58,x+88,y-36),20,140,fill=INK,width=3)
     for dx in (-36,26):
         d.rounded_rectangle((x+dx-9,y-34,x+dx+9,y),radius=6,fill=dark,outline=INK,width=3)
-    wag=math.sin(t*6)*10
+    wag=math.sin(t*(10 if pose in ('chase','beg','steal') else 6))*10
     line(d,[(x-50,y-48),(x-76,y-72+wag)],fill=dark,width=10)
+    if pose in ('bow','steal'):
+        for side in (-1,1):
+            d.polygon([(x+42,y-96),(x+42+side*34,y-118),(x+42+side*34,y-76)],fill='#b64d39',outline=INK,width=3)
+        d.ellipse((x+34,y-104,x+52,y-86),fill='#dfba65',outline=INK,width=3)
+    if pose in ('carry','steal'):
+        line(d,[(x+84,y-52),(x+112,y-34+math.sin(t*6)*5)],fill='#b64d39',width=7)
+        d.polygon([(x+112,y-42),(x+132,y-28),(x+112,y-18)],fill='#b64d39',outline=INK,width=3)
+    if pose=='beg':
+        line(d,[(x+34,y-34),(x+58,y-72+math.sin(t*8)*6)],fill=dark,width=10)
+    if pose=='sleep':
+        d.text((x+58,y-126),'Z',font=font(24),fill='#f3dfb7')
+        d.text((x+78,y-146),'Z',font=font(17),fill='#f3dfb7')
 
 GUESTS={'grinch':guest_grinch,'santa':guest_santa,'elsa-anna':guest_sisters}
-def guest(d,x,y,t,annoyed=True,episode_id='grinch'):
-    GUESTS.get(episode_id,guest_grinch)(d,x,y,t,annoyed)
+def guest(d,x,y,t,annoyed=True,episode_id='grinch',pose='crossed'):
+    GUESTS.get(episode_id,guest_grinch)(d,x,y,t,annoyed,pose=pose)
 
 def tree(d,x,y,lit):
     d.rectangle((x-11,y-38,x+11,y),fill='#604438')
@@ -230,23 +311,215 @@ def tree(d,x,y,lit):
     for i,(dx,dy) in enumerate([(-36,164),(28,146),(-67,103),(48,85),(0,205),(81,37),(-80,47)]):
         d.ellipse((x+dx-6,y-dy-6,x+dx+6,y-dy+6),fill=('#ffd778' if i%2==0 else '#f28b76') if lit else '#456259')
 
-def prop(d,name,x,y):
-    if name in ('present','ribbon','rock'):
+def prop(d,name,x,y,t=0):
+    """Readable story props. The prop changes with the spoken beat."""
+    bob=math.sin(t*5)*3
+    y+=bob
+    if name in ('present','box','ribbon','rock','note'):
         if name=='rock':
-            d.ellipse((x-26,y-20,x+26,y+10),fill='#98958e',outline=INK,width=3)
+            d.ellipse((x-28,y-22,x+28,y+10),fill='#98958e',outline=INK,width=3)
+            d.arc((x-14,y-16,x+16,y+4),190,320,fill='#6f6c66',width=3)
+        elif name=='note':
+            d.rounded_rectangle((x-42,y-34,x+42,y+18),radius=4,fill='#fff1cd',outline=INK,width=3)
+            d.text((x,y-8),'MORALE',font=font(13),fill=INK,anchor='mm')
         else:
-            d.rectangle((x-35,y-45,x+35,y),fill='#b64d39',outline=INK,width=3)
-            d.rectangle((x-6,y-45,x+6,y),fill='#dfba65')
-    elif name in ('card','clipboard','calendar'):
-        d.rounded_rectangle((x-32,y-54,x+32,y+5),radius=4,fill='#fff1cd',outline=INK,width=3)
-        for yy in range(y-40,y-1,11): line(d,[(x-20,yy),(x+18,yy)],fill='#986e50',width=2)
+            d.rectangle((x-38,y-46,x+38,y),fill='#a9744f' if name=='box' else '#b64d39',outline=INK,width=3)
+            if name!='box': d.rectangle((x-6,y-46,x+6,y),fill='#dfba65')
+            if name=='ribbon':
+                for side in (-1,1): d.polygon([(x,y-46),(x+side*34,y-70),(x+side*34,y-34)],fill='#b64d39',outline=INK,width=3)
+    elif name in ('card','clipboard','calendar','complaint','invite','homework','sign'):
+        d.rounded_rectangle((x-34,y-58,x+34,y+6),radius=4,fill='#fff1cd',outline=INK,width=3)
+        label={'clipboard':'RISK','calendar':'DEC 25','complaint':'NO!','invite':'CONCERT','sign':'NO SINGING'}.get(name,'')
+        if label: d.text((x,y-42),label,font=font(11 if len(label)>6 else 14),fill='#8e2f26',anchor='mm')
+        for yy in range(int(y-28),int(y),11): line(d,[(x-20,yy),(x+18,yy)],fill='#986e50',width=2)
+        if name=='calendar': line(d,[(x-24,y-52),(x+24,y-8)],fill='#b64d39',width=4)
+    elif name in ('tree_toy','lights'):
+        if name=='tree_toy':
+            d.rectangle((x-7,y-18,x+7,y+4),fill='#604438')
+            for a,b in [(42,58),(34,82),(24,104)]:
+                d.polygon([(x,y-b),(x-a,y-b+48),(x+a,y-b+48)],fill='#386a59',outline=INK,width=3)
+            for dx,dy in [(-18,72),(14,58),(0,92)]:
+                d.ellipse((x+dx-5,y-dy-5,x+dx+5,y-dy+5),fill='#ffd778')
+        else:
+            tree(d,x,y+8,True)
+        if name=='lights':
+            for i in range(5):
+                xx=x-70+i*35; yy=y-92+math.sin(t*6+i)*5
+                d.ellipse((xx-7,yy-7,xx+7,yy+7),fill='#ffd778' if int(t*3+i)%2 else '#f28b76',outline=INK,width=2)
+    elif name in ('cookie','biscuit','bread','gingerbread'):
+        if name=='bread':
+            d.rounded_rectangle((x-42,y-34,x+42,y+4),radius=18,fill='#c98d54',outline=INK,width=3)
+            for dx in (-22,0,22): line(d,[(x+dx-8,y-28),(x+dx+8,y-12)],fill='#8e5a32',width=3)
+        else:
+            d.ellipse((x-30,y-58,x+30,y+2),fill='#b97843',outline=INK,width=3)
+            for dx,dy in [(-12,-38),(12,-38),(0,-18)]:
+                d.ellipse((x+dx-4,y+dy-4,x+dx+4,y+dy+4),fill='#fff6ea')
+            if name=='gingerbread':
+                d.arc((x-12,y-30,x+12,y-8),15,165,fill='#fff6ea',width=3)
+    elif name in ('mug','cocoa','mugs'):
+        for dx in ([-28,28] if name=='mugs' else [0]):
+            d.rounded_rectangle((x+dx-22,y-42,x+dx+22,y),radius=6,fill='#7fb8d8',outline=INK,width=3)
+            d.arc((x+dx+16,y-34,x+dx+42,y-8),270,90,fill=INK,width=4)
+            for sx in (-8,6):
+                line(d,[(x+dx+sx,y-52),(x+dx+sx+math.sin(t*4+sx)*5,y-72)],fill='#f3dfb7',width=3)
+    elif name in ('bell','doorbell','contraption','sled','volcano'):
+        if name=='volcano':
+            d.polygon([(x-52,y),(x-18,y-72),(x+18,y-72),(x+52,y)],fill='#795742',outline=INK,width=3)
+            d.ellipse((x-20,y-82,x+20,y-62),fill='#e06a3b',outline=INK,width=3)
+            for i in range(5): d.ellipse((x-18+i*9,y-96-((t*35+i*13)%34),x-12+i*9,y-90-((t*35+i*13)%34)),fill='#ffd778')
+        elif name=='sled':
+            line(d,[(x-58,y),(x+58,y)],fill='#8e5a32',width=7); line(d,[(x-42,y-18),(x+42,y-18)],fill='#b64d39',width=12)
+            line(d,[(x-42,y-18),(x-52,y)],width=5); line(d,[(x+42,y-18),(x+52,y)],width=5)
+        else:
+            d.rounded_rectangle((x-46,y-62,x+46,y),radius=8,fill='#8a94a6',outline=INK,width=3)
+            d.ellipse((x-16,y-48,x+16,y-16),fill='#ffd778',outline=INK,width=3)
+            if name=='bell':
+                for r in (24,36): d.arc((x-r,y-64-r//3,x+r,y-8+r//3),300,60,fill='#ffd778',width=3)
+    elif name in ('money','budget'):
+        d.rounded_rectangle((x-42,y-30,x+42,y+8),radius=5,fill='#7fae7a',outline=INK,width=3)
+        d.text((x,y-11),'$20',font=font(20),fill='#17351f',anchor='mm')
+    elif name in ('pajamas','movie','breakfast'):
+        if name=='movie':
+            d.rounded_rectangle((x-58,y-66,x+58,y),radius=6,fill='#203648',outline=INK,width=4)
+            d.polygon([(x-12,y-48),(x+24,y-32),(x-12,y-16)],fill='#f3dfb7')
+        elif name=='pajamas':
+            d.rounded_rectangle((x-34,y-66,x+34,y),radius=12,fill='#7fb8d8',outline=INK,width=3)
+            for yy in range(int(y-52),int(y-4),14): line(d,[(x-32,yy),(x+32,yy)],fill='#fff6ea',width=4)
+        else:
+            d.ellipse((x-48,y-24,x+48,y+8),fill='#fff6ea',outline=INK,width=3)
+            d.ellipse((x-24,y-18,x+4,y+2),fill='#ffd778',outline=INK,width=2)
+            d.rectangle((x+16,y-16,x+40,y+2),fill='#b97843',outline=INK,width=2)
+    elif name in ('glitter','security','weather','curtains'):
+        if name=='glitter':
+            d.polygon([(x-18,y),(x,y-70),(x+18,y)],fill='#5b4a8a',outline=INK,width=3)
+            for i in range(18):
+                xx=x+math.sin(i*2.7+t*3)*(22+i*3); yy=y-70-((t*55+i*17)%95)
+                d.ellipse((xx-3,yy-3,xx+3,yy+3),fill=['#ffd778','#f28b76','#7fb8d8'][i%3])
+        elif name=='weather':
+            d.ellipse((x-48,y-58,x+8,y-18),fill='#d4e3e1',outline=INK,width=3)
+            d.ellipse((x-12,y-70,x+48,y-18),fill='#eef5f4',outline=INK,width=3)
+            for i in range(8): d.text((x-38+i*11,y-8+((t*45+i*9)%28)),'*',font=font(18),fill='#fff')
+        elif name=='security':
+            d.rounded_rectangle((x-34,y-64,x+34,y),radius=10,fill='#3a4658',outline=INK,width=3)
+            d.ellipse((x-13,y-50,x+13,y-24),fill='#e06a3b',outline=INK,width=3)
+            d.text((x,y-12),'ALARM',font=font(11),fill='#fff',anchor='mm')
+        else:
+            for side in (-1,1): d.rectangle((x+side*52-24,y-110,x+side*52+24,y+20),fill='#6b4a5a',outline=INK,width=3)
     else:
         d.ellipse((x-22,y-25,x+22,y+5),fill='#dfba65',outline=INK,width=3)
 
-def make_frame(ep,t,cc,cap):
+def extra_figure(d,x,y,kind,t):
+    """Small supporting figures so lines about other people are acted out."""
+    bob=math.sin(t*5+x)*3
+    y+=bob
+    palettes={'parent1':('#7a4a5a','#3a2a32'),'parent2':('#3f5a6b','#26222a'),'teacher':('#5a6b4a','#3a2a32'),
+              'kid':('#dfba65','#5a3a2a'),'cindy':('#e8a7bf','#f2e3b3'),'shopkeeper':('#8a6b4a','#4a3325'),
+              'date':('#7fb8d8','#30211d'),'who':('#a8c8a0','#e8dcc0')}
+    top,hair=palettes.get(kind,('#8a94a6','#30211d'))
+    d.rounded_rectangle((x-24,y-92,x+24,y-28),radius=12,fill=top,outline=INK,width=3)
+    d.ellipse((x-25,y-142,x+25,y-92),fill='#f2c79b',outline=INK,width=3)
+    d.pieslice((x-27,y-150,x+27,y-100),180,360,fill=hair,outline=INK,width=3)
+    for dx in (-9,9): d.ellipse((x+dx-3,y-122,x+dx+3,y-114),fill=INK)
+    d.arc((x-9,y-114,x+11,y-96),15,165,fill=INK,width=3)
+    wave=math.sin(t*7+x)*10
+    line(d,[(x-20,y-82),(x-42,y-112+wave)],fill=top,width=13)
+    line(d,[(x+20,y-82),(x+42,y-112-wave)],fill=top,width=13)
+
+def draw_extra(d,name,t):
+    if name=='parents':
+        extra_figure(d,150,438,'parent1',t); extra_figure(d,245,438,'parent2',t)
+    elif name=='teacher':
+        extra_figure(d,175,438,'teacher',t)
+    elif name=='classmates':
+        for i,x in enumerate((120,205,820)): extra_figure(d,x,438,'kid',t+i)
+    elif name=='cindy':
+        extra_figure(d,170,438,'cindy',t)
+    elif name=='shopkeeper':
+        extra_figure(d,150,438,'shopkeeper',t)
+        d.rectangle((82,330,238,352),fill='#8e5a32',outline=INK,width=3)
+    elif name=='date':
+        extra_figure(d,170,438,'date',t)
+    elif name=='whos':
+        for i,x in enumerate((105,180,255)): extra_figure(d,x,438,'who',t+i)
+    elif name=='door':
+        d.rounded_rectangle((92,120,252,438),radius=8,fill='#6b4a32',outline=INK,width=5)
+        d.ellipse((218,278,238,298),fill='#dfba65',outline=INK,width=3)
+    elif name=='table':
+        d.rectangle((330,372,700,392),fill='#8e5a32',outline=INK,width=3)
+        for x in (360,660): d.rectangle((x,392,x+18,448),fill='#6b4a32',outline=INK,width=3)
+    elif name=='dance':
+        for i in range(24):
+            x=60+(i*83)%850; y=70+(i*47)%190+math.sin(t*4+i)*8
+            d.ellipse((x-5,y-5,x+5,y+5),fill=['#ffd778','#f28b76','#7fb8d8','#c9a7eb'][i%4])
+    elif name=='shelf':
+        d.rectangle((650,150,890,164),fill='#956d4b',outline=INK,width=3)
+
+# Sentence level acting beats. Format:
+# boy pose/expression | guest pose | dog pose | prop | extra | camera | label
+GRINCH_BEATS=[
+["reach/surprised|cry|idle|lights|parents|wide|born Christmas morning","clap/happy|soft|idle|lights|parents|two|parents happy tears","reach/cry|cry|idle|lights|parents|guest|brother miserable tears","idle/deadpan|write|idle|complaint|none|guest|files birthday complaint","clap/happy|furious|idle|complaint|none|two|congratulations reaction","point/surprised|crossed|idle|lights|none|guest|brother reveal","reach/happy|inspect|idle|tree_toy|none|boy|stuffed tree toy","reach/cry|take|idle|tree_toy|none|two|brother takes toy","hide/cry|crossed|idle|tree_toy|none|boy|baby cries","reach/happy|give|idle|tree_toy|none|two|toy returned upside down","clap/happy|soft|idle|tree_toy|none|boy|baby stops crying","shrug/deadpan|crossed|bow|ribbon|parents|wide|family compromise"],
+["shrug/deadpan|crossed|idle|sign|none|wide|home is not normal","walk/happy|point|idle|weather|none|wide|walk to Whoville","point/deadpan|point|idle|complaint|none|guest|noise complaint town","shrug/surprised|crossed|idle|cookie|whos|boy|what did Whos do","wave/happy|soft|idle|cookie|whos|wide|Whos bake and wave","present/happy|soft|beg|ribbon|none|two|Max introduction","decorate/happy|remove|idle|ribbon|none|two|decorate and remove","decorate/happy|leave|carry|ribbon|none|two|Max helps redecorate","point/happy|leave|carry|ribbon|none|boy|holiday resistance","present/happy|crossed|carry|ribbon|none|wide|resistance ribbon"],
+["present/happy|point|idle|sign|none|two|new family rule","shrug/deadpan|furious|idle|present|none|guest|no wrapping rule","inspect/surprised|inspect|idle|present|none|prop|shiny paper problem","carry/happy|inspect|idle|box|none|two|rock in cardboard box","present/happy|soft|idle|rock|none|guest|gift accepted","idle/happy|place|idle|rock|shelf|guest|rock placed on shelf","point/happy|inspect|bow|ribbon|none|two|Max gets bow","shrug/deadpan|point|bow|sign|none|guest|tactical collar claim","clap/happy|soft|bow|ribbon|none|boy|Max looks fantastic","hide/embarrassed|furious|bow|ribbon|none|guest|brother furious","point/happy|crossed|bow|sign|none|boy|decoration becomes equipment"],
+["present/deadpan|crossed|idle|card|teacher|wide|teacher asks tradition","point/happy|soft|idle|gingerbread|classmates|boy|kid makes gingerbread","present/happy|soft|idle|present|classmates|boy|presents with grandparents","present/deadpan|crossed|idle|clipboard|teacher|boy|noise inspections answer","shrug/surprised|soft|idle|card|teacher|two|cultural custom assumption","deadpan/deadpan|crossed|idle|card|none|boy|it is not","carry/happy|inspect|idle|invite|teacher|two|concert invitation","hide/embarrassed|crossed|idle|homework|none|boy|hide invite in homework","idle/surprised|inspect|idle|weather|none|guest|brother checks blizzard","wave/happy|soft|idle|card|cindy|wide|Cindy welcomes everyone","point/happy|crossed|idle|card|cindy|guest|even brother","point/happy|furious|idle|card|cindy|guest|especially brother","shrug/surprised|crossed|idle|security|cindy|wide|optimism beats security"],
+["present/happy|agree|idle|bread|none|two|persuade brother to town","point/happy|scarf|idle|bread|none|guest|giant scarf disguise","walk/deadpan|walk|idle|bread|none|wide|buy bread and leave","shrug/deadpan|freeze|idle|bread|none|two|plan lasts eleven seconds","present/happy|notice|beg|biscuit|shopkeeper|wide|shopkeeper offers biscuit","idle/deadpan|talk|beg|biscuit|shopkeeper|guest|dog nutrition discussion","carry/happy|talk|idle|cookie|shopkeeper|boy|buy gingerbread cookie","present/deadpan|notice|idle|cookie|none|two|emergency rations excuse","inspect/surprised|inspect|idle|gingerbread|none|prop|icing eyes question","present/happy|soft|idle|cookie|none|boy|morale is important","carry/happy|agree|idle|cookie|none|two|promise careful eating"],
+["point/surprised|build|idle|contraption|none|guest|brother good at making","present/happy|build|idle|sled|none|wide|sled and contraptions","present/happy|soft|idle|card|none|two|ask science fair help","present/deadpan|inspect|idle|doorbell|none|prop|silent doorbell project","clap/surprised|notice|idle|doorbell|none|guest|eyes light up","point/happy|agree|idle|doorbell|none|guest|subject he believes in","present/happy|soft|idle|doorbell|classmates|boy|present invention","clap/happy|agree|idle|doorbell|classmates|two|first test works","reach/surprised|freeze|chase|bell|classmates|wide|bell rolls away","point/surprised|point|chase|bell|none|wide|Max chases bell","hide/embarrassed|furious|chase|bell|none|guest|test declared betrayal","clap/happy|soft|idle|card|classmates|boy|second place win","shrug/deadpan|recount|idle|volcano|none|guest|recount volcano louder"],
+["present/happy|crossed|idle|lights|none|boy|actually likes Christmas","wave/happy|soft|idle|mugs|whos|wide|everyone gets together","idle/deadpan|curtains|idle|curtains|none|guest|brother closes curtains","write/happy|crossed|idle|calendar|none|boy|secret calendar starts","write/deadpan|inspect|idle|calendar|none|prop|Family Maintenance Day","present/happy|inspect|idle|breakfast|none|two|food inventory rename","point/deadpan|crossed|idle|clipboard|whos|wide|caroling acoustic test","present/deadpan|inspect|idle|calendar|none|boy|lawyer contract pitch","clap/happy|agree|idle|breakfast|none|two|agrees under protest","carry/happy|soft|idle|cocoa|none|boy|make cocoa","present/deadpan|cocoa|idle|mug|none|guest|heated nutritional beverage","reach/surprised|freeze|beg|mug|none|wide|Max knocks cup","laugh/happy|laugh|beg|mug|none|two|brother laughs","deadpan/deadpan|crossed|idle|calendar|none|guest|remembers month stops"],
+["present/happy|soft|idle|invite|dance|wide|winter dance invite","present/deadpan|agree|idle|invite|dance|two|behave normal sibling","hide/embarrassed|clipboard|idle|clipboard|dance|guest|brother arrives clipboard","inspect/deadpan|clipboard|idle|clipboard|dance|prop|risk assessment sections","shrug/deadpan|crossed|idle|clipboard|dance|boy|nobody needs assessment","point/surprised|vindicated|idle|glitter|dance|wide|glitter cannon vindication","hide/embarrassed|crossed|idle|invite|date|two|date asks why green","shrug/embarrassed|crossed|idle|invite|date|boy|long family conversation","walk/happy|sit|idle|glitter|dance|wide|music starts brother outside","present/happy|soft|idle|invite|dance|two|ride cancels brother stays","idle/deadpan|point|idle|clipboard|dance|guest|monitoring acoustics claim","point/happy|soft|idle|mug|dance|two|you know better"],
+["inspect/surprised|soft|idle|rock|shelf|boy|find childhood rock","point/happy|soft|idle|rock|shelf|prop|rock same spot","shrug/deadpan|crossed|idle|rock|none|boy|thought he hated people","present/happy|soft|idle|rock|none|two|hates forced celebration","present/happy|inspect|idle|calendar|none|two|new tradition proposal","shrug/deadpan|crossed|idle|sign|none|boy|no parade","shrug/deadpan|crossed|idle|invite|none|boy|no concert","shrug/deadpan|crossed|idle|pajamas|none|boy|no matching pajamas","present/happy|soft|sleep|breakfast|table|wide|breakfast movie Max seats","idle/happy|inspect|sleep|movie|table|guest|brother considers proposal","idle/deadpan|point|sleep|clipboard|table|guest|committee question","shrug/deadpan|soft|sleep|sign|table|boy|say no committee","idle/deadpan|inspect|sleep|money|table|guest|budget question","present/happy|soft|sleep|money|table|boy|twenty dollars answer","clap/happy|agree|sleep|mugs|table|two|brother accepts"],
+["walk/happy|leave|idle|box|door|wide|moved away","walk/happy|door|idle|breakfast|door|wide|come home breakfast","present/surprised|door|idle|mugs|door|two|brother opens door early","point/happy|present|idle|mugs|table|two|two mugs set out","clap/happy|soft|bow|ribbon|table|wide|Max giant bow","inspect/surprised|present|bow|box|table|prop|cardboard box table","shrug/deadpan|crossed|bow|box|table|two|no wrapping paper","carry/surprised|soft|bow|rock|table|prop|rock and note inside","inspect/happy|soft|bow|note|table|prop|emergency morale equipment","laugh/happy|soft|bow|mug|table|boy|laugh spill cocoa","idle/embarrassed|pour|bow|mug|table|two|complain then pour more","wave/happy|crossed|bow|mugs|whos|wide|Whos singing outside","present/happy|window|bow|curtains|whos|guest|window halfway closed","toast/happy|soft|bow|mugs|table|two|progress toast"],
+["present/happy|crossed|idle|mugs|table|two|did not teach hate Christmas","toast/happy|soft|idle|mugs|table|two|complaining while saving seat","point/happy|soft|bow|ribbon|table|boy|and Max","clap/happy|soft|bow|ribbon|table|wide|favorite sibling","shrug/happy|crossed|steal|ribbon|table|two|obviously reaction","present/happy|wave|steal|ribbon|table|wide|next sibling question"],
+]
+
+def split_sentences(text):
+    return [x.strip() for x in re.split(r'(?<=[.!?])\s+',text.strip()) if x.strip()]
+
+def parse_beat(spec):
+    boy_part,guest_pose,dog_pose,prop_name,extra,camera,label=spec.split('|')
+    boy_pose,expression=(boy_part.split('/')+['happy'])[:2]
+    return {'boy_pose':boy_pose,'expression':expression,'guest_pose':guest_pose,'dog_pose':dog_pose,
+            'prop':prop_name,'extra':extra,'camera':camera,'label':label}
+
+def generic_beat(sentence,chapter):
+    text=sentence.lower()
+    boy_pose='present'; expression='happy'; guest_pose='soft'; dog_pose='idle'; prop_name=chapter.get('prop','present'); extra='none'; camera='two'
+    rules=[
+        (('walk','goes','comes','arrive','leave','home'),'walk','walk'),
+        (('cry','sad','lost'),'hide','cry'), (('laugh','funny'),'laugh','laugh'),
+        (('give','gift','present','offers'),'carry','present'), (('take','steal','removes'),'reach','take'),
+        (('point','asks','why','question'),'point','point'), (('build','make','fix','create'),'build','build'),
+        (('eat','cookie','food','breakfast','dinner'),'carry','cocoa'), (('dance','music','sing'),'wave','wave'),
+        (('hide','secret'),'hide','inspect'), (('wave','welcome','hello'),'wave','wave'),
+    ]
+    for words,bp,gp in rules:
+        if any(w in text for w in words): boy_pose,guest_pose=bp,gp; break
+    if 'dog' in text or 'max' in text: dog_pose='beg'
+    if '?' in sentence: camera='boy'
+    return {'boy_pose':boy_pose,'expression':expression,'guest_pose':guest_pose,'dog_pose':dog_pose,
+            'prop':prop_name,'extra':extra,'camera':camera,'label':sentence[:72]}
+
+def beat_for(ep,chapter_index,chapter,local_t):
+    sentences=split_sentences(chapter['narration']) or [chapter['narration']]
+    weights=[max(1,len(s.split())) for s in sentences]
+    progress=min(.999,max(0,local_t/max(.001,chapter['seconds'])))
+    target=progress*sum(weights); cursor=0; idx=0; beat_progress=0
+    for i,w in enumerate(weights):
+        if target<cursor+w or i==len(weights)-1:
+            idx=i; beat_progress=(target-cursor)/w; break
+        cursor+=w
+    if ep.get('id')=='grinch' and chapter_index<len(GRINCH_BEATS) and idx<len(GRINCH_BEATS[chapter_index]):
+        beat=parse_beat(GRINCH_BEATS[chapter_index][idx])
+    else:
+        beat=generic_beat(sentences[idx],chapter)
+    beat.update({'sentence_index':idx,'sentence':sentences[idx],'beat_progress':round(beat_progress,3)})
+    return beat
+
+def make_frame(ep,t,cc,cap,chapter_index=0,local_t=None):
     loc=cc['location']; a=cc['age']; dtime=t
+    if local_t is None:
+        elapsed=sum(c['seconds'] for c in ep['chapters'][:chapter_index]); local_t=max(0,t-elapsed)
+    beat=beat_for(ep,chapter_index,cc,local_t)
+    bp=beat['beat_progress']; ease=bp*bp*(3-2*bp)
     img=Image.new('RGB',(W,H),'#203c53' if loc=='town' else '#302e3b'); d=ImageDraw.Draw(img)
-    # Original high-contrast set layout and simple camera cuts.
     d.rectangle((0,350,W,H),fill='#635044' if loc=='cave' else '#806b5a')
     d.rectangle((0,0,W,12),fill='#1b202b')
     if loc=='nursery':
@@ -267,6 +540,9 @@ def make_frame(ep,t,cc,cap):
             d.polygon([(x-13,y+94),(x+94,y),(x+205,y+94)],fill='#d4e3e1',outline=INK,width=3)
             d.rectangle((x+65,y+124,x+126,y+184),fill='#ffdca0',outline=INK,width=4)
         d.rectangle((0,350,W,H),fill='#c2d4dc')
+        for i in range(45):
+            xx=(i*97+t*18)%W; yy=(i*61+t*42)%350
+            d.ellipse((xx,yy,xx+3,yy+3),fill='#fff')
     elif loc=='school':
         d.rectangle((55,55,900,309),fill='#c8a987',outline=INK,width=4)
         d.rounded_rectangle((250,75,700,230),radius=8,fill='#36534c',outline=INK,width=6)
@@ -277,17 +553,39 @@ def make_frame(ep,t,cc,cap):
         d.rectangle((680,134,885,146),fill='#956d4b',outline=INK,width=3)
         d.ellipse((735,110,777,139),fill='#a3a19d',outline=INK,width=3)
         d.rounded_rectangle((55,352,260,450),radius=20,fill='#795742',outline=INK,width=5)
-    # Character staging changes every few seconds rather than one static slide.
-    shot=int(dtime//4)%4
-    bx=[430,360,475,385][shot]; gx=[680,670,735,650][shot]
-    guest(d,gx,438,dtime,episode_id=ep.get('id','grinch'))
-    if ep.get('id')=='grinch': dog_max(d,150,452,dtime)
-    boy(d,bx,435,a,dtime,scale=1.1,pose=shot%2)
-    prop(d,cc['prop'],[560,520,610,535][shot],410)
-    # Subtitle and subtle age marker; no claim of exact voice sync.
+    draw_extra(d,beat['extra'],t)
+    # Positions follow the action. Walking, leaving, chasing, and entering
+    # cross the frame inside the spoken sentence instead of teleporting.
+    bx=405+math.sin(t*1.7)*10; gx=690+math.sin(t*1.3+2)*8; dogx=150
+    if beat['boy_pose']=='walk': bx=300+ease*190
+    if beat['guest_pose']=='walk': gx=790-ease*150
+    if beat['guest_pose']=='leave': gx=660+ease*190
+    if beat['guest_pose']=='door': gx=610+ease*70
+    if beat['dog_pose']=='chase': dogx=110+ease*520
+    elif beat['dog_pose'] in ('carry','steal'): dogx=150+math.sin(t*3)*28
+    elif beat['dog_pose']=='beg': dogx=250
+    if beat['extra']!='none' and beat['dog_pose'] not in ('chase','beg'): dogx=300
+    prop_x=(bx+gx)/2; prop_y=405
+    if beat['extra']=='table': prop_y=368
+    if beat['prop'] in ('clipboard','complaint','calendar','sign'): prop_x=gx-72; prop_y=245
+    if beat['prop'] in ('invite','homework','card'): prop_x=bx+86; prop_y=320
+    if beat['prop'] in ('cookie','gingerbread','box','rock','note','money'): prop_x=bx+88; prop_y=330
+    if beat['prop']=='tree_toy': prop_x=bx+92; prop_y=390
+    guest(d,gx,438,t,annoyed=beat['guest_pose'] in ('crossed','furious','recount'),episode_id=ep.get('id','grinch'),pose=beat['guest_pose'])
+    if ep.get('id')=='grinch': dog_max(d,dogx,452,t,pose=beat['dog_pose'])
+    boy(d,bx,435,a,t,scale=1.1,pose=beat['boy_pose'],expression=beat['expression'])
+    prop(d,beat['prop'],prop_x,prop_y,t)
+    # Camera follows the subject of the line, with a gentle push in.
+    zoom=1+.05*ease
+    if beat['camera']=='boy': box=(max(0,bx-370/zoom),25,min(W,bx+370/zoom),H)
+    elif beat['camera']=='guest': box=(max(0,gx-370/zoom),15,min(W,gx+370/zoom),H)
+    elif beat['camera']=='prop': box=(max(0,prop_x-380/zoom),35,min(W,prop_x+380/zoom),H)
+    elif beat['camera']=='two': box=(35,20,935,H)
+    else: box=(0,0,W,H)
+    if box!=(0,0,W,H):
+        img=img.crop(tuple(int(v) for v in box)).resize((W,H),Image.Resampling.LANCZOS); d=ImageDraw.Draw(img)
     d.rounded_rectangle((22,24,142,60),radius=12,fill='#fff3db')
     d.text((34,31),f'AGE {a}',font=font(20),fill=INK)
-    if shot==2: img=img.crop((46,26,W-46,H-26)).resize((W,H),Image.Resampling.LANCZOS); d=ImageDraw.Draw(img)
     d.rounded_rectangle((58,463,902,526),radius=16,fill='#171c25')
     wrapped=textwrap.wrap(cap,width=53)
     for i,ln in enumerate(wrapped[:2]):
@@ -315,7 +613,7 @@ def render(ep,out,preview=None,audio=None,fps=24):
             t=f/fps
             while ci+1<len(ch) and t>=ch[ci][1]: ci+=1
             while si+1<len(subs) and t>=subs[si][1]: si+=1
-            im=make_frame(ep,t,ch[ci][2],subs[si][2])
+            im=make_frame(ep,t,ch[ci][2],subs[si][2],chapter_index=ci,local_t=t-ch[ci][0])
             proc.stdin.write(im.tobytes())
         proc.stdin.close()
         if proc.wait(): raise RuntimeError('ffmpeg render failed')
