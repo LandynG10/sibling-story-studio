@@ -311,7 +311,23 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     torso_w={'tall':54,'stocky':70,'small':46}.get(build,54)
     leg_h={'tall':132,'stocky':112,'small':92}.get(build,132)
     head_r={'tall':52,'stocky':56,'small':54}.get(build,52)
+    if 'skeletal' in accessory: torso_w,leg_h,head_r=34,168,46
+    if 'tiny' in accessory: torso_w,leg_h,head_r=38,62,56
+    if 'doll' in accessory: torso_w,leg_h,head_r=36,78,56
+    if 'massive' in accessory: torso_w,leg_h,head_r=86,104,44
+    if 'short round' in accessory: torso_w,leg_h,head_r=72,82,58
+    if 'tall lean' in accessory: torso_w,leg_h,head_r=44,158,50
+    if 'cookie body' in accessory: torso_w,leg_h,head_r=58,72,54
     bob=math.sin(t*5)*3; y+=bob
+    # Cape behind body: side panels only, legs stay visible.
+    if 'cape' in accessory or 'cloak' in accessory:
+        cape_color='#f5f0e6' if 'white cape' in accessory else '#c1272d' if 'red cape' in accessory or 'cape behind' in accessory and 'trunks' in accessory else '#17171c' if 'black cowl' in accessory else bottom
+        ct=y-leg_h-150
+        for side in (-1,1):
+            d.polygon([(x+side*18,ct+6),(x+side*(torso_w+26),ct+26),(x+side*(torso_w+34),y-18),(x+side*(torso_w-6),y-30)],fill=cape_color,outline=INK,width=4)
+            if 'black cowl' in accessory:
+                for i in range(3):
+                    d.polygon([(x+side*(torso_w+30-i*18),y-20),(x+side*(torso_w+12-i*18),y-20),(x+side*(torso_w+21-i*18),y-44)],fill=cape_color,outline=INK,width=2)
     for side in (-1,1):
         stride=math.sin(t*7)*14*side if pose=='walk' else 0
         lx=x+side*26+stride
@@ -352,10 +368,13 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
             if 'curl shoes' in accessory:
                 d.arc((lx+8,y-42,lx+38,y-12),300,120,fill=shoe,width=8)
     torso_top=y-leg_h-150
-    if 'cape' in accessory or 'cloak' in accessory:
-        cape_color='#f5f0e6' if 'white cape' in accessory else '#c1272d' if 'red cape' in accessory else bottom
-        d.polygon([(x-torso_w,torso_top+8),(x+torso_w,torso_top+8),(x+torso_w+10,y-24),(x-torso_w-10,y-24)],fill=cape_color,outline=INK,width=4)
-    d.rounded_rectangle((x-torso_w,torso_top,x+torso_w,y-leg_h+12),radius=22,fill=top,outline=INK,width=4)
+    if 'snowball' in accessory:
+        d.ellipse((x-72,y-150,x+72,y+2),fill='#ffffff',outline=INK,width=4)
+        d.ellipse((x-52,torso_top+18,x+52,torso_top+118),fill='#ffffff',outline=INK,width=4)
+    elif 'cookie body' in accessory:
+        d.rounded_rectangle((x-torso_w,torso_top,x+torso_w,y-leg_h+16),radius=34,fill=top,outline=INK,width=4)
+    else:
+        d.rounded_rectangle((x-torso_w,torso_top,x+torso_w,y-leg_h+12),radius=22,fill=top,outline=INK,width=4)
     if 'chest armor' in accessory:
         d.rounded_rectangle((x-torso_w+6,torso_top+8,x+torso_w-6,torso_top+82),radius=16,fill='#f2ead8',outline=INK,width=3)
         d.rectangle((x-torso_w+6,torso_top+58,x+torso_w-6,torso_top+82),fill='#dfba65',outline=INK,width=3)
@@ -486,6 +505,104 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     if 'black belt' in accessory:
         d.rectangle((x-torso_w,y-leg_h-22,x+torso_w,y-leg_h+2),fill=INK,outline=INK,width=2)
         d.rectangle((x-14,y-leg_h-20,x+14,y-leg_h),fill=None,outline='#ffd778',width=4)
+    # Reference precise outfit details.
+    if 'jagged collar' in accessory:
+        pts=[]
+        for i in range(9):
+            pts.append((x-40+i*10,torso_top+2)); pts.append((x-35+i*10,torso_top+30))
+        d.polygon(pts+[(x+40,torso_top-8),(x-40,torso_top-8)],fill='#fff6ea',outline=INK,width=3)
+    if 'collared shirt' in accessory:
+        for side in (-1,1): d.polygon([(x,torso_top+30),(x+side*30,torso_top+2),(x+side*12,torso_top-6)],fill='#e8872e',outline=INK,width=3)
+        for dy in (44,72,100): line(d,[(x-torso_w+8,torso_top+dy),(x+torso_w-8,torso_top+dy)],fill='#8e1f24',width=4)
+    if 'fur collar' in accessory:
+        d.rounded_rectangle((x-42,torso_top-16,x+42,torso_top+26),radius=18,fill='#fff6ea',outline=INK,width=3)
+        for i in range(6):
+            d.polygon([(x-torso_w+i*18,y-leg_h-6),(x-torso_w+i*18+18,y-leg_h-6),(x-torso_w+i*18+9,y-leg_h+22)],fill=top,outline=INK,width=2)
+    if 'cream chest' in accessory:
+        d.ellipse((x-26,torso_top+16,x+26,torso_top+116),fill='#f2d8ae',outline=INK,width=3)
+    if 'tailcoat' in accessory:
+        for side in (-1,1): d.polygon([(x+side*10,y-leg_h),(x+side*38,y-leg_h),(x+side*30,y-34)],fill=top,outline=INK,width=3)
+        d.polygon([(x-18,torso_top+6),(x+18,torso_top+6),(x,y-leg_h-20)],fill='#fff6ea',outline=INK,width=2)
+    if 'fur jagged' in accessory:
+        for i in range(10):
+            fx=x-torso_w+i*(torso_w*2//9)
+            d.polygon([(fx,torso_top+118),(fx+12,torso_top+118),(fx+6,torso_top+146)],fill=top,outline=INK,width=2)
+    if 'purple buttons' in accessory:
+        for dy in (42,84): d.ellipse((x-11,torso_top+dy,x+11,torso_top+dy+22),fill='#8a4fb8',outline=INK,width=2)
+        for i in range(7):
+            d.arc((x-42+i*14,torso_top+112,x-28+i*14,torso_top+132),0,180,fill='#fff6ea',width=4)
+    if 'nightgown' in accessory:
+        d.polygon([(x-torso_w,torso_top+40),(x+torso_w,torso_top+40),(x+torso_w+20,y-leg_h+24),(x-torso_w-20,y-leg_h+24)],fill='#f2b8c8',outline=INK,width=3)
+        for dx in range(-36,40,18): d.ellipse((x+dx-10,torso_top+2,x+dx+10,torso_top+22),fill='#fff6ea',outline=INK,width=2)
+    if 'stitches' in accessory:
+        for dy in (30,70,110): line(d,[(x-torso_w+8,torso_top+dy),(x+torso_w-8,torso_top+dy)],fill=INK,width=2)
+    if 'shoulder guards' in accessory:
+        for side in (-1,1): d.ellipse((x+side*(torso_w+6)-30,torso_top-8,x+side*(torso_w+6)+30,torso_top+44),fill='#f2ead8',outline='#dfba65',width=5)
+        for dy in (66,84,102): line(d,[(x-torso_w+10,torso_top+dy),(x+torso_w-10,torso_top+dy)],fill='#b8862e',width=3)
+    if 'cloud shapes' in accessory:
+        for dx,dy in [(-26,44),(22,84),(-6,118)]:
+            for ox in (-16,0,16): d.ellipse((x+dx+ox-15,torso_top+dy-13,x+dx+ox+15,torso_top+dy+13),fill='#b23a2e',outline='#fff6ea',width=3)
+        d.rectangle((x-34,torso_top-24,x+34,torso_top+18),fill='#17171c',outline='#c1272d',width=5)
+    if 'cape clasps' in accessory:
+        for side in (-1,1): d.ellipse((x+side*34-12,torso_top+8,x+side*34+12,torso_top+32),fill=INK,outline='#fff',width=2)
+        line(d,[(x,torso_top+14),(x,torso_top+52)],fill=INK,width=4)
+    if 'yellow sash' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-26,x+torso_w,y-leg_h+2),fill='#f2c230',outline=INK,width=3)
+        d.polygon([(x+torso_w-8,y-leg_h),(x+torso_w+16,y-leg_h),(x+torso_w+8,y-leg_h+52)],fill='#f2c230',outline=INK,width=3)
+    if 'white cuffs' in accessory and 'blue shorts' in accessory:
+        for side in (-1,1): d.rectangle((x+side*26-18,y-leg_h+44,x+side*26+18,y-leg_h+62),fill='#fff6ea',outline=INK,width=3)
+    if 'kanji patch' in accessory:
+        d.ellipse((x+16,torso_top+34,x+46,torso_top+64),fill='#fff6ea',outline=INK,width=2)
+        d.text((x+31,torso_top+49),'悟',font=font(19),fill=INK,anchor='mm')
+        d.rectangle((x-torso_w,y-leg_h-24,x+torso_w,y-leg_h+2),fill='#2456c8',outline=INK,width=3)
+        for side in (-1,1): d.polygon([(x+side*6,y-leg_h),(x+side*20,y-leg_h),(x+side*14,y-leg_h+44)],fill='#2456c8',outline=INK,width=2)
+    if 'shippuden jacket' in accessory:
+        d.rectangle((x-torso_w,torso_top,x+torso_w,torso_top+62),fill='#23232e',outline=INK,width=3)
+        d.rectangle((x-30,torso_top-22,x+30,torso_top+22),fill='#23232e',outline=INK,width=3)
+        line(d,[(x,torso_top+8),(x,y-leg_h)],fill=INK,width=5)
+        d.rounded_rectangle((x+18,y-leg_h+34,x+52,y-leg_h+72),radius=6,fill='#3a4658',outline=INK,width=3)
+        d.rectangle((x+14,y-leg_h+22,x+54,y-leg_h+38),fill='#fff6ea',outline=INK,width=2)
+    if 'haori' in accessory:
+        for side in (-1,1): d.polygon([(x+side*18,torso_top),(x+side*(torso_w+12),torso_top+10),(x+side*(torso_w+8),y-leg_h+16),(x+side*24,y-leg_h+16)],fill='#4a3226',outline=INK,width=3)
+        for i in range(4):
+            for j in range(2):
+                d.rectangle((x-38+i*19,torso_top+78+j*19,x-19+i*19,torso_top+97+j*19),fill='#c1272d' if (i+j)%2 else '#fff6ea',outline=INK,width=2)
+    if 'cropped jacket' in accessory:
+        d.rectangle((x-torso_w,torso_top,x+torso_w,torso_top+78),fill='#6b4a3a',outline=INK,width=3)
+        d.polygon([(x-24,torso_top+4),(x+24,torso_top+4),(x+16,torso_top+92),(x-16,torso_top+92)],fill='#fff6ea',outline=INK,width=2)
+        for side in (-1,1):
+            d.rounded_rectangle((x+side*(torso_w+18)-20,y-leg_h-34,x+side*(torso_w+18)+20,y-leg_h+44),radius=6,fill='#3a4658',outline=INK,width=3)
+            line(d,[(x+side*10,torso_top+30),(x-side*30,y-leg_h-10)],fill='#3a2a22',width=8)
+    if 'striped top' in accessory:
+        for dy in range(18,132,24): d.rectangle((x-torso_w+4,torso_top+dy,x+torso_w-4,torso_top+dy+12),fill='#fff6ea')
+    if 'jeans' in accessory:
+        for side in (-1,1):
+            line(d,[(x+side*26-10,y-leg_h+10),(x+side*26-10,y-24)],fill='#7fb8d8',width=3)
+            d.rectangle((x+side*26-14,y-leg_h+4,x+side*26+14,y-leg_h+28),outline='#dfba65',width=3)
+    if 'trunks' in accessory and 'black cowl' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-28,x+torso_w,y-leg_h+18),fill=INK,outline=INK,width=3)
+    if 'utility pouches' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-30,x+torso_w,y-leg_h-4),fill='#dfba65',outline=INK,width=3)
+        for dx in range(-42,46,21): d.rectangle((x+dx-9,y-leg_h-28,x+dx+9,y-leg_h-6),fill='#c8a24a',outline=INK,width=2)
+    if 'blue sides' in accessory:
+        for side in (-1,1): d.polygon([(x+side*torso_w,torso_top),(x+side*22,torso_top+20),(x+side*22,y-leg_h),(x+side*torso_w,y-leg_h)],fill='#2456a6',outline=INK,width=2)
+    if 'yellow belt' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-34,x+torso_w,y-leg_h-12),fill='#f2c230',outline=INK,width=3)
+        d.ellipse((x-11,y-leg_h-32,x+11,y-leg_h-14),fill='#dfba65',outline=INK,width=2)
+    if 'big shield' in accessory:
+        d.polygon([(x-38,torso_top+22),(x+38,torso_top+22),(x+26,torso_top+78),(x,torso_top+96),(x-26,torso_top+78)],fill='#ffd778',outline='#c1272d',width=6)
+        d.text((x,torso_top+54),'S',font=font(42),fill='#c1272d',anchor='mm')
+    if 'gold arms' in accessory:
+        d.rectangle((x-torso_w+8,torso_top+76,x+torso_w-8,torso_top+104),fill='#dfba65',outline=INK,width=2)
+    if 'split jacket' in accessory:
+        d.polygon([(x-torso_w,torso_top),(x,torso_top),(x,y-leg_h),(x-torso_w,y-leg_h)],fill='#e06a8a',outline=INK,width=3)
+        d.polygon([(x,torso_top),(x+torso_w,torso_top),(x+torso_w,y-leg_h),(x,y-leg_h)],fill='#5b8ad0',outline=INK,width=3)
+        d.polygon([(x-22,torso_top+6),(x+22,torso_top+6),(x+14,y-leg_h-8),(x-14,y-leg_h-8)],fill='#fff6ea',outline=INK,width=2)
+        d.rectangle((x-26,torso_top-12,x+26,torso_top+8),fill=INK,outline=INK,width=2)
+    if 'leotard' in accessory:
+        d.polygon([(x-30,torso_top+8),(x+30,torso_top+8),(x+24,y-leg_h+20),(x-24,y-leg_h+20)],fill='#17171c',outline=INK,width=3)
+        d.ellipse((x-12,torso_top+2,x+12,torso_top+26),fill='#dfba65',outline=INK,width=2)
+        d.ellipse((x-6,torso_top+8,x+6,torso_top+20),fill='#c1272d')
     if 'gem belt' in accessory:
         d.rectangle((x-torso_w,y-leg_h-20,x+torso_w,y-leg_h+2),fill='#dfba65',outline=INK,width=3)
         for dx in (-30,0,30): d.ellipse((x+dx-8,y-leg_h-17,x+dx+8,y-leg_h-1),fill='#c1272d',outline=INK,width=2)
@@ -519,13 +636,21 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         elbow=((shoulder[0]+hand[0])/2+side*10,(shoulder[1]+hand[1])/2+16)
         line(d,[shoulder,elbow,hand],fill=top,width=30)
         line(d,[shoulder,elbow,hand],width=3)
-        glove='#c1272d' if 'red gloves' in accessory else '#fff6ea' if 'white gloves' in accessory else INK if 'black gloves' in accessory else skin
+        glove='#c1272d' if 'red gloves' in accessory or 'gauntlets' in accessory else '#fff6ea' if 'white gloves' in accessory else INK if 'black gloves' in accessory else skin
         d.ellipse((hand[0]-13,hand[1]-13,hand[0]+13,hand[1]+13),fill=glove,outline=INK,width=3)
         hands.append(hand)
         if 'wristbands' in accessory:
             d.ellipse((hand[0]-16,hand[1]-16,hand[0]+16,hand[1]+16),outline='#2456c8',width=7)
         if 'shoulder tattoo' in accessory and side<0:
             d.text((shoulder[0],shoulder[1]+18),'✿',font=font(26),fill='#2456a6',anchor='mm')
+        if 'gauntlets' in accessory:
+            line(d,[elbow,hand],fill='#c1272d',width=34)
+        if 'gauntlet fins' in accessory:
+            for i in range(3):
+                fx=elbow[0]+(hand[0]-elbow[0])*i//3; fy=elbow[1]+(hand[1]-elbow[1])*i//3
+                d.polygon([(fx,fy),(fx+side*26,fy-10),(fx,fy+14)],fill=INK,outline=INK,width=2)
+        if 'tan arms' in accessory:
+            line(d,[shoulder,elbow,hand],fill='#f2d8ae',width=20)
         if 'stick arms' in accessory:
             line(d,[shoulder,elbow,hand],fill='#6b4423',width=7)
             for a in (-18,0,18): line(d,[hand,(hand[0]+a,hand[1]-22)],fill='#6b4423',width=4)
@@ -566,6 +691,10 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     elif style=='buns':
         d.pieslice((x-head_r-4,cy-head_r-8,x+head_r+4,cy+head_r),180,360,fill=hair,outline=INK,width=3)
         for side in (-1,1): d.ellipse((x+side*head_r-20,cy-head_r-30,x+side*head_r+20,cy-head_r+10),fill=hair,outline=INK,width=3)
+    elif style=='bob':
+        d.rounded_rectangle((x-head_r-8,cy-head_r-8,x+head_r+8,cy+head_r-6),radius=30,fill=hair,outline=INK,width=3)
+        d.ellipse((x-head_r+10,cy-head_r+18,x+head_r-10,cy+head_r-2),fill=skin)
+        d.pieslice((x-head_r-6,cy-head_r-10,x+head_r+6,cy+head_r-18),180,360,fill=hair,outline=INK,width=3)
     elif style=='swoop':
         d.pieslice((x-head_r-4,cy-head_r-10,x+head_r+4,cy+head_r),180,360,fill=hair,outline=INK,width=3)
         d.polygon([(x-head_r,cy-head_r+18),(x+head_r,cy-head_r+8),(x+head_r-8,cy-head_r+26),(x-head_r+16,cy-head_r+28)],fill=hair,outline=INK,width=3)
@@ -580,7 +709,7 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     elif style=='hat':
         if 'pointed' in accessory or 'elf hat' in accessory:
             d.polygon([(x-head_r-6,cy-head_r+22),(x+10,cy-head_r-78),(x+head_r+8,cy-head_r+22)],fill=top,outline=INK,width=4)
-            d.ellipse((x+2,cy-head_r-88,x+20,cy-head_r-70),fill='#fff6ea',outline=INK,width=3)
+            d.ellipse((x+2,cy-head_r-88,x+20,cy-head_r-70),fill='#fff6ea',outline=INK,width=3) if 'no pom' not in accessory else None
             d.rounded_rectangle((x-head_r-10,cy-head_r+14,x+head_r+10,cy-head_r+30),radius=8,fill='#fff6ea',outline=INK,width=3)
         elif 'straw hat' in accessory:
             d.ellipse((x-head_r-34,cy-head_r+2,x+head_r+34,cy-head_r+30),fill='#e8c96a',outline=INK,width=4)
@@ -595,9 +724,16 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         d.ellipse((x+8,cy-head_r-72,x+26,cy-head_r-54),fill='#ffd778',outline=INK,width=3)
         d.rounded_rectangle((x-head_r-8,cy-head_r+12,x+head_r+8,cy-head_r+26),radius=7,fill='#c1272d',outline=INK,width=3)
     if 'top hat' in accessory:
-        d.rectangle((x-30,cy-head_r-66,x+30,cy-head_r+12),fill=INK,outline=INK,width=3)
-        d.ellipse((x-head_r-22,cy-head_r+2,x+head_r+22,cy-head_r+24),fill=INK,outline=INK,width=3)
-        d.rectangle((x-30,cy-head_r-12,x+30,cy-head_r+4),fill='#c1272d')
+        hat_c='#8a94a6' if 'grey' in accessory else INK
+        d.rectangle((x-30,cy-head_r-66,x+30,cy-head_r+12),fill=hat_c,outline=INK,width=3)
+        d.ellipse((x-head_r-22,cy-head_r+2,x+head_r+22,cy-head_r+24),fill=hat_c,outline=INK,width=3)
+        if 'pink flower' in accessory:
+            for a in range(6):
+                import math as _m
+                d.ellipse((x+34+_m.cos(a)*13-9,cy-head_r-34+_m.sin(a)*13-9,x+34+_m.cos(a)*13+9,cy-head_r-34+_m.sin(a)*13+9),fill='#e8a7bf',outline=INK,width=2)
+            d.ellipse((x+26,cy-head_r-42,x+42,cy-head_r-26),fill='#ffd778')
+        else:
+            d.rectangle((x-30,cy-head_r-12,x+30,cy-head_r+4),fill='#c1272d')
     if 'headband' in accessory or 'forehead protector' in accessory:
         d.rectangle((x-head_r,cy-head_r+16,x+head_r,cy-head_r+38),fill='#2456c8' if 'headband' in accessory else '#3a4658',outline=INK,width=3)
         d.rounded_rectangle((x-18,cy-head_r+19,x+18,cy-head_r+35),radius=4,fill='#c8d4dc',outline=INK,width=2)
@@ -663,6 +799,110 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     if 'red scarf' in accessory:
         d.rounded_rectangle((x-42,torso_top-18,x+42,torso_top+20),radius=16,fill='#c1272d',outline=INK,width=3)
         d.rectangle((x+18,torso_top+14,x+40,torso_top+74),fill='#c1272d',outline=INK,width=3)
+    # Reference face specials.
+    if 'blue eyes' in accessory or 'pink eyes' in accessory or 'red eyes' in accessory:
+        ec='#2e6fd0' if 'blue eyes' in accessory else '#e06a9a' if 'pink eyes' in accessory else '#c1272d'
+        for dx in (-18,18): d.ellipse((x+dx-7,cy-14,x+dx+7,cy+4),fill=ec,outline=INK,width=2)
+    if 'lashes' in accessory:
+        for dx in (-18,18):
+            for a in (-12,0,12): line(d,[(x+dx+a//2,cy-18),(x+dx+a,cy-28)],width=3)
+    if 'rosy cheeks' in accessory:
+        for dx in (-30,30): d.ellipse((x+dx-11,cy+10,x+dx+11,cy+26),fill='#f2a7a7')
+    if 'hollow sockets' in accessory:
+        for dx in (-19,19): d.ellipse((x+dx-17,cy-24,x+dx+17,cy+16),fill=INK)
+        for dx in (-7,7): d.ellipse((x+dx-3,cy+12,x+dx+3,cy+22),fill=INK)
+        d.arc((x-30,cy+10,x+32,cy+48),15,165,fill=INK,width=4)
+        for dx in range(-24,28,12): line(d,[(x+dx,cy+30),(x+dx,cy+42)],width=3)
+    if 'white slits' in accessory:
+        d.rounded_rectangle((x-head_r,cy-head_r,x+head_r,cy+16),radius=20,fill='#17171c',outline=INK,width=3)
+        for side in (-1,1):
+            d.polygon([(x+side*34,cy-16),(x+side*6,cy-6),(x+side*10,cy+6),(x+side*32,cy-2)],fill='#fff')
+            d.polygon([(x+side*30,cy-head_r+12),(x+side*38,cy-head_r-52),(x+side*12,cy-head_r+2)],fill='#17171c',outline=INK,width=3)
+    if 'teardrop lenses' in accessory:
+        for side in (-1,1):
+            d.polygon([(x+side*38,cy-22),(x+side*6,cy-14),(x+side*12,cy+18),(x+side*34,cy+10)],fill='#fff',outline=INK,width=4)
+    if 'deadpan' in accessory or 'blank face' in accessory:
+        d.rectangle((x-34,cy+14,x+34,cy+42),fill=skin)
+        line(d,[(x-13,cy+28),(x+13,cy+28)],width=4)
+        if 'blank face' in accessory:
+            for dx in (-18,18):
+                d.ellipse((x+dx-13,cy-20,x+dx+13,cy+8),fill='#fff',outline=INK,width=3)
+                d.ellipse((x+dx-3,cy-10,x+dx+3,cy-2),fill=INK)
+    if 'scowl' in accessory or 'brow ridge' in accessory:
+        for side in (-1,1): line(d,[(x+side*36,cy-28),(x+side*6,cy-14)],width=8)
+        d.rectangle((x-30,cy+16,x+30,cy+44),fill=skin)
+        if 'grimace' in accessory:
+            d.rounded_rectangle((x-24,cy+18,x+24,cy+42),radius=6,fill='#fff',outline=INK,width=3)
+            for dx in range(-16,20,11): line(d,[(x+dx,cy+19),(x+dx,cy+41)],width=2)
+        else:
+            line(d,[(x-14,cy+34),(x+16,cy+28)],width=4)
+    if 'toothy grin' in accessory:
+        d.rounded_rectangle((x-26,cy+14,x+28,cy+42),radius=10,fill='#fff',outline=INK,width=3)
+        for dx in range(-14,24,12): line(d,[(x+dx,cy+16),(x+dx,cy+40)],width=2)
+    if 'tear troughs' in accessory:
+        for side in (-1,1): line(d,[(x+side*10,cy+2),(x+side*16,cy+34)],fill='#8a6b5a',width=3)
+    if 'muzzle' in accessory and 'bamboo' not in accessory:
+        d.ellipse((x-34,cy+2,x+34,cy+48),fill='#f2d8ae',outline=INK,width=3)
+        if 'glowing nose' in accessory:
+            d.ellipse((x-15,cy+8,x+15,cy+38),fill='#e02a2a',outline=INK,width=3)
+            for a in range(8):
+                import math as _m
+                line(d,[(x+_m.cos(a)*20,cy+23+_m.sin(a)*20),(x+_m.cos(a)*30,cy+23+_m.sin(a)*30)],fill='#ffb3b3',width=3)
+        if 'joined eyes' in accessory:
+            d.ellipse((x-30,cy-34,x+30,cy+10),fill='#fff',outline=INK,width=3)
+            for dx in (-11,11): d.ellipse((x+dx-6,cy-22,x+dx+6,cy-2),fill='#2e8a4f',outline=INK,width=2)
+            d.ellipse((x-8,cy+8,x+8,cy+20),fill=INK)
+    if 'tongue' in accessory:
+        d.rounded_rectangle((x-11,cy+24,x+13,cy+72),radius=11,fill='#c1274d',outline=INK,width=3)
+        for dx in (-18,18): d.polygon([(x+dx-7,cy+18),(x+dx+7,cy+18),(x+dx,cy+36)],fill='#fff',outline=INK,width=2)
+    if 'button nose' in accessory:
+        d.ellipse((x-12,cy+4,x+12,cy+28),fill='#c1272d',outline=INK,width=3)
+        d.arc((x-22,cy+16,x+24,cy+44),15,165,fill='#2456c8',width=5)
+    if 'blue brows' in accessory:
+        for side in (-1,1): d.arc((x+side*26-16,cy-34,x+side*26+16,cy-12),180,360,fill='#7fb8d8',width=6)
+        d.arc((x-20,cy+8,x+22,cy+40),15,165,fill='#c1272d',width=6)
+    if 'big nose' in accessory:
+        d.ellipse((x-20,cy-2,x+22,cy+34),fill='#f2b98a',outline=INK,width=3)
+        for side in (-1,1): d.rounded_rectangle((x+side*(head_r-2)-8,cy-16,x+side*(head_r-2)+8,cy+22),radius=6,fill=hair,outline=INK,width=2)
+    if 'cap circle' in accessory:
+        d.ellipse((x-17,cy-head_r-26,x+17,cy-head_r+8),fill='#fff',outline=INK,width=2)
+        d.text((x,cy-head_r-9),'M',font=font(24),fill='#c1272d',anchor='mm')
+    if 'faceplate shape' in accessory:
+        d.polygon([(x-36,cy-head_r+18),(x+36,cy-head_r+18),(x+28,cy+22),(x+14,cy+head_r-6),(x-14,cy+head_r-6),(x-28,cy+22)],fill='#f2c14e',outline=INK,width=3)
+        for side in (-1,1): d.polygon([(x+side*30,cy-12),(x+side*6,cy-16),(x+side*10,cy+2),(x+side*28,cy+2)],fill='#bfe8ff',outline=INK,width=2)
+        line(d,[(x-13,cy+28),(x+13,cy+28)],width=4)
+    if 'bangs' in accessory:
+        d.rectangle((x-head_r+4,cy-head_r+6,x+head_r-4,cy-head_r+34),fill=hair,outline=INK,width=2)
+    if 'braids visible' in accessory:
+        for side in (-1,1):
+            for i in range(6):
+                d.ellipse((x+side*(head_r-4)-13,cy+6+i*24,x+side*(head_r-4)+13,cy+32+i*24),fill='#17171c',outline='#5a5a66',width=3)
+    if 'antenna curls' in accessory:
+        for side in (-1,1):
+            d.arc((x+side*22-18,cy-head_r-52,x+side*22+18,cy-head_r-8),270,90,fill=hair,width=6)
+    if 'feather hat' in accessory:
+        d.polygon([(x+30,cy-head_r-34),(x+66,cy-head_r-78),(x+52,cy-head_r-22)],fill='#c1272d',outline=INK,width=2)
+        d.polygon([(x,cy-head_r-66),(x+head_r,cy-head_r+16),(x,cy-head_r+16)],fill='#f2c230',outline=INK,width=2)
+    if 'flame hair' in accessory or 'goku hair' in accessory or 'naruto hair' in accessory:
+        spikes=[(-42,-18),(-34,-74),(-16,-34),(-8,-92),(6,-40),(18,-84),(30,-36),(44,-62),(42,-14)]
+        pts=[(x-head_r,cy-head_r+24)]+[(x+dx,cy-head_r+dy) for dx,dy in spikes]+[(x+head_r,cy-head_r+24)]
+        d.polygon(pts,fill=hair,outline=INK,width=3)
+    if 'wavy hair' in accessory:
+        for side in (-1,1):
+            for i in range(5):
+                d.ellipse((x+side*(head_r+2)-24,cy-head_r+18+i*34,x+side*(head_r+2)+24,cy-head_r+62+i*34),fill=hair,outline=INK,width=3)
+    if 'hair ends' in accessory:
+        for side in (-1,1): d.rectangle((x+side*(head_r-2)-15,cy+92,x+side*(head_r-2)+15,cy+132),fill='#e07a2e',outline=INK,width=2)
+    if 'blonde roots' in accessory:
+        d.pieslice((x-head_r-4,cy-head_r-10,x+head_r+4,cy+head_r-20),180,360,fill='#f2d8ae',outline=INK,width=3)
+    if 'quills back' in accessory:
+        for i,dy in enumerate((-30,-6,20,44)):
+            d.polygon([(x-18,cy-head_r+dy+30),(x-96,cy-head_r+dy+58),(x-10,cy-head_r+dy+62)],fill=hair,outline=INK,width=3)
+        for side in (-1,1):
+            d.polygon([(x+side*24,cy-head_r+12),(x+side*40,cy-head_r-34),(x+side*8,cy-head_r-2)],fill=hair,outline=INK,width=3)
+            d.polygon([(x+side*24,cy-head_r+2),(x+side*33,cy-head_r-22),(x+side*15,cy-head_r-2)],fill='#f2d8ae')
+    if 'flat hair' in accessory:
+        d.rounded_rectangle((x-head_r+4,cy-head_r-4,x+head_r-4,cy-head_r+26),radius=10,fill=hair,outline=INK,width=3)
     if pose=='laugh':
         d.pieslice((x-16,cy+12,x+18,cy+42),0,180,fill='#5c2e2e',outline=INK,width=3)
     elif pose in ('soft','toast','agree','wave','present'):
@@ -788,6 +1028,22 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
             d.ellipse((hx+dx-8,hy+dy-8,hx+dx+8,hy+dy+8),fill='#fff6ea')
         d.rounded_rectangle((hx-18,hy-8,hx+18,hy+36),radius=10,fill='#f2d8ae',outline=INK,width=3)
         for dx in (-9,9): d.ellipse((hx+dx-3,hy+8,hx+dx+3,hy+18),fill=INK)
+    elif 'wreath' in held:
+        d.ellipse((hx-38,hy-38,hx+38,hy+38),outline='#2e7d4f',width=18)
+        for a in range(10):
+            import math as _m
+            d.ellipse((hx+_m.cos(a)*34-6,hy+_m.sin(a)*34-6,hx+_m.cos(a)*34+6,hy+_m.sin(a)*34+6),fill='#c1272d')
+        d.polygon([(hx,hy+34),(hx-24,hy+52),(hx-22,hy+24)],fill='#c1272d',outline=INK,width=2)
+        d.polygon([(hx,hy+34),(hx+24,hy+52),(hx+22,hy+24)],fill='#c1272d',outline=INK,width=2)
+    elif 'birch switches' in held:
+        for a in (-26,-8,10,28): line(d,[(hx,hy+42),(hx+a,hy-58)],fill='#8e6b4a',width=6)
+        d.rectangle((hx-14,hy+28,hx+14,hy+46),fill='#5a3a22',outline=INK,width=2)
+    elif 'dead flower' in held:
+        d.arc((hx-8,hy-58,hx+34,hy+34),90,270,fill='#5a7a4a',width=5)
+        for a in range(6):
+            import math as _m
+            d.ellipse((hx-8+_m.cos(a)*18-11,hy-58+_m.sin(a)*18-11,hx-8+_m.cos(a)*18+11,hy-58+_m.sin(a)*18+11),fill='#8a6b7a',outline=INK,width=2)
+        d.ellipse((hx-18,hy-68,hx+2,hy-48),fill='#5a4a3a')
     elif 'gold ring' in held:
         d.ellipse((hx-30,hy-30,hx+30,hy+30),outline='#ffd778',width=13)
         d.ellipse((hx-30,hy-30,hx+30,hy+30),outline='#b8862e',width=2)
