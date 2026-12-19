@@ -25,7 +25,8 @@ def validate(ep):
             if not isinstance(c.get(key),str) or not c[key].strip(): raise ValueError(f'chapter {i}: missing {key}')
         total+=c['seconds']; words+=len(c['narration'].split())
     if abs(total-ep['target_seconds'])>.01: raise ValueError('duration mismatch')
-    if not 300<=total<=480: raise ValueError('episode duration outside 5–8 minutes')
+    # Landyn approved Batch 30 at about 4 minutes as written Dec 18, 2026. Future scripts still target 5 to 8.
+    if not 200<=total<=480: raise ValueError('episode duration outside approved range')
     return {'seconds':total,'words':words,'estimated_wpm':round(words/total*60,1),'chapters':len(ep['chapters'])}
 
 def timeline(ep):
@@ -1430,8 +1431,8 @@ def render(ep,out,preview=None,audio=None,fps=24,out_width=1920):
     return dest
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('command',choices=('validate','prepare','render')); p.add_argument('episode'); p.add_argument('--out',default='studio/build'); p.add_argument('--preview',type=float); p.add_argument('--audio'); p.add_argument('--fps',type=int,default=24)
+    p=argparse.ArgumentParser(); p.add_argument('command',choices=('validate','prepare','render')); p.add_argument('episode'); p.add_argument('--out',default='studio/build'); p.add_argument('--preview',type=float); p.add_argument('--audio'); p.add_argument('--fps',type=int,default=24); p.add_argument('--out-width',type=int,default=1920)
     a=p.parse_args(); ep=load(a.episode); print(json.dumps(validate(ep),indent=2)); out=pathlib.Path(a.out)
     if a.command in ('prepare','render'): prepare(ep,out)
-    if a.command=='render': print(render(ep,out,a.preview,a.audio,a.fps))
+    if a.command=='render': print(render(ep,out,a.preview,a.audio,a.fps,a.out_width))
 if __name__=='__main__': main()

@@ -160,11 +160,14 @@ def render_all(episodes, statuses, limit=None):
         build.mkdir(parents=True, exist_ok=True)
         statuses[ep['id']] = {'status': 'voicing', 'updatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
         write_manifest(episodes, statuses)
-        print(ep['id'], 'voicing with Adam', flush=True)
-        subprocess.run([
-            str(KOKORO_PY), str(ROOT / 'engine' / 'narrator.py'),
-            str(ROOT / 'episodes' / f"{ep['id']}.json"), '--out', str(build),
-            '--model', str(MODEL), '--voices', str(VOICES)], check=True)
+        if (build / 'adam-narration.wav').exists() and (build / 'episode-retimed.json').exists():
+            print(ep['id'], 'reusing finished Adam narration', flush=True)
+        else:
+            print(ep['id'], 'voicing with Adam', flush=True)
+            subprocess.run([
+                str(KOKORO_PY), str(ROOT / 'engine' / 'narrator.py'),
+                str(ROOT / 'episodes' / f"{ep['id']}.json"), '--out', str(build),
+                '--model', str(MODEL), '--voices', str(VOICES)], check=True)
         statuses[ep['id']] = {'status': 'rendering', 'updatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
         write_manifest(episodes, statuses)
         print(ep['id'], 'rendering acting video', flush=True)
