@@ -1,0 +1,94 @@
+{
+  "id": "buddy",
+  "name": "Buddy",
+  "title": "What If Buddy the Elf Was In Your Family?",
+  "genre": "Christmas comedy",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#2e7d4f",
+    "bottom": "#f2c230",
+    "hair": "#6b4423",
+    "hair_style": "hat",
+    "accessory": "green elf hat and syrup bottle",
+    "build": "tall"
+  },
+  "home": "a New York apartment decorated like the North Pole exploded politely",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Buddy hangs paper snowflakes over the crib, boy reaches, Buddy claps with huge joy",
+      "narration": "You are one, and Buddy treats your first Christmas like a parade that needs more confetti. Buddy hangs paper snowflakes over your crib, sings your name in harmony, and calls your first laugh the best sound in New York. Buddy tries to put syrup on your mashed peas, then respectfully eats the peas himself. Every visitor gets a hug from Buddy and a tour of your tiny socks. Buddy believes smiling is a full time job, and Buddy clocks in early. You grow up thinking joy is supposed to be loud, kind, and slightly covered in glitter.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "action": "Buddy shares a giant cookie with boy, Buddy waves at strangers, boy points at a revolving door",
+      "narration": "At four, Buddy takes you through revolving doors until security gently suggests a new hobby. Buddy knows every mall Santa by first name and ranks their beard quality with total seriousness. Buddy buys you a cookie bigger than your head and asks if the four food groups still count on weekends. When you get shy around strangers, Buddy introduces you like a celebrity arriving at a premiere. Buddy never laughs at your fears. Buddy believes every day deserves a little music, a little sugar, and somebody cheering. Buddy just holds your hand, hums loudly, and turns a scary elevator ride into a musical number.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Buddy delivers handmade cards to classmates, boy presents one, Buddy decorates the classroom door",
+      "narration": "At eight, Buddy volunteers at your school and becomes more famous than the principal. Buddy decorates the classroom door, remembers every kid's favorite color, and apologizes to a chair after bumping into it. You worry Buddy is too much until a new student cries at lunch. Buddy sits down, shares candy, and invents a secret handshake on the spot. Buddy teaches you that being cool is less important than being kind first. Your teacher gives Buddy a gold star. Buddy wears it on his forehead all day, because Buddy believes praise should be visible from space.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Boy and Buddy build a toy workshop conveyor, Buddy tests it, boy ducks from flying ribbons",
+      "narration": "At twelve, Buddy helps you build a toy workshop in the garage that produces more ribbon than toys. Buddy tests every invention by cheering before it works, which is supportive and scientifically useless. When you lose a competition, Buddy throws you a tiny parade with pots, spoons, and a banner that says still great. Buddy also writes letters to Santa for the whole block, including the grumpy neighbor who pretends not to care. Buddy notices when people need cheering before they say it. You start noticing too, even when you try to act too old for magic.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Buddy waves at boy's date, Buddy offers cocoa, boy hides face then laughs",
+      "narration": "At sixteen, Buddy meets your date wearing bells and carrying cocoa like a holiday waiter. Buddy asks about favorite songs, least favorite vegetables, and whether your date believes in Santa. You want to disappear, but Buddy remembers every answer and sends a thank you card the next day. When your heart gets bruised later, Buddy does not say cheer up. Buddy builds a blanket fort, brings spaghetti, and sits with you until laughing feels possible again. Buddy believes every day deserves a little music, a little sugar, and somebody cheering. Buddy is embarrassing in public and perfect in private, which might be the most family trait imaginable.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Adult boy and Buddy toast with cocoa under city lights, Buddy hugs boy, snow falls",
+      "narration": "At twenty one, you bring Buddy to see the city lights and Buddy still gasps like it is the first time. Buddy thanks strangers for decorating, compliments a traffic cone, and cries happy tears at a choir. You tell Buddy that Buddy taught you joy is not naive, it is a choice you practice. Buddy hugs you so hard your ribs file a complaint. Then Buddy asks if growing up means you still get snow days. You promise Buddy every snow day, forever. Buddy believes you instantly, because Buddy has always believed in you first.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "glitter",
+      "action": "Buddy throws gentle glitter, boy laughs, Buddy waves at the skyline",
+      "narration": "Buddy taught you that kindness can be loud and still be real. Buddy made ordinary days feel like celebrations worth dressing up for. Now Buddy gets a front row seat to your grown up life. Buddy would hug everyone. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Buddy",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

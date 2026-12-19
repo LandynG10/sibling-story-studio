@@ -1,0 +1,94 @@
+{
+  "id": "goku",
+  "name": "Goku",
+  "title": "What If Goku Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f0c39a",
+    "top": "#e06a1e",
+    "bottom": "#e06a1e",
+    "hair": "#14141c",
+    "hair_style": "spiky",
+    "accessory": "blue belt and wristbands",
+    "build": "stocky"
+  },
+  "home": "a mountain house with a giant rice cooker and training logs",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Goku rocks crib too fast, slows down, grins",
+      "narration": "You are born, and Goku asks if babies like rice yet. Goku rocks your crib too fast, catches himself, and slows down with a sheepish grin. When you grab Goku's finger, Goku declares your grip promising for future training. Goku places a tiny orange blanket over you and calls it your first uniform. Your mobile has clouds, and Goku promises to introduce you to a very friendly one someday. Then Goku naps on the floor beside you, stomach growling like a friendly drum. Goku checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "breakfast",
+      "action": "Goku stacks pancakes, boy counts bites, both laugh",
+      "narration": "At four, Goku makes breakfast in portions that alarm the neighbors. Goku stacks pancakes, eggs, rice, and somehow a second breakfast for emergencies. When you ask for one bite, Goku gives you a plate and a lesson in sharing. Goku teaches you to stretch before playing, then races you to the mailbox and loses on purpose. You ride on Goku's shoulders while Goku pretends the driveway is a mountain trail. Then Goku cooks again, because adventure makes Goku hungry and happiness makes Goku hungrier. Goku laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Goku counts on fingers, boy teaches Goku spelling",
+      "narration": "At eight, Goku helps with homework by counting on his fingers and asking you to check. Goku reads your spelling list like it is a secret martial arts scroll. When your teacher asks about family hobbies, you say eating, training, and napping in that order. Goku shows up to the school picnic with enough food for three classes. Your friends ask Goku to fly, and Goku instead teaches everyone a very serious crab walk. Then Goku carries you home at sunset, telling stories about friends who became family. Goku watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Goku builds obstacle course, boy times Goku with stopwatch",
+      "narration": "At twelve, Goku builds a backyard obstacle course from logs, tires, and pure optimism. Goku times you with a stopwatch and cheers every single improvement. When you fall into the grass, Goku flops down beside you so it looks intentional. Goku says getting stronger is fun, but getting kinder is the real training. You finally beat your best time, and Goku celebrates with a victory snack parade. Then Goku lets you time him, and Goku finishes before the stopwatch understands what happened. Goku keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Goku practices formal bow, boy laughs, Goku waves date in",
+      "narration": "At sixteen, Goku practices a formal bow for your dance date and nearly headbutts the door. Goku asks if dances include dinner, second dinner, or at least heroic snacks. When your date arrives, Goku waves with both hands and offers them a rice ball. Goku tells you to be yourself, because pretending is exhausting and bad for digestion. You come home late, and Goku is awake doing quiet pushups in the kitchen. Then Goku asks about your night while reheating leftovers for both of you. Goku pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Goku serves huge meal, old orange blanket folded nearby",
+      "narration": "At twenty one, you return home and Goku cooks like the whole mountain is visiting. Goku shows you the tiny orange blanket, folded carefully in a drawer with training belts. Goku admits that protecting the world felt simple compared to watching you grow up. Goku says every meal you shared taught him that home is a place you return to. You challenge Goku to an eating contest and lose with dignity. Then Goku hugs you hard enough to lift you off the ground, laughing like no time passed. Goku looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "ribbon",
+      "action": "Goku ties ribbon on rice cooker, boy shakes head smiling",
+      "narration": "Goku taught you a big heart needs big meals and bigger patience. Goku still calls after training to ask what you ate. You keep a spare snack ready because Goku trained you well. Some families pass heirlooms, but Goku passed appetite, courage, and joy. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Goku",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

@@ -1,0 +1,94 @@
+{
+  "id": "vegeta",
+  "name": "Vegeta",
+  "title": "What If Vegeta Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f0c8a0",
+    "top": "#20306e",
+    "bottom": "#f2f2f2",
+    "hair": "#14141c",
+    "hair_style": "spiky",
+    "accessory": "white gloves and gold chest armor",
+    "build": "stocky"
+  },
+  "home": "a gravity training house with a royal crest on the fridge",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Vegeta crosses arms, then awkwardly holds baby toward window",
+      "narration": "You are born on a quiet morning, and Vegeta immediately declares the room too soft for a warrior. Vegeta checks your tiny grip like it is a power level reading. When you cry, Vegeta panics, then pretends the crying was a battle cry he approved. Vegeta places your blanket perfectly straight, because even naps require discipline in his house. Your first toy is a plush planet, and Vegeta warns you never to blow up anything before breakfast. Then Vegeta falls asleep in the chair, still scowling, one hand guarding your crib like a royal sentry. Vegeta checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Vegeta adjusts gravity dial while boy floats with cereal",
+      "narration": "At four, your playroom has a gravity dial, and Vegeta calls it character development. Vegeta sets breakfast to slightly heavier than normal, so your spoon feels like a heroic quest. When you ask for a cartoon, Vegeta schedules it after one hundred tiny pushups. Vegeta insists Saiyan pride means finishing your vegetables, even the green ones that look suspicious. You hide peas under your napkin, and Vegeta finds them instantly, because Vegeta has survived worse ambushes. Then Vegeta eats one pea himself, nods once, and calls it a royal sacrifice. Vegeta laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Vegeta signs report card with dramatic flourish, boy presents project",
+      "narration": "At eight, your teacher asks what your family does for fun, and you say training until the floor complains. Vegeta attends parent night in full armor, because Vegeta refuses to be outdressed by civilians. When your science project volcano erupts early, Vegeta calls it a promising Final Flash. Vegeta helps you rebuild it stronger, with labels, backup labels, and a warning sign. Your classmates ask if Vegeta is famous, and Vegeta says royalty does not need introductions. Then Vegeta carries your project home carefully, like it might surpass him someday. Vegeta watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Vegeta drills flashcards at super speed, boy races to answer",
+      "narration": "At twelve, Vegeta turns homework into a tournament bracket on the kitchen wall. Vegeta quizzes you during dinner, during commercials, and once during a thunderstorm. When you miss a math problem, Vegeta does not yell, he simply adds it to tomorrow's rematch list. Vegeta teaches you that pride is useless if you quit before the answer appears. You finally beat Vegeta at a card game, and Vegeta demands a best of ninety nine. Then Vegeta smiles for half a second, which in Vegeta language counts as a parade. Vegeta keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Vegeta inspects dance outfit, adjusts boy collar, stands guard",
+      "narration": "At sixteen, Vegeta inspects your dance outfit like armor before a tournament. Vegeta adjusts your collar, checks your shoes, and warns the mirror to behave. When your date arrives, Vegeta asks three questions and somehow makes hello sound like a challenge. Vegeta lends you his jacket, then pretends it was only for temperature control. You return home late, and Vegeta is awake, training in the dark like a disappointed statue. Then Vegeta asks if you had fun, and Vegeta actually listens to the whole answer. Vegeta pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Vegeta pours cocoa, slides photo album across table",
+      "narration": "At twenty one, you come home and find Vegeta waiting with two mugs and an old photo album. Vegeta shows you the planet plush, now repaired with royal blue thread. Vegeta admits he was terrified the day you were born, because protecting someone felt harder than fighting. Vegeta says pride kept him standing, but family taught him where to stand. You tease Vegeta for getting sentimental, and Vegeta threatens to increase gravity on your chair. Then Vegeta raises his mug first, a prince toasting the kid who made his house a home. Vegeta looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "ribbon",
+      "action": "Vegeta ties ribbon on plush planet, boy laughs, both toast",
+      "narration": "Vegeta never became soft, exactly, but Vegeta learned strength can sit at a table. Vegeta still trains at dawn and checks your grip when you visit. You keep the plush planet where Vegeta can pretend not to look. Some families inherit crowns, but Vegeta gave you stubborn love. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Vegeta",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

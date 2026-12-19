@@ -1,0 +1,94 @@
+{
+  "id": "nezuko",
+  "name": "Nezuko",
+  "title": "What If Nezuko Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f6d7c3",
+    "top": "#e8a7bf",
+    "bottom": "#7a3b4a",
+    "hair": "#2a1a1e",
+    "hair_style": "long",
+    "accessory": "bamboo muzzle and pink ribbon",
+    "build": "small"
+  },
+  "home": "a cozy house with a wooden box fort and soft blankets everywhere",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Nezuko hums through bamboo, rocks crib gently",
+      "narration": "You are born, and Nezuko hums a soft tune through her bamboo muzzle. Nezuko rocks your crib with tiny careful pushes, eyes wide with wonder. When you cry, Nezuko shrinks down, climbs beside the crib, and pats your blanket. Nezuko places a pink ribbon near your pillow like a protective charm. Your mobile turns slowly, and Nezuko watches it as if guarding a tiny moon. Then Nezuko curls up in her box fort nearby, sleeping lightly, waking whenever you make the smallest sound. Nezuko checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "cookie",
+      "action": "Nezuko shares sweet bread, boy feeds box fort plush",
+      "narration": "At four, Nezuko turns snack time into a quiet picnic inside a blanket fort. Nezuko shares sweet bread, breaks it into perfect pieces, and saves you the softest one. When thunder rolls, Nezuko grows a little taller and stands between you and the window. Nezuko teaches you to breathe slowly by tapping a gentle rhythm on your hand. You ask why Nezuko sleeps so much, and Nezuko yawns like it is a superpower. Then Nezuko carries you to bed in her arms, humming until your eyes close. Nezuko laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Nezuko waits at gate with umbrella, boy shows drawing",
+      "narration": "At eight, Nezuko waits at the school gate with an umbrella bigger than she is. Nezuko listens to every detail of your day, nodding like each word matters. When classmates ask about the bamboo, Nezuko offers them stickers and wins everyone over. Nezuko helps you practice reading by pointing at pictures and making happy sounds. Your drawing of Nezuko has giant pink flames, and Nezuko tapes it inside her box fort. Then Nezuko walks you home holding your sleeve, stopping to admire every flower. Nezuko watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "movie",
+      "action": "Nezuko watches movie, hides under blanket at scary part, boy comforts",
+      "narration": "At twelve, Nezuko picks movie night and immediately hides under the blanket at the scary part. Nezuko peeks out when you promise the monster is actually friendly. When the hero gets hurt, Nezuko makes worried sounds and squeezes your hand. Nezuko teaches you that being gentle does not mean being weak. You make popcorn with pink salt, and Nezuko arranges the bowl like treasure. Then Nezuko falls asleep mid movie, head on a pillow, still holding the ribbon from your baby days. Nezuko keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Nezuko fixes boy collar, gives flower, waves both hands",
+      "narration": "At sixteen, Nezuko fixes your dance collar and tucks a tiny flower into your pocket. Nezuko cannot give a speech, so Nezuko gives you a look that says be kind and be brave. When your date arrives, Nezuko waves with both hands and offers them a wrapped sweet. Nezuko watches from the porch until you turn the corner, ribbon fluttering. You come home and Nezuko is awake, tea ready, eyes asking for the whole story. Then Nezuko pats your head twice, which somehow says everything perfectly. Nezuko pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Nezuko pours tea, old pink ribbon in small box",
+      "narration": "At twenty one, you find Nezuko keeping your baby ribbon in a small wooden box. Nezuko hums the same tune from your nursery, and the room feels warm instantly. Nezuko cannot say every feeling, but Nezuko has shown you love in a thousand quiet rescues. You tell Nezuko she made home feel safe even on stormy nights. Nezuko grows just tall enough to hug you properly, then shrinks back with a happy bounce. Then Nezuko shares tea and sweet bread, saving you the softest piece like always. Nezuko looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "ribbon",
+      "action": "Nezuko ties pink ribbon on box fort, boy adds second ribbon",
+      "narration": "Nezuko taught you love needs few words to be understood. Nezuko still checks your bag for snacks before you leave. You keep a pink ribbon on your keys because Nezuko made calm feel protective. Some families use speeches, but Nezuko used presence. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Nezuko",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

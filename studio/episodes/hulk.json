@@ -1,0 +1,94 @@
+{
+  "id": "hulk",
+  "name": "the Hulk",
+  "title": "What If the Hulk Was in Your Family?",
+  "genre": "heroes",
+  "visual": {
+    "skin": "#5da85f",
+    "top": "#5da85f",
+    "bottom": "#5b3a8a",
+    "hair": "#1d2b1d",
+    "hair_style": "spiky",
+    "accessory": "huge shoulders and torn purple pants",
+    "build": "stocky"
+  },
+  "home": "a reinforced house with extra wide doors",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "present",
+      "action": "The Hulk holds a tiny rattle between two fingers while you grab his thumb.",
+      "narration": "You are born in a house with extra wide doors, and the Hulk greets you by holding a rattle between two fingers like it might explode. The Hulk whispers your name so softly the curtains barely move, which counts as a miracle. When you cry, the Hulk panics, checks the crib, the bottle, and his own huge hands for clues. Then you grab the Hulk by the thumb, and the Hulk melts into a green mountain of feelings. The Hulk sleeps on the floor beside you, one arm curved around the crib like a guardrail.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "box",
+      "action": "The Hulk builds a cardboard fort and crawls inside while you decorate the door.",
+      "narration": "At four, the Hulk builds you a cardboard fort strong enough to survive a pillow war and one dramatic juice spill. The Hulk crawls inside, knees to chest, while you decorate the door with stars and a sign that says no smashing. When a tower of blocks falls, the Hulk breathes slowly, counts to ten, and helps you rebuild it taller. You learn that the Hulk is not scary when he is careful, and the Hulk learns that tiny chairs are a personal attack. Dinner requires three plates, two apologies, and one heroic napkin. The Hulk learns to whisper during movies, although his whisper still rattles the popcorn bowl a little.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "The Hulk sharpens pencils gently while you read aloud at the kitchen table.",
+      "narration": "At eight, the Hulk helps with homework by sharpening pencils so gently that only two snap in half. The Hulk loves when you read aloud, especially stories with brave mice and villains who underestimate small heroes. When a classmate calls you weird for living with the Hulk, you say the Hulk makes great soup and better blanket forts. That night, the Hulk asks whether school was kind, then listens with his chin in his hands. The Hulk may smash walls, but the Hulk never smashes a conversation you needed to have. The Hulk saves your school drawings in a metal box, safe from juice, rain, and accidental sitting.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "The Hulk holds your robot steady while you tighten the last screw.",
+      "narration": "At twelve, the Hulk holds your robot steady while you tighten screws and explain why duct tape is not a personality. The Hulk wants to test the robot by arm wrestling it, but you negotiate a safer trial involving marshmallows. When the robot rolls into a wall, the Hulk apologizes to the wall, the robot, and your grade average. You realize the Hulk understands frustration better than anybody, because the Hulk practices calm like other people practice piano. Your robot wins most creative, and the Hulk carries the trophy home like a newborn. The Hulk practices apologizing to furniture, because good manners matter even when the table started it.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "The Hulk waits outside the dance in a huge suit while you fix his bow tie.",
+      "narration": "At sixteen, the Hulk wears a suit so large it could shelter a small parade, and you fix the Hulk bow tie before the school dance. The Hulk worries about stepping on toes, breaking chairs, or scaring your friends with enthusiastic waving. You tell the Hulk that gentle is already his whole brand, which makes the Hulk blush green on green. When your ride home cancels, the Hulk arrives with an umbrella the size of a patio. The Hulk walks you home slowly, asking about the music and whether anybody saved you cake. The Hulk keeps spare tissues in his pocket for you, plus mints big enough to share with a horse.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "The Hulk pours cocoa into a tiny mug and listens while you talk about anger.",
+      "narration": "At twenty one, you come home angry about work, rent, and a comment you cannot stop replaying. You watch the Hulk pour cocoa into a mug that looks doll sized in his hand and asks whether you want advice or quiet. You choose quiet first, then advice, then more cocoa, because the Hulk understands feelings have stages. Then the Hulk tells you strength is not never breaking, it is knowing what not to break. Finally, the Hulk gives you a spare key and a hug that rearranges your ribs in a loving way. The Hulk carries your boxes one by one, slowly, like each one contains the whole childhood.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "card",
+      "action": "The Hulk leaves a tiny chair beside his huge one and waits for you.",
+      "narration": "Growing up, the Hulk taught you that big feelings are not bad, they just need room and rules. Every day, the Hulk showed you how to breathe, apologize, rebuild, and protect the small things. Your chair still sits beside the huge one, because the Hulk saves you the softest blanket, and the Hulk always will. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "the Hulk",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

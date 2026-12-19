@@ -1,0 +1,94 @@
+{
+  "id": "superman",
+  "name": "Superman",
+  "title": "What If Superman Was in Your Family?",
+  "genre": "heroes",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#2456c8",
+    "bottom": "#1d3f8f",
+    "hair": "#1c1c22",
+    "hair_style": "spiky",
+    "accessory": "red cape and chest shield",
+    "build": "tall"
+  },
+  "home": "a sunny farmhouse with a very sturdy porch",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Superman opens the curtains for morning sun while you kick happily in the crib.",
+      "narration": "You are born under a sky so blue that Superman opens every curtain like the sun is a family friend. Superman can hear your heartbeat from the porch, yet Superman still tiptoes into the nursery holding a bottle with both hands. When you sneeze, Superman catches the blanket, the pacifier, and one very surprised stuffed cow. Superman tells you stories about Smallville, Kansas fields, and a dog who thinks fences are suggestions. By nap time, Superman is floating beside the crib, cape draped like a curtain, humming a farm song off key. Superman also warms your socks on cold mornings, then acts like the laundry simply believed in you.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "bread",
+      "action": "Superman carries groceries and a whole bench while you ride on the bread bag.",
+      "narration": "At four, Superman turns errands into tiny rescues, carrying groceries, fixing a gate, and lifting a bench so a lady can find her keys. Superman lets you ride on the bread bag, then apologizes to the bread like it has feelings. You ask why Superman helps strangers, and Superman says everybody is somebody's neighbor if you zoom out far enough. When you scrape your knee, Superman arrives with a bandage, a glass of water, and the serious face usually saved for meteors. Superman kisses the bandage, which is scientifically unnecessary and emotionally perfect. Superman keeps a pencil sharpener shaped like a barn, because farm tools deserve a little ceremony too.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Superman helps you write thank you cards while you decorate each envelope.",
+      "narration": "At eight, Superman helps you write thank you cards for your teachers, neighbors, and the bus driver who waits when you run late. Superman insists on neat handwriting, then writes one card so carefully it looks printed by a friendly robot. When a classmate says kindness is boring, Superman tells you boring kindness still feeds people, fixes fences, and changes days. You start holding doors, sharing pencils, and checking on the new kid at lunch. Superman notices, of course, because Superman notices everything, but Superman pretends to be surprised at dinner. Superman writes your name on the mailbox in careful letters, right beside a painted sunflower.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "volcano",
+      "action": "Superman steadies your volcano model while you paint lava down the sides.",
+      "narration": "At twelve, Superman helps with your volcano project and refuses to use heat vision, even when the paint refuses to dry. Superman says shortcuts are fine for emergencies, not for learning why baking soda foams. When the volcano erupts early and covers the porch, Superman laughs, grabs towels, and saves your notebook from lava colored doom. You ask whether Superman ever wishes life were smaller, and Superman looks at the fields before saying small is where big hearts practice. Your project gets an A, mostly for effort and cleanup. Superman saves every ribbon you earn, even the participation ones, because effort counts in this house.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Superman drops you at the dance, then helps an older couple cross the street.",
+      "narration": "At sixteen, Superman drops you at the school dance and immediately helps an older couple cross the street, because Superman cannot pass a crosswalk without becoming involved. Superman asks about your friends, your curfew, and whether you packed a jacket, which is rich coming from a man in a cape. When somebody mocks your farm kid manners, you remember Superman saying strength includes staying gentle. Later, Superman waits outside with hot cider, pretending he just happened to be flying by. Superman was not just flying by, and you both know it. Superman packs extra cider for your friends, then pretends the cooler filled itself out of kindness.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "breakfast",
+      "action": "Superman cooks a huge breakfast and listens while you talk about your future.",
+      "narration": "At twenty one, Superman cooks enough breakfast for a county fair and asks what kind of life you want to build. Superman listens while you talk about work, money, fear, and the strange pressure to become impressive by Tuesday. When you admit you feel ordinary beside Superman, Superman sets down the spatula and says ordinary people are the reason heroes bother. Then Superman gives you a quilt from the farmhouse, folded with impossible care. Superman hugs you like you are still small enough to carry, and somehow that helps. Superman folds your childhood blanket into the box last, like a flag for a country called home.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "card",
+      "action": "Superman leaves the porch light on and a seat at the table for you.",
+      "narration": "Superman taught you that hope is a practice, like watering plants or calling home. Superman never asked you to fly, only to notice who needed help and to be honest about your limits. Superman keeps the porch light on, the table has your seat, and Superman still saves you the last biscuit. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Superman",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

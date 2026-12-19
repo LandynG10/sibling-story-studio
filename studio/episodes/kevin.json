@@ -1,0 +1,94 @@
+{
+  "id": "kevin",
+  "name": "Kevin",
+  "title": "What If Kevin McCallister Was In Your Family?",
+  "genre": "Christmas comedy",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#3f6b4f",
+    "bottom": "#b8a077",
+    "hair": "#d9a441",
+    "hair_style": "spiky",
+    "accessory": "paint cans and a battle plan notebook",
+    "build": "small"
+  },
+  "home": "a big brick house full of stairs, doors, and booby trap potential",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "contraption",
+      "action": "Kevin builds a pillow fort around the crib, boy claps, Kevin tests a toy alarm bell",
+      "narration": "You are one, and Kevin already treats your nursery like a fortress that needs defending. Kevin lines up stuffed animals as guards, tests the doorbell, and maps every hallway in crayon. When relatives crowd the house, Kevin counts heads twice so nobody gets forgotten at the airport. Kevin feeds you pizza with the crust cut off and calls it emergency rations. You laugh when Kevin sets a toy alarm that rings whenever the cat enters. Kevin is small, dramatic, and completely serious about keeping you safe, even if the biggest threat is a vacuum cleaner.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "sled",
+      "action": "Kevin pulls boy on a sled, Kevin points at a store window, boy waves at a cardboard cutout",
+      "narration": "At four, Kevin teaches you that a grocery store can be conquered with a list and total confidence. Kevin pushes the cart like a getaway driver, negotiates for mac and cheese, and refuses to pay full price for toothbrushes. Kevin builds you a sled ramp in the yard that looks safe only from very far away. When you wipe out into soft snow, Kevin declares the test a success. Kevin also makes a cardboard version of himself for the window, just in case. You never know why Kevin needs a decoy, but you respect the preparation.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Kevin helps with homework, Kevin draws a house blueprint, boy presents it proudly to teacher",
+      "narration": "At eight, Kevin turns your science project into a full home defense presentation. Kevin draws blueprints, labels every staircase, and explains why paint cans should never hang above doors. Your teacher asks if Kevin has considered a career in engineering or supervillainy. Kevin helps you practice being home alone for exactly ten minutes, complete with a phone tree and snack inventory. When thunder scares you, Kevin builds a blanket fort and reads by flashlight. Kevin still checks every lock twice. You start checking once, just to keep Kevin calm, which somehow becomes your family love language.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Boy and Kevin test a pulley contraption, Kevin ducks, boy laughs as feathers fall",
+      "narration": "At twelve, Kevin is banned from building traps anywhere near the good furniture. Kevin accepts the ruling, then builds a pulley system that delivers homework, snacks, and dramatic entrances. You and Kevin test a feather drop on a stuffed burglar, and Kevin takes notes like a tiny general. Kevin also teaches you how to talk to adults when you are scared, lost, or pretending you know where the fuse box is. Kevin never admits fear first. Kevin just makes a plan, grabs a flashlight, and says you can be brave after the plan is finished.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "clipboard",
+      "action": "Kevin inspects a party invite with a clipboard, boy shrugs, Kevin checks exits and snacks",
+      "narration": "At sixteen, Kevin reviews your party plans like a security consultant with a clipboard. Kevin asks about exits, snacks, rides home, and whether anyone named Harry or Marv is attending. You roll your eyes, but Kevin packs you a phone charger, cash, and a granola bar anyway. When your ride falls through, Kevin appears with the car warmed up and no lecture ready. Kevin only says the house felt too quiet. Kevin writes it all down, because Kevin trusts lists more than luck. You realize Kevin still counts heads at every gathering, not because Kevin distrusts people, but because Kevin never wants anyone left behind again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "present",
+      "action": "Adult boy gives Kevin a framed house blueprint, Kevin softens, both share pizza at a small table",
+      "narration": "At twenty one, you come home to find Kevin checking the locks before dinner, same as always. You give Kevin a framed blueprint of the house, with every trap marked as retired. Kevin laughs, then goes quiet at the little note that says nobody gets left behind. Kevin orders plain cheese pizza and cuts your slice first, even though you are grown. You tell Kevin the fortress worked because Kevin stayed. Kevin pretends to inspect the doorbell so you will not see Kevin smile. Some heroes wear capes. Kevin wears a sweater and carries a flashlight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "nursery",
+      "prop": "movie",
+      "action": "Boy and Kevin watch a movie under a blanket fort, Kevin raises a mug, boy laughs",
+      "narration": "Kevin taught you that courage can look like a plan, a pizza, and a locked door. Kevin made fear smaller by preparing for everything. Now Kevin finally gets to relax in the fort. Kevin would check the locks. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Kevin",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

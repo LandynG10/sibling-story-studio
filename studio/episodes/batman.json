@@ -1,0 +1,94 @@
+{
+  "id": "batman",
+  "name": "Batman",
+  "title": "What If Batman Was in Your Family?",
+  "genre": "heroes",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#20242e",
+    "bottom": "#11131a",
+    "hair": "#151515",
+    "hair_style": "mask",
+    "accessory": "pointed cowl ears and yellow belt",
+    "build": "tall"
+  },
+  "home": "a quiet manor above a hidden cave",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Batman dims the nursery lights and checks every shadow while you reach for a stuffed bat.",
+      "narration": "You are born on the quietest night in Gotham, and Batman treats your first cry like a signal in the sky. Batman checks the nursery windows twice, then dims the lights because Batman believes babies sleep better with dramatic shadows. Your parents want a lullaby, but Batman offers a whispered patrol report about the hallway, the stairs, and one suspicious houseplant. When you grab Batman by the cape, Batman freezes like a statue that has been defeated by tiny fingers. Batman still stays beside the crib until sunrise, guarding you from monsters, drafts, and anybody who tries to wake you.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "sign",
+      "action": "Batman labels toy zones with tiny signs while you hide cookies behind the cave computer.",
+      "narration": "At four, Batman turns playtime into training without ever calling it training. Batman labels the toy shelf, the snack drawer, and the forbidden cookie tin with serious little signs. You learn to tiptoe past Batman during naps, although Batman somehow hears a crumb fall from two rooms away. Batman builds you a cardboard cave with a secret entrance, then pretends not to know the password is pizza. When thunder scares you, Batman sits inside the cardboard cave too, cape folded neatly, reading a bedtime story like it is evidence from a very important case. Batman also labels your lunchbox with a tiny bat sticker, then pretends it was always part of the security system.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Batman reviews your homework with a magnifying glass while you present a drawing of the manor.",
+      "narration": "At eight, Batman reviews your homework like every spelling word might hide a clue. Batman notices when your backpack is heavier, when your smile is fake, and when somebody at school has been unkind. You bring home a drawing of the manor, and Batman studies the crooked chimney for a full minute before saying it is accurate enough. Batman teaches you to plan escape routes from boring assemblies, but also to stand beside a friend who feels alone. On parent night, Batman arrives early, sits in the smallest chair, and scares nobody except the broken projector.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Batman helps you build a science fair alarm while you test it on a rolling apple.",
+      "narration": "At twelve, Batman helps you build a science fair alarm that detects rolling apples, opening doors, and suspicious snack theft. Batman wants three backup systems, a silent mode, and a cape proof cable, while you just want the ribbon. When the alarm traps Batman in a net of party streamers, Batman calmly calls it a successful field test. You realize Batman is not teaching you to fear the dark, because Batman keeps handing you tools, flashlights, and second chances. Your project wins second place, and Batman frames the certificate beside maps of Gotham like it belongs there.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Batman waits outside the school dance with an umbrella while you wave from the door.",
+      "narration": "At sixteen, Batman pretends your school dance is a simple drop off, then packs an umbrella, spare shoes, mints, and a fully charged phone. Batman asks whether your friends are trustworthy, whether the exits are clear, and whether anybody plans to spike the punch with glitter. You tell Batman to act normal, so Batman stands under a streetlight looking exactly like a warning sign. When your ride cancels, Batman is already there, silent and ready, holding your jacket. Batman never says the dance mattered, but Batman asks three questions about the music on the drive home.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Batman sets out two mugs and finally sits down while you tell him about your new place.",
+      "narration": "At twenty one, you come home and find Batman awake before dawn, staring at the cave computer like the city might blink first. Batman has set out two mugs, one for coffee and one for the cocoa you loved as a kid. You tell Batman about your new place, your bills, and the fear that you are not ready. Batman listens without interrupting, which is how you know Batman is worried too. Then Batman gives you a spare key, not for emergencies, Batman says, but because home should never require permission to enter. Batman writes your new address on a card, then memorizes it before you finish taping the first box.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "card",
+      "action": "Batman folds his cape over a chair and leaves a seat open beside you.",
+      "narration": "Batman taught you that love can sound like a checklist, a locked door, and a voice saying be careful. Batman never made the darkness disappear, but Batman taught you how to walk through it prepared. Max is not here, so the cave feels extra quiet, and Batman saves you the good chair anyway. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Batman",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

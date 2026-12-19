@@ -1,0 +1,94 @@
+{
+  "id": "nami",
+  "name": "Nami",
+  "title": "What If Nami Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#3a7a8c",
+    "bottom": "#f2ead8",
+    "hair": "#e07a2e",
+    "hair_style": "long",
+    "accessory": "weather staff and tangerine earrings",
+    "build": "tall"
+  },
+  "home": "a bright house with maps on walls and tangerine trees outside",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Nami charts baby sleep schedule, hangs tiny map mobile",
+      "narration": "You are born, and Nami immediately starts a chart for feedings, naps, and diaper emergencies. Nami hangs a mobile of tiny maps and tangerines above your crib. When you cry, Nami checks the weather, the clock, and your blanket like a navigator solving a storm. Nami says every great journey starts with a good plan and enough snacks. Your first blanket has blue waves, and Nami calls it your personal sea. Then Nami falls asleep with a pencil in her hand, schedule complete, one eye open for trouble. Nami checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "action": "Nami sells lemonade, boy counts coins, Nami teaches change",
+      "narration": "At four, Nami sets up a lemonade stand and appoints you head of smiling. Nami teaches you to count coins, make change, and never trust a customer who pays in buttons. When clouds gather, Nami predicts rain ten minutes before the first drop. Nami moves the stand under the awning and sells umbrellas to surprised neighbors. You ask if Nami can read the sky, and Nami says the sky talks if you listen. Then Nami buys you a tangerine popsicle with the profits and saves the rest for treasure. Nami laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Nami helps map project, boy presents weather chart",
+      "narration": "At eight, Nami helps you build a weather map project that makes your teacher blink. Nami draws coastlines, labels currents, and adds a tiny warning for snack related storms. When classmates ask how you knew rain was coming, you point at Nami like she is a compass. Nami teaches you that money matters, but people matter more, even if Nami charges for tutoring in cookies. Your project wins first place, and Nami frames the ribbon beside her charts. Then Nami walks you home reading clouds like headlines. Nami watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "town",
+      "prop": "contraption",
+      "action": "Nami builds rain gauge, boy records data, storm rolls in",
+      "narration": "At twelve, Nami builds a rain gauge, a wind sock, and a storm plan for the whole street. Nami lets you record data in a notebook with a tangerine sticker on the cover. When thunder cracks, Nami calmly moves bikes, closes windows, and checks on neighbors. Nami says a good navigator does not panic, she recalculates. You predict the storm ending within five minutes, and Nami looks genuinely impressed. Then Nami makes tangerine tea and updates the family emergency fund chart with pride. Nami keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Nami budgets dance outfit, styles boy, checks weather",
+      "narration": "At sixteen, Nami budgets your dance outfit down to the last coin and still makes you look sharp. Nami checks the forecast, packs a tiny umbrella, and warns you about puddle related disasters. When your date arrives, Nami smiles sweetly and asks if they have a savings plan. Nami tells you charm is nice, but character is the real treasure map. You come home dry despite rain, and Nami nods like her forecast saved the evening. Then Nami asks for details while updating a chart titled dance results. Nami pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Nami serves tangerine tea, old map mobile in box",
+      "narration": "At twenty one, you find Nami saving your baby map mobile in a box labeled first voyage. Nami admits that planning everything was her way of keeping the people she loves safe. Nami says you taught her that some storms are worth sailing through together. You give Nami a new compass engraved with home, and Nami pretends not to cry. Nami immediately checks if the compass was on sale, then hugs you anyway. Then Nami pours tangerine tea and charts your next visit like a treasure route. Nami looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "ribbon",
+      "action": "Nami ties ribbon on tangerine tree, boy hangs tiny map",
+      "narration": "Nami taught you to read the sky and protect your people. Nami still texts weather warnings before you see clouds. You keep tangerine candy ready because Nami made planning feel like care. Some families give maps, but Nami taught you to draw your own. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Nami",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

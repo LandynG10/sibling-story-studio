@@ -1,0 +1,94 @@
+{
+  "id": "sally",
+  "name": "Sally",
+  "title": "What If Sally Was In Your Family?",
+  "genre": "spooky sweet musical",
+  "visual": {
+    "skin": "#a8c8d8",
+    "top": "#7a5a8a",
+    "bottom": "#5a7a8a",
+    "hair": "#b84a32",
+    "hair_style": "long",
+    "accessory": "stitched smile and patchwork dress",
+    "build": "tall"
+  },
+  "home": "a crooked tower room with sewing kits and moonlit windows",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Sally sews a patchwork blanket by the crib, boy reaches, Sally sings softly",
+      "narration": "You are one, and Sally sews your first blanket from scraps of every color she can find. Sally sings while she stitches, voice soft enough to turn thunder into background music. Sally is made of pieces, and Sally treats your tiny fingers like they are precious too. When you tear a stuffed toy, Sally repairs it with a heart shaped patch. Sally never hides her stitches. Sally says mended things carry proof that somebody cared. Sally touches the nearest stitch gently, like Sally is thanking it for holding. You fall asleep holding the blanket corner Sally embroidered with your initial and a tiny moon.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "present",
+      "action": "Sally gives boy a patchwork scarf, Sally waves at Halloween Town, boy twirls in the scarf",
+      "narration": "At four, Sally makes you a scarf from Halloween fabric and Christmas ribbon because Sally refuses to choose. Sally takes you through town where pumpkins grin and snowflakes land on crooked roofs. Sally knows when a storm is coming by the ache in her seams, and Sally always packs you extra mittens. When you ask why Sally looks different, Sally kneels and explains that different is just a story your body tells. Sally lets you pick a patch for her dress. You choose bright yellow. Sally touches the nearest stitch gently, like Sally is thanking it for holding. Sally wears it like sunshine.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Sally helps boy sew a costume, Sally presents the design, boy models it proudly",
+      "narration": "At eight, Sally helps you sew a costume that is half skeleton, half snowman, and entirely your idea. Sally teaches you to measure twice, stitch once, and apologize to fabric when you rush. Your classmates ask Sally if falling apart hurts. Sally smiles and says coming back together is the interesting part. You win most original costume, but the real prize is Sally cheering from the back row. Sally believes creativity is how lonely people build doors. Sally touches the nearest stitch gently, like Sally is thanking it for holding. You start sketching outfits, stories, and worlds where nobody has to match to belong.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Boy builds a sewing contraption, Sally tests it, Sally catches a flying patch",
+      "narration": "At twelve, you build Sally a sewing station with better light and a chair that does not creak. Sally pretends not to cry, then stitches your name into the cushion. Sally teaches you to read people the way Sally reads weather: quietly, early, and with respect. When you feel torn between friend groups, Sally shows you her patchwork dress and says pieces can hold together without pretending to be one fabric. Sally never rushes your feelings into a neat shape. Sally touches the nearest stitch gently, like Sally is thanking it for holding. Sally sits beside you, needle moving, until the silence feels safe.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Sally adjusts boy's jacket before a dance, Sally waves, boy smiles with confidence",
+      "narration": "At sixteen, Sally tailors your jacket for the winter dance and adds a hidden patch inside the pocket. Sally says it is for courage, in case yours needs backup. Sally listens to your worries without turning them into a lecture. When you ask Sally about love, Sally hums a song about waiting, choosing, and being seen clearly. Sally never tells you to shrink to be chosen. Sally adjusts your collar, steps back, and says you look like yourself, which Sally calls the finest outfit possible. Sally touches the nearest stitch gently, like Sally is thanking it for holding. You walk in believing Sally.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "mugs",
+      "action": "Adult boy gives Sally a patchwork quilt, Sally touches the stitches, both toast by moonlight",
+      "narration": "At twenty one, you give Sally a quilt made from your old shirts, concert tees, and one terrible Halloween costume. Sally touches every patch like reading a diary. Sally finds the yellow square from childhood and laughs through tears. You tell Sally that Sally taught you mended is not broken. Sally wraps the quilt around both of you and sings the lullaby from your nursery. The stitches hold. So do you. Sally has always known that love is not about being seamless. Sally touches the nearest stitch gently, like Sally is thanking it for holding. Love is about staying to sew.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "nursery",
+      "prop": "ribbon",
+      "action": "Sally ties a ribbon on the quilt, boy smiles, Sally waves under moonlight",
+      "narration": "Sally taught you that pieces can become a whole without hiding the seams. Sally made gentle feel brave. Now Sally gets a quilt, a song, and your whole heart. Sally would stitch it in gold. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Sally",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

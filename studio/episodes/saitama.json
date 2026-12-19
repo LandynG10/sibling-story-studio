@@ -1,0 +1,94 @@
+{
+  "id": "saitama",
+  "name": "Saitama",
+  "title": "What If Saitama Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f2cfae",
+    "top": "#f2d13c",
+    "bottom": "#f2d13c",
+    "hair": "#f2cfae",
+    "hair_style": "bald",
+    "accessory": "red gloves and white cape",
+    "build": "stocky"
+  },
+  "home": "a small apartment above a supermarket with excellent sale flyers",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Saitama holds baby with one arm, reads sale flyer with other",
+      "narration": "You are born, and Saitama looks at you like a coupon he did not expect to win. Saitama holds you carefully with one arm and reads a supermarket flyer with the other. When you cry, Saitama tries rocking, humming, and finally the legendary ceiling fan stare. Saitama says heroes need sleep, so you both nap like professionals. Your first blanket is plain yellow, and Saitama calls it practical. Then Saitama wakes instantly when you stir, cape tangled, ready to fight any diaper emergency with one serious expression. Saitama checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "bread",
+      "action": "Saitama races shopping cart, boy rides holding sale flyer",
+      "narration": "At four, Saitama treats grocery day like the most important mission in the city. Saitama memorizes every sale, compares cabbage prices, and sprints for discounted eggs. When a mosquito follows you both home, Saitama declares war with a rolled newspaper. Saitama teaches you to push the cart straight and never block the rice aisle. You ask if Saitama can punch a mountain, and Saitama says mountains rarely start anything. Then Saitama cooks hot pot with the sale vegetables and calls it a hero feast. Saitama laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Saitama attends parent day in hoodie, boy shows drawing",
+      "narration": "At eight, Saitama comes to parent day wearing a hoodie that says bargain. Saitama listens to your teacher, nods slowly, and asks if good behavior earns snack privileges. When your class runs a relay, Saitama cheers at normal volume, which somehow makes you run faster. Saitama helps you practice spelling using supermarket signs and hero rankings. Your drawing of Saitama has a huge cape, and Saitama puts it on the fridge immediately. Then Saitama walks you home and buys two ice pops because the second one was half price. Saitama watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "contraption",
+      "action": "Saitama builds cardboard robot, boy tests punching arm",
+      "narration": "At twelve, Saitama helps you build a cardboard robot for the science fair. Saitama insists the robot needs a cape, a sale flyer, and one very serious button. When the robot arm falls off, Saitama fixes it with tape and total calm. Saitama tells you strength is boring if you forget to be a decent person. You win a ribbon for creativity, and Saitama asks if ribbons can be exchanged for noodles. Then Saitama carries the robot home on his head while neighbors pretend this is normal. Saitama keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Saitama irons boy shirt, gives simple advice, waves",
+      "narration": "At sixteen, Saitama irons your dance shirt and accidentally makes it perfectly flat. Saitama gives you advice in three sentences, then asks if dances have snacks. When your date arrives, Saitama waves once and offers them a discounted juice box. Saitama says being impressive matters less than being kind and on time. You return home and Saitama is watching the weather, pretending he was not waiting up. Then Saitama asks if you had fun, and his small smile says he already knows. Saitama pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Saitama serves noodles, old fridge drawing framed on wall",
+      "narration": "At twenty one, you visit Saitama and see your childhood drawing framed above the tiny table. Saitama admits that saving the world never felt as real as making your breakfast. Saitama says ordinary days used to bore him until you filled them with questions. You cook noodles together and argue about whether the eggs were truly on sale. Saitama laughs, a real one, and the apartment feels bigger than any hero headquarters. Then Saitama walks you to the station, cape in a grocery bag, just in case the city needs him. Saitama looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "ribbon",
+      "action": "Saitama ties ribbon on shopping bag, boy laughs, both walk",
+      "narration": "Saitama taught you a quiet life can still be heroic. Saitama still texts sale alerts like urgent missions from headquarters. You keep a yellow blanket folded for naps and bad days, just like Saitama taught you. Some families chase glory, but Saitama showed up daily. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Saitama",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

@@ -1,0 +1,94 @@
+{
+  "id": "sonic",
+  "name": "Sonic",
+  "title": "What If Sonic Was in Your Family?",
+  "genre": "gaming",
+  "visual": {
+    "skin": "#2f6fd0",
+    "top": "#2f6fd0",
+    "bottom": "#2f6fd0",
+    "hair": "#2f6fd0",
+    "hair_style": "ears",
+    "accessory": "blue quills red shoes and gold rings",
+    "build": "small"
+  },
+  "home": "a breezy house near green hills and loop paths",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Sonic rocks the crib gently at normal speed while you watch his quills bounce.",
+      "narration": "You are born near green hills where Sonic has to learn the hardest skill in the world, moving slowly. Sonic rocks your crib at normal speed, checks the blanket twice, and whispers instead of zooming around the room. When you cry, Sonic brings a bottle, a toy ring, and a silly face in under three seconds. You grab one blue quill, and Sonic freezes like you caught the wind itself. By bedtime, Sonic is asleep in a chair, foot tapping softly, still listening for you. Sonic also keeps a spare pair of socks by the door for you, because blisters are terrible villains.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "action": "Sonic races you to the bakery at walking pace while you hold a gold ring.",
+      "narration": "At four, Sonic turns every walk into a race you are somehow allowed to win. Sonic jogs backward, narrates your speed, and stops for every duck, puddle, and interesting stick. When you drop your cookie, Sonic catches it before it lands and calls it a heroic save. You ask why Sonic never sits still, and Sonic says the world is too pretty to miss. Then Sonic sits with you on a hill, shares chili dogs, and watches clouds at your pace. Sonic saves your drawings in a shoebox, filed under fastest artist in the whole neighborhood.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Sonic helps you practice reading fast, then slow, while you time each page.",
+      "narration": "At eight, Sonic helps you practice reading by racing through silly voices, then slowing down for the hard words. Sonic teaches you that fast is fun, but careful wins when feelings are involved. When a classmate teases your shoes, Sonic wants to zoom in, but you handle it with a joke and a shrug. Sonic hears about it later and buys you ice cream for emotional speed control. That night, Sonic reads the bedtime story at exactly your pace, which is basically a love language. Sonic practices waiting without tapping, which lasts eleven seconds and still counts as growth.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "contraption",
+      "action": "Sonic tests your paper plane course while you adjust the loops.",
+      "narration": "At twelve, Sonic helps you build a paper plane course with loops, ramps, and a finish line made of ribbons. Sonic keeps suggesting more speed, while you keep suggesting the plane survive the landing. When your design finally glides through every hoop, Sonic cheers and does a victory lap around the yard. You ask whether Sonic ever gets scared of slowing down, and Sonic admits quiet can feel like a boss fight. Then Sonic sits with you, shares snacks, and practices doing nothing together. Sonic keeps extra snacks in a backpack for you, plus a map you never actually need.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Sonic drops you at the dance, then waits on a bench tapping one foot.",
+      "narration": "At sixteen, Sonic drops you at the school dance and promises not to race the music, the lights, or your friends. Sonic packs mints, tissues, and a spare phone charger because Sonic has learned emergencies move fast too. When your date asks whether Sonic is always this energetic, you say only before breakfast, after breakfast, and during weather. Later, when your ride cancels, Sonic is waiting on a bench, foot tapping, holding your jacket. Sonic walks you home slowly and asks about every song. Sonic packs water for your friends, then pretends planning ahead is a new speed technique.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Sonic sits on the hill with two mugs while you talk about leaving home.",
+      "narration": "At twenty one, you find Sonic on the hill with two mugs and a sunrise he actually waited for. Sonic jokes about your packed boxes, then goes quiet when you say you are nervous to leave. You admit you fear missing home, and Sonic says home is a place you carry at any speed. Sonic gives you a gold ring for luck and a spare key for real life. Then Sonic hugs you, races to the door, and comes back because goodbye deserved a slower version. Sonic labels your moving boxes with arrows, stars, and one note that says home travels.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "card",
+      "action": "Sonic leaves your spot on the hill and a ring shining in the grass.",
+      "narration": "Sonic taught you that speed means little without direction, and freedom means more with people to come home to. Sonic showed up fast, stayed when it mattered, and learned your pace. Sonic keeps your spot on the hill, and Sonic still saves you the last chili dog. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Sonic",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

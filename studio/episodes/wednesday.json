@@ -1,0 +1,94 @@
+{
+  "id": "wednesday",
+  "name": "Wednesday",
+  "title": "What If Wednesday Was in Your Family?",
+  "genre": "sisters",
+  "visual": {
+    "skin": "#f3e2d3",
+    "top": "#17171c",
+    "bottom": "#101014",
+    "hair": "#101014",
+    "hair_style": "braids",
+    "accessory": "white collar and twin braids",
+    "build": "small"
+  },
+  "home": "a gloomy mansion with a very serious cello room",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Wednesday dims the nursery and reads a thunderstorm story while you stare at her braids.",
+      "narration": "You are born during a thunderstorm, which Wednesday calls acceptable timing. Wednesday stands beside your crib in perfect silence, studying you like a tiny mystery with excellent cheeks. When relatives coo too loudly, Wednesday closes the curtains, lowers the lights, and restores what Wednesday calls civilized gloom. You grab one of Wednesday braids, and Wednesday allows it for exactly four seconds before offering you a black ribbon instead. By bedtime, Wednesday has written your name in a notebook labeled future accomplice, then crossed out accomplice and written family. Wednesday also keeps a black ribbon in your drawer, for emergencies involving optimism or bad hair days.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "sign",
+      "action": "Wednesday labels your toy graveyard while you plant paper flowers.",
+      "narration": "At four, Wednesday helps you build a toy graveyard for broken crayons, lost buttons, and one dramatic rubber duck. Wednesday labels every tiny grave with beautiful handwriting, while you plant paper flowers and demand snacks for the mourners. When thunder rattles the windows, Wednesday teaches you to count the seconds and respect the storm. You ask whether Wednesday is scared of anything, and Wednesday says only small talk before breakfast. Then Wednesday makes cocoa, reads you a poem about bats, and lets you win at hide and seek. Wednesday labels your lunch with precise handwriting, then adds a tiny skull sticker for morale.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Wednesday reviews your essay with a red pen while you defend your happy ending.",
+      "narration": "At eight, Wednesday reviews your essay with a red pen and the focus of a tiny judge. Wednesday crosses out cheerful adjectives, questions your happy ending, and circles one sentence Wednesday secretly likes. When a classmate calls your family creepy, Wednesday tells you creepy is often just different with better lighting. You bring home a gold star, and Wednesday places it in a black envelope like a rare specimen. Dinner is quiet, the soup is excellent, and Wednesday asks about your day with terrifying sincerity. Wednesday saves your gold stars in a velvet box, arranged by date and emotional significance.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Wednesday helps you solve a school mystery while you interview classmates.",
+      "narration": "At twelve, Wednesday helps you solve the mystery of the missing class hamster, mostly by staring at suspects until they confess to unrelated crimes. Wednesday maps footprints, snack crumbs, and one suspicious trail of sunflower seeds. You find the hamster asleep in a library book return, and Wednesday calls it a respectable hiding place. When classmates cheer, Wednesday steps back so you can take the credit. Later, Wednesday gives you a notebook with your name embossed in silver and says observation is a form of care. Wednesday practices saying well done without sounding haunted, which is progress by mansion standards.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Wednesday waits outside the dance with an umbrella while you wave from the steps.",
+      "narration": "At sixteen, Wednesday inspects your school dance outfit and removes one glittery accessory for crimes against dignity. Wednesday asks whether your friends are loyal, whether the music is tolerable, and whether anybody plans to cry in the bathroom. You tell Wednesday to be normal, so Wednesday arrives with a black umbrella and the posture of a haunted statue. When your ride cancels, Wednesday is already waiting, holding your coat and a thermos. Wednesday asks whether you danced, then pretends not to care about the answer. Wednesday keeps a spare umbrella by the door, black, sturdy, and ready for weather or drama.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Wednesday plays cello softly, then listens while you talk about leaving home.",
+      "narration": "At twenty one, you find Wednesday in the cello room playing something sad enough to make the candles lean closer. Wednesday stops when you mention moving out, which is Wednesday version of gasping. You admit you will miss the gloom, the soup, and the way Wednesday always notices when you are lying about being fine. Wednesday gives you a black key on a silver chain and says the mansion remains available for brooding. Then Wednesday hugs you briefly, precisely, and with more feeling than most people manage in an hour. Wednesday writes your new address in silver ink, then memorizes it before the ink fully dries.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "card",
+      "action": "Wednesday leaves your chair by the cello and a black ribbon on the seat.",
+      "narration": "Wednesday taught you that love does not have to be loud to be loyal. Wednesday showed up with umbrellas, notebooks, cocoa, and silence exactly when silence helped. Wednesday keeps your chair by the cello, and Wednesday still saves you the darkest corner. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Wednesday",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

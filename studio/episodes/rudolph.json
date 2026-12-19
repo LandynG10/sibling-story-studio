@@ -1,0 +1,94 @@
+{
+  "id": "rudolph",
+  "name": "Rudolph",
+  "title": "What If Rudolph Was In Your Family?",
+  "genre": "Christmas adventure",
+  "visual": {
+    "skin": "#b97843",
+    "top": "#b97843",
+    "bottom": "#8e5a32",
+    "hair": "#6b4423",
+    "hair_style": "ears",
+    "accessory": "glowing red nose and small antlers",
+    "build": "small"
+  },
+  "home": "a snowy stable at the edge of Christmas Town",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Rudolph glows softly by the crib, boy reaches for the red light, Rudolph nuzzles a blanket",
+      "narration": "You are one, and Rudolph is your personal night light with antlers. Rudolph sleeps beside your crib, nose glowing soft red whenever thunder rolls over the roof. You grab Rudolph's ear, babble at Rudolph, and calm down faster when Rudolph hums through his nose. The other reindeer whisper that Rudolph is different, but you only know Rudolph is warm. Rudolph nudges your blanket back into place with ridiculous gentleness. Before you can walk, Rudolph teaches you the first family rule: the thing that makes you stand out might be the thing that guides everyone home.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "weather",
+      "action": "Boy walks beside Rudolph in snow, Rudolph lights the path, boy points at fog",
+      "narration": "At four, Rudolph walks you through fog so thick the streetlights look like floating moons. Rudolph keeps his nose bright and his pace slow, matching your tiny boots step for step. Kids stare at Rudolph, and you stare back until they remember their manners. Rudolph lets you hang a bell on his collar and pretends it is official reindeer equipment. When you fall in the snow, Rudolph kneels so you can pull yourself up by his antler. Rudolph never makes you feel small for needing light. Rudolph glows a little brighter whenever you are near, like home has a signal. Rudolph just shines a little brighter.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Boy presents a card about Rudolph, classmates clap, Rudolph waits proudly by the door",
+      "narration": "At eight, you write a school report about Rudolph and refuse to call Rudolph a misfit. You explain that Rudolph flies through storms, remembers every rooftop, and still shares his carrots. Your class asks Rudolph for a demonstration, so Rudolph lights the hallway during a blackout. Suddenly everyone wants Rudolph on their team. You remember when they laughed, and Rudolph notices your face. Rudolph bumps your shoulder and forgives faster than you can. That night Rudolph lets you polish his nose with a soft cloth. Rudolph glows a little brighter whenever you are near, like home has a signal. Rudolph trusts you with the brightest part of himself.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "sled",
+      "action": "Boy and Rudolph test a sled harness, Rudolph pulls gently, boy steers through snow cones",
+      "narration": "At twelve, Rudolph trains with you for the winter games and takes losing worse than you do. Rudolph practices takeoffs in the yard, fog rolls in on purpose, and your sled becomes a practice sleigh. When older reindeer tease Rudolph about the nose, you speak up before Rudolph can shrink. Rudolph stands taller beside you, glowing like a traffic light with feelings. Later Rudolph admits storms still scare him sometimes. You tell Rudolph brave does not mean unafraid. Rudolph glows a little brighter whenever you are near, like home has a signal. Rudolph repeats it all winter, usually right before doing something heroic and slightly reckless.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Boy waves from a dance doorway, Rudolph waits outside with a scarf, boy brings Rudolph cocoa",
+      "narration": "At sixteen, Rudolph waits outside the winter dance wearing a scarf you knitted badly. Rudolph pretends not to watch the door, but his nose brightens every time you laugh inside. Your friends ask for rides home through the fog, and Rudolph becomes the most popular chauffeur in town. You bring Rudolph cocoa in a bucket and apologize for treating Rudolph like a taxi with antlers. Rudolph says guiding people home is the whole point. Rudolph glows a little brighter whenever you are near, like home has a signal. You sit in the snow with Rudolph after everyone leaves, watching your breath mix with Rudolph's glow.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "weather",
+      "action": "Adult boy walks beside Rudolph through fog, Rudolph lights the way, both look at distant sleigh bells",
+      "narration": "At twenty one, you walk home through fog and Rudolph appears before you even call. Rudolph is older, slower, and still glowing like a promise. You tell Rudolph that Rudolph taught you not to hide the parts people mocked. Rudolph listens, then sneezes so hard the fog briefly gives up. You laugh and hold Rudolph's collar bell like you did at four. Rudolph guides you to the door, waits until the porch light clicks on, and only then turns toward the stable. Rudolph glows a little brighter whenever you are near, like home has a signal. Some lights never stop being home.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "bell",
+      "action": "Boy hangs a bell on Rudolph, Rudolph glows, boy waves toward the sky",
+      "narration": "Rudolph taught you that different can mean necessary. Rudolph shone for you before the world applauded. Now Rudolph gets your loyalty, your carrots, and your loudest cheering. Rudolph would glow brighter. Rudolph glows a little brighter whenever you are near, like home has a signal. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Rudolph",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

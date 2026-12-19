@@ -1,0 +1,94 @@
+{
+  "id": "krampus",
+  "name": "Krampus",
+  "title": "What If Krampus Was In Your Family?",
+  "genre": "dark Christmas comedy",
+  "visual": {
+    "skin": "#6b4a32",
+    "top": "#3a2a22",
+    "bottom": "#2b211c",
+    "hair": "#1d1714",
+    "hair_style": "ears",
+    "accessory": "curved horns bells and birch switches",
+    "build": "tall"
+  },
+  "home": "a stone cottage where the naughty list is kept in a locked drawer",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "bell",
+      "action": "Krampus tiptoes by the crib with quiet bells, boy reaches, Krampus softens and lowers his horns",
+      "narration": "You are one, and Krampus scares every adult in the room except you. Krampus tiptoes past your crib with bells muffled in wool, terrified of waking you. You grab Krampus by one curved horn and laugh like it is a handle made for you. Krampus freezes, then melts into the softest expression a horned legend can manage. Krampus guards your sleep, growls at thunder, and keeps a list of everyone who makes you cry. The list is mostly the vacuum cleaner. Krampus may punish the naughty, but Krampus treats your baby socks like sacred artifacts.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "sign",
+      "action": "Krampus holds a be kind sign, boy points at Krampus bells, shoppers wave nervously",
+      "narration": "At four, Krampus teaches you manners with the intensity of a mountain storm. Krampus insists on please, thank you, and sharing the good crayons. When you throw a tantrum in the store, Krampus does not roar. Krampus kneels, bells chiming softly, and asks what your feelings need. Shoppers stare because Krampus looks terrifying and sounds like a kindergarten teacher. Krampus carries your groceries, your coat, and once a fallen Christmas tree. You learn that scary faces can hide gentle rules. Krampus rings one bell softly, which in Krampus language means proud, always proud. Krampus is strict because Krampus believes you are capable of kindness.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Krampus reviews homework with reading glasses, boy writes, Krampus stamps a gold star",
+      "narration": "At eight, Krampus reviews your homework wearing reading glasses perched above his fangs. Krampus checks math twice, history three times, and handwriting like it owes him money. When a classmate bullies you, Krampus appears at pickup and simply stands there, bells silent. The bullying stops before Krampus says a word. Later Krampus makes you write an apology for the mean thing you said back. Krampus believes consequences should teach, not crush. You earn a gold star stamp from Krampus and guard it like treasure. Krampus rings one bell softly, which in Krampus language means proud, always proud. Approval from Krampus feels heavier than praise from anyone else.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "clipboard",
+      "action": "Boy presents a fairness chart, Krampus inspects the naughty list, boy crosses out a name",
+      "narration": "At twelve, you challenge Krampus on the naughty list. You argue that kids mess up, apologize, and deserve a path back. Krampus listens with arms crossed, horns nearly touching the ceiling. Then Krampus shows you the list has pencil marks, eraser smudges, and notes about second chances. Krampus has been updating it for centuries. You help Krampus design a repair column for apologies and good deeds. Krampus pretends the idea was already planned. You let Krampus keep the credit. Krampus rings one bell softly, which in Krampus language means proud, always proud. Family diplomacy sometimes means letting a legend save face.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Krampus waits outside a party with a coat, boy laughs with friends, Krampus checks the ride list",
+      "narration": "At sixteen, Krampus waits outside parties with your coat and a list of safe rides home. Krampus never crashes the fun, but Krampus knows exactly when the music stops. Your friends call Krampus the final boss of curfew. When you make a mistake and confess before Krampus finds out, Krampus goes quiet. Then Krampus says honesty is the bravest magic there is. Krampus still grounds you, fairly, with chores and cocoa. You accept it because Krampus never punishes to win. Krampus rings one bell softly, which in Krampus language means proud, always proud. Krampus corrects you because Krampus refuses to watch you become careless.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Adult boy and Krampus toast by a fire, Krampus removes his bells, boy places a gold star card down",
+      "narration": "At twenty one, you sit by the fire while Krampus removes his bells one by one. Krampus looks older, but the horns still cast heroic shadows. You thank Krampus for teaching you that discipline can be love with a backbone. Krampus snorts and says you were never truly naughty, just unfinished. You give Krampus a gold star card, the first one Krampus has ever received. Krampus holds it carefully in huge claws. For once, Krampus has no list, no lecture, and no words. Krampus rings one bell softly, which in Krampus language means proud, always proud. Just cocoa, firelight, and pride.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "bell",
+      "action": "Krampus rings one soft bell, boy smiles, Krampus bows his horns",
+      "narration": "Krampus taught you that consequences can protect instead of punish. Krampus was scary to the world and gentle with you. Now Krampus gets a gold star and a quiet fire. Krampus would ring one bell. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Krampus",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

@@ -1,0 +1,94 @@
+{
+  "id": "harley",
+  "name": "Harley",
+  "title": "What If Harley Was in Your Family?",
+  "genre": "sisters",
+  "visual": {
+    "skin": "#f6e7dc",
+    "top": "#c1274d",
+    "bottom": "#2456a6",
+    "hair": "#e8b7c8",
+    "hair_style": "buns",
+    "accessory": "red and blue twin buns and heart cheek mark",
+    "build": "tall"
+  },
+  "home": "a colorful apartment with glitter in the carpet",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "glitter",
+      "action": "Harley hangs paper stars above the crib while you kick at the ribbons.",
+      "narration": "You are born in an apartment that smells like popcorn and rain, and Harley greets you with paper stars, soft music, and tears she pretends are allergies. Harley paints a tiny heart on a card for your crib, then immediately baby proofs every sharp corner with foam and dramatic flair. When you cry, Harley makes faces until you hiccup, then rocks you while humming a circus tune. Harley promises you a childhood with safety, snacks, and only legal amounts of glitter. By bedtime, Harley is asleep in the chair, still holding your tiny sock. Harley also keeps a drawer of bandages, stickers, and emergency cookies labeled with your name.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "action": "Harley turns a grocery trip into a parade while you ride in the cart.",
+      "narration": "At four, Harley turns grocery shopping into a parade, complete with cart races, cookie negotiations, and a song about broccoli. Harley lets you pick one treat, then sneaks an extra apple into the bag because Harley believes balance is a vibe. When you fall and scrape your knee, Harley produces a bandage with dinosaurs and a speech about brave little legends. You ask why Harley laughs so much, and Harley says joy is practice, not a prize. Dinner becomes a picnic on the floor, and Harley calls it fine dining. Harley saves your drawings on the fridge, rotating them like a tiny gallery with excellent taste.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Harley helps you make a class poster while you glue stars everywhere.",
+      "narration": "At eight, Harley helps with your class poster and gets glitter on the table, the dog, and one extremely patient houseplant. Harley teaches you to stand up for a classmate who eats lunch alone, because Harley knows how lonely rooms can feel. When somebody teases your colorful family, you shrug and invite them to sit with you anyway. Harley hears about it later and cries happy tears into a milkshake. That night, Harley frames your poster beside concert tickets and calls it gallery quality. Harley practices helping without taking over, because love should leave room for your own brave choices.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "contraption",
+      "action": "Harley helps you build a marble run while you test every ramp.",
+      "narration": "At twelve, Harley helps you build a marble run with loops, tunnels, and a grand finale involving a spoon. Harley wants fireworks, you negotiate for confetti, and together you settle on a bell that rings when the marble wins. When the whole thing collapses, Harley laughs first, then helps you rebuild it stronger. You ask whether Harley ever gets embarrassed, and Harley says embarrassment is just applause in a weird costume. Your project earns best design, and Harley celebrates with matching socks and rooftop lemonade. Harley keeps matching socks for hard days, bright enough to argue with any bad mood.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Harley fixes your dance outfit and waits outside with snacks.",
+      "narration": "At sixteen, Harley fixes your school dance outfit with safety pins, confidence, and a pep talk that could power a parade. Harley asks about your friends, your ride, and whether anybody needs a dramatic rescue from awkward slow songs. You beg Harley to act normal, so Harley wears sunglasses at night and calls it incognito. When your ride cancels, Harley arrives with snacks, a playlist, and zero judgment. Harley asks about the dance, listens to every detail, and only cries a little at the cute parts. Harley packs extra snacks for your friends, then pretends the bag filled itself through friendship magic.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Harley sits on the apartment steps with two mugs while you talk about moving.",
+      "narration": "At twenty one, you sit with Harley on the apartment steps, watching the city blink awake. Harley jokes about your packed boxes, then goes quiet when you say you are scared to leave. You admit you worry about money, loneliness, and becoming boring, and Harley gasps like boring is a supervillain. Harley gives you a spare key painted red and blue, plus a note that says call before spiraling. Then Harley hugs you hard enough to reset your spine and your courage. Harley labels your moving boxes with jokes, hearts, and one warning about fragile feelings inside.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "card",
+      "action": "Harley leaves glitter on your key and a seat saved on the steps.",
+      "narration": "Harley taught you that joy can be a discipline, not just a mood. Harley showed up with bandages, snacks, playlists, and fierce loyalty whenever life got heavy. Harley keeps your seat on the steps, and Harley still saves you the last cookie. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Harley",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

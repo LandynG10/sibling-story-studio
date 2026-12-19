@@ -1,0 +1,94 @@
+{
+  "id": "mario",
+  "name": "Mario",
+  "title": "What If Mario Was in Your Family?",
+  "genre": "gaming",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#d62828",
+    "bottom": "#2456a6",
+    "hair": "#5a3320",
+    "hair_style": "hat",
+    "accessory": "red cap and big mustache",
+    "build": "stocky"
+  },
+  "home": "a cozy house near green pipes and brick paths",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "present",
+      "action": "Mario hangs a mushroom mobile while you grab at a tiny star.",
+      "narration": "You are born in a cozy house where Mario has already fixed the crib, the door hinge, and one very squeaky floorboard. Mario hangs a mushroom mobile above you and celebrates every kick like you won a race. When you cry, Mario warms a bottle, checks your blanket, and sings a cheerful tune with more enthusiasm than pitch. You grab Mario mustache, and Mario laughs until tears shine in his eyes. By bedtime, Mario is asleep in the chair, cap tilted, one hand still rocking your crib. Mario also keeps a spare cap by the door for you, just in case adventure weather arrives.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "bread",
+      "action": "Mario carries groceries and hops over puddles while you point at coins painted on the sidewalk.",
+      "narration": "At four, Mario turns errands into an adventure, hopping puddles, waving at neighbors, and carrying groceries like treasure. Mario lets you choose the bread, then pretends the bag is heavy so you can help lift it. When you fall off a low wall, Mario catches you, checks your knees, and declares the landing almost perfect. You ask why Mario helps everybody fix things, and Mario says a good neighbor is a power up. Dinner is pasta, and Mario lets you sprinkle cheese like confetti. Mario saves your drawings on the fridge, rotating them like trophies from very important tournaments.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Mario helps you practice spelling with block letters while you build words on the table.",
+      "narration": "At eight, Mario helps with spelling by building words from blocks and cheering every correct letter. Mario teaches you that losing a game is information, not a verdict, especially when a classmate beats you at races. When you come home frustrated, Mario makes soup, listens first, and only then offers advice. You practice again after dinner, slower this time, and finally beat your own best score. Mario celebrates with a tiny parade around the kitchen and one very proud high five. Mario practices listening before fixing, because some problems need soup and silence first. Mario keeps the soup warm.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Mario helps you build a marble course with pipes while you test the jumps.",
+      "narration": "At twelve, Mario helps you build a marble course with pipes, ramps, and a flag at the finish. Mario wants a secret warp shortcut, but you negotiate for fair play and one dramatic loop. When the marble gets stuck, Mario does not fix it for you, because Mario knows struggle teaches timing. You adjust the angle, try again, and cheer when the marble lands perfectly. Mario frames your blueprint beside family photos and calls it engineering with heart. Mario keeps extra gloves in the car for you, plus snacks for traffic and sudden courage. Mario keeps the flag flying.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Mario drops you at the dance and waits with a thermos of soup.",
+      "narration": "At sixteen, Mario drops you at the school dance and asks whether you ate enough, packed a jacket, and know your ride home. Mario offers to fix the gym lights, the snack table, and one suspiciously wobbly chair. You beg Mario to act normal, so Mario waves with both hands and calls your friends champions. When your ride cancels, Mario arrives with soup in a thermos and zero embarrassment. Mario asks about the music, listens fully, and only hums a little on the drive home. Mario packs lunch for your friends too, then pretends the basket filled itself through kindness.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "breakfast",
+      "action": "Mario cooks a huge breakfast and listens while you talk about your future.",
+      "narration": "At twenty one, Mario cooks breakfast like a festival and asks what kind of life you want to build. Mario listens while you talk about work, rent, fear, and the pressure to have everything figured out. When you admit you feel behind, Mario reminds you that every level starts with one step and a little courage. Then Mario gives you a spare key and a lunchbox packed for your first week away. Mario hugs you, cap bumping your forehead, and says home is always a checkpoint. Mario labels your moving boxes carefully, then adds a tiny star sticker for luck.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "card",
+      "action": "Mario leaves your seat at the table and a warm plate waiting.",
+      "narration": "Mario taught you that courage can be cheerful and kindness can wear work boots. Mario showed up with tools, soup, patience, and a belief that you could try again. Mario keeps your seat at the table, and Mario still saves you the last meatball. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Mario",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

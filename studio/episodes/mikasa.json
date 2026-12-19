@@ -1,0 +1,94 @@
+{
+  "id": "mikasa",
+  "name": "Mikasa",
+  "title": "What If Mikasa Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f0d0b8",
+    "top": "#6b4a3a",
+    "bottom": "#f2ead8",
+    "hair": "#1c1c22",
+    "hair_style": "long",
+    "accessory": "red scarf",
+    "build": "tall"
+  },
+  "home": "a sturdy house with a garden, training posts, and a warm kitchen",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Mikasa wraps red scarf around crib rail, watches baby sleep",
+      "narration": "You are born, and Mikasa stands guard beside your crib like the room might need defending. Mikasa wraps her red scarf around the crib rail so a piece of her stays close. When you cry, Mikasa lifts you with surprising gentleness and walks slow circles. Mikasa checks the window, the door, and then your tiny socks, in that order. Your first blanket is plain and warm, because Mikasa believes comfort should be practical. Then Mikasa sits awake long after everyone sleeps, listening to you breathe like it is her mission. Mikasa checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "breakfast",
+      "action": "Mikasa serves breakfast, boy tries to carry heavy basket, Mikasa helps",
+      "narration": "At four, Mikasa makes breakfast and cuts your toast into perfect triangles. Mikasa lets you carry the light basket while she carries everything else without effort. When you trip in the garden, Mikasa catches you before the ground even gets a chance. Mikasa teaches you to tie your shoes, wash your hands, and always tell the truth. You ask why Mikasa is so strong, and Mikasa says strength is for protecting home. Then Mikasa braids a tiny flower into your hair and pretends it was purely tactical. Mikasa laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Mikasa helps homework, boy reads aloud, Mikasa nods",
+      "narration": "At eight, Mikasa helps with homework at the kitchen table, pencil ready, scarf on. Mikasa listens to you read aloud and corrects you only when you truly get stuck. When a classmate teases your lunch, Mikasa appears at pickup and the teasing ends forever. Mikasa teaches you to stand tall, speak clearly, and walk away from pointless fights. Your teacher calls you dependable, and Mikasa allows herself one small proud smile. Then Mikasa walks you home on the inside of the sidewalk, always between you and the street. Mikasa watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Mikasa builds zip line course, boy tests with helmet",
+      "narration": "At twelve, Mikasa builds a backyard zip line course with safety checks worthy of an engineer. Mikasa tests every rope herself before letting you climb. When you freeze at the top, Mikasa climbs up and sits beside you until courage returns. Mikasa says bravery is moving while scared, not pretending fear is gone. You finally fly across the yard screaming with joy, and Mikasa catches you at the end. Then Mikasa makes hot soup and writes your best time on the kitchen calendar. Mikasa keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Mikasa adjusts boy jacket, gives calm warning and smile",
+      "narration": "At sixteen, Mikasa adjusts your dance jacket and checks that you have your phone charged. Mikasa asks your date one calm question that somehow covers respect, curfew, and snacks. When nerves hit, Mikasa sits with you and shares half a potato bread in silence. Mikasa says you do not need to impress anyone by being someone else. You come home safe and smiling, and Mikasa is awake with tea already poured. Then Mikasa asks if you had fun, and her shoulders finally relax when you say yes. Mikasa pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Mikasa pours tea, red scarf folded beside old drawings",
+      "narration": "At twenty one, you find Mikasa keeping your childhood drawings beside her folded red scarf. Mikasa admits that protecting you gave her a home to come back to. Mikasa says she learned that family is not only who you defend, but who you let defend you. You wrap the scarf around Mikasa's shoulders and tell her it is her turn to rest. Mikasa looks startled, then peaceful, like a soldier finally off duty. Then Mikasa makes soup for two and lets you carry the heavy pot. Mikasa looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "ribbon",
+      "action": "Mikasa ties ribbon on garden gate, boy adds flower",
+      "narration": "Mikasa taught you quiet loyalty can hold a house together. Mikasa still walks on the street side whenever you visit. You keep a red ribbon for luck because Mikasa made protection feel like love. Some families love loudly, but Mikasa kept daily promises. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Mikasa",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

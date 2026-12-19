@@ -1,0 +1,94 @@
+{
+  "id": "luffy",
+  "name": "Luffy",
+  "title": "What If Luffy Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f0c39a",
+    "top": "#c23b2e",
+    "bottom": "#3a5a8c",
+    "hair": "#1c1c22",
+    "hair_style": "hat",
+    "accessory": "straw hat with red band",
+    "build": "small"
+  },
+  "home": "a treehouse home that smells like sea salt and grilled meat",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Luffy stretches arm to rock crib, grins at baby",
+      "narration": "You are born, and Luffy immediately asks when you can eat meat. Luffy stretches one arm across the room to rock your crib without standing up. When you cry, Luffy makes a face so silly the nurses start laughing too. Luffy places his straw hat near your blanket and calls it treasure under guard. Your first mobile has tiny ships, and Luffy names every single one. Then Luffy falls asleep beside the crib, snoring loudly, one hand still holding the edge like an anchor. Luffy checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "bread",
+      "action": "Luffy stretches to grab bread, boy rides on shoulders",
+      "narration": "At four, Luffy turns breakfast into an adventure with a map drawn in ketchup. Luffy stretches across the table for bread and teaches you to guard your plate. When rain floods the street, Luffy builds a raft from laundry baskets and declares you captain. Luffy says pirates share food with friends, then eats three servings to demonstrate. You ask where the treasure is, and Luffy points at the fridge with total confidence. Then Luffy carries you home on his shoulders, singing a song he invents about soup. Luffy laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Luffy bursts into classroom, boy shows treasure map project",
+      "narration": "At eight, Luffy arrives at school pickup by swinging over the fence like it is a ship rail. Luffy asks your teacher if recess counts as training for adventure. When your treasure map project wins praise, Luffy tries to follow it to the cafeteria. Luffy helps you practice reading using menu boards and wanted posters he drew himself. Your classmates beg Luffy to stretch his arm, and Luffy turns it into a jump rope. Then Luffy walks you home backward, promising that tomorrow will be even more fun. Luffy watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "town",
+      "prop": "contraption",
+      "action": "Luffy builds cardboard ship, boy steers, both crash into pillows",
+      "narration": "At twelve, Luffy helps you build a cardboard ship big enough to conquer the living room. Luffy names it after lunch and paints a flag with a smiling skull. When the ship tips into pillows, Luffy declares the sea victorious and demands snacks. Luffy tells you freedom means choosing your crew and protecting them with everything. You invite neighbors aboard, and Luffy makes everyone a captain for five minutes. Then Luffy falls asleep in the ship, hat over his eyes, dreaming loud enough to shake the sails. Luffy keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Luffy gives boy pep talk, stretches to fix crooked tie",
+      "narration": "At sixteen, Luffy fixes your crooked tie by stretching both arms around you like a hug. Luffy says dance like nobody is grading you, which is excellent pirate advice. When your date arrives, Luffy offers them meat on a stick and total approval. Luffy promises not to follow you, then immediately asks if the gym has a buffet. You come home smiling, and Luffy is waiting with leftovers and a hundred questions. Then Luffy laughs until he falls over, because your happiness is his favorite adventure. Luffy pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Luffy shares giant meal, places straw hat on boy head briefly",
+      "narration": "At twenty one, you cook Luffy a giant meal and he cries happy tears into the rice. Luffy admits that home was never a place, it was whoever saved him a seat. Luffy places the straw hat on your head for one quiet second, then takes it back grinning. Luffy says you are crew forever, even when your adventures take you far away. You promise to call every Sunday, and Luffy makes you swear on the last drumstick. Then Luffy stretches across the table for a hug that nearly knocks over every cup. Luffy looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "ribbon",
+      "action": "Luffy ties ribbon to cardboard ship mast, both salute",
+      "narration": "Luffy taught you joy is a compass if you follow it bravely. Luffy still sends napkin maps with treasure marked near restaurants. You keep a tiny cardboard flag because Luffy made ordinary days feel like voyages. Some families give roots, but Luffy gave wind and laughter. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Luffy",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

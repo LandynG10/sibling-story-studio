@@ -1,0 +1,94 @@
+{
+  "id": "naruto",
+  "name": "Naruto",
+  "title": "What If Naruto Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#e07a1e",
+    "bottom": "#e07a1e",
+    "hair": "#f2d13c",
+    "hair_style": "spiky",
+    "accessory": "leaf headband and whisker marks",
+    "build": "stocky"
+  },
+  "home": "a sunny apartment near a ramen stand that knows your order",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Naruto makes shadow clone to rock crib, both clones argue quietly",
+      "narration": "You are born, and Naruto makes two shadow clones just to argue over who rocks you first. Naruto wins, the clone loses, and both agree you are adorable. When you cry, Naruto sings off key until you stare in confused silence. Naruto places a tiny frog plush by your crib and calls it your first teammate. Your blanket has swirls, and Naruto says every great story starts with a little chaos. Then Naruto falls asleep in the chair, headband crooked, still smiling like he won something important. Naruto checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "bread",
+      "action": "Naruto races boy to ramen stand, clones carry napkins",
+      "narration": "At four, Naruto races you to the ramen stand and lets you win by one dramatic step. Naruto orders your noodles mild and his extra everything. When you spill broth, Naruto makes a clone with napkins and calls it teamwork. Naruto teaches you to say thank you to the cook like a true hero. You ask why Naruto eats ramen so often, and Naruto says some foods remember your whole life. Then Naruto carries you home piggyback, both of you smelling like miso and happiness. Naruto laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Naruto cheers too loud at school play, boy bows",
+      "narration": "At eight, Naruto cheers so loudly at your school play that the curtains shake. Naruto brings a handmade sign with your name spelled almost correctly. When you forget a line, Naruto mouths it from the audience with total confidence. Naruto helps you practice reading by turning flashcards into ninja missions. Your teacher says you never give up, and Naruto pumps his fist like that was his report card too. Then Naruto treats you to ramen and lets you pick the toppings like a champion. Naruto watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Naruto clones quiz boy, original Naruto naps then wakes cheering",
+      "narration": "At twelve, Naruto makes shadow clones to quiz you for a test, and every clone has a different study style. Naruto original falls asleep, then wakes up cheering when you answer correctly. When you want to quit, Naruto tells you about failing, trying again, and believing anyway. Naruto says your dream does not need permission from anybody. You pass the test, and Naruto runs around the apartment with the paper held high. Then Naruto cooks celebratory noodles and burns exactly one, which he eats himself like a hero. Naruto keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Naruto gives pep talk, clones hold mirror and jacket",
+      "narration": "At sixteen, Naruto gives you a dance pep talk with clones holding your jacket and mirror. Naruto says confidence is just kindness with better posture. When your date arrives, Naruto bows, grins, and offers them a coupon for ramen. Naruto promises not to follow you, then sends one clone to buy milk in the opposite direction. You come home glowing, and Naruto demands the full story with snacks. Then Naruto says he is proud of you, and Naruto means it with his whole chest. Naruto pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Naruto serves ramen, frog plush sits at table",
+      "narration": "At twenty one, you sit with Naruto at the ramen stand and the cook already knows your order. Naruto admits that growing up lonely made him promise your childhood would feel full. Naruto says every meal, every cheer, and every silly clone was him keeping that promise. You tell Naruto he built a home out of noise, noodles, and never giving up. Naruto cries into his ramen and pretends it is steam. Then Naruto raises his bowl to you, the kid who made his dream feel like family. Naruto looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "ribbon",
+      "action": "Naruto ties ribbon on frog plush, clones wave goodbye",
+      "narration": "Naruto taught you believing in people can change their story. Naruto still sends clones with groceries when you sound tired. You keep the frog plush beside your proudest moments, where Naruto would want it. Some families are born, but Naruto built his loudly with love. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Naruto",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

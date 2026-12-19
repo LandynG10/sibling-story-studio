@@ -1,0 +1,94 @@
+{
+  "id": "iron-man",
+  "name": "Iron Man",
+  "title": "What If Iron Man Was in Your Family?",
+  "genre": "heroes",
+  "visual": {
+    "skin": "#b23a2e",
+    "top": "#a52a22",
+    "bottom": "#7c1d18",
+    "hair": "#f2c14e",
+    "hair_style": "mask",
+    "accessory": "gold faceplate and glowing chest circle",
+    "build": "tall"
+  },
+  "home": "a glass tower with a workshop that never sleeps",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Iron Man programs a star ceiling while you wave at the glowing lights.",
+      "narration": "You are born in a tower where Iron Man has already programmed the nursery ceiling to show constellations, weather, and a very smug moon. Iron Man builds a crib that rocks itself, tracks naps, and plays lullabies in twelve languages. When you cry, Iron Man runs diagnostics on the bottle, the blanket, and his own confidence. Then you grab the glowing chest circle, and Iron Man goes quiet in a way no machine can explain. Iron Man cancels three meetings, orders tiny socks, and falls asleep in the rocking chair. Iron Man also installs a nightlight that dims when you yawn, then brags about it for a week.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Iron Man builds a toy robot that follows you while you feed it pretend batteries.",
+      "narration": "At four, Iron Man builds you a toy robot that follows you, dances badly, and announces snack time like a royal event. Iron Man says the robot is educational, but Iron Man clearly enjoys making it high five the furniture. When you ask for a cardboard box instead, Iron Man pretends to be offended, then builds the greatest cardboard rocket in history. You learn that Iron Man shows love through inventions, upgrades, and fixing things before you finish asking. Bedtime includes a story, a systems check, and Iron Man whispering goodnight to the house. Iron Man keeps a drawer of spare batteries, stickers, and emergency snacks labeled with your name.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Iron Man turns math homework into a hologram game while you race the timer.",
+      "narration": "At eight, Iron Man turns math homework into a hologram game with rockets, points, and a dramatic countdown voice. Iron Man wants to email your teacher a better worksheet, but you convince Iron Man that normal school is allowed to be normal. When a classmate says you only win because of Iron Man, you finish the quiz alone and still smile at lunch. Iron Man notices your quiet mood, builds a tiny trophy, then deletes the trophy because Iron Man is learning restraint. Dinner is pizza, and Iron Man asks about your day before checking any screens.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "volcano",
+      "action": "Iron Man helps you build a volcano with lights while you paint the lava.",
+      "narration": "At twelve, Iron Man helps with your volcano project and immediately suggests lasers, drones, and a soundtrack. You negotiate Iron Man down to LED lava, a sturdy base, and one tasteful rumble button. When the volcano foams over your shoes, Iron Man laughs, grabs towels, and admits low tech still has drama. You ask whether Iron Man ever turns his brain off, and Iron Man says sleep is just charging with dreams. Your project wins best presentation, and Iron Man frames the ribbon beside patents like it is priceless. Iron Man practices listening without fixing, which requires effort, patience, and one very quiet robot.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Iron Man lends you a jacket with too many pockets before the school dance.",
+      "narration": "At sixteen, Iron Man lends you a jacket with pockets for mints, tissues, a phone charger, and what Iron Man calls emergency confidence. Iron Man offers a flying car, a limo, and a drone photographer, then accepts your request for a normal ride. When your date asks whether Iron Man is always like this, you say only on days ending in y. Later, Iron Man waits outside with hot chocolate and pretends the suit is just a coat. Iron Man asks about the dance, listens fully, and only checks one notification. Iron Man keeps a playlist for your rides together, full of songs Iron Man pretends not to love.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Iron Man turns off the workshop screens and listens while you talk about leaving.",
+      "narration": "At twenty one, you find Iron Man in the workshop surrounded by half finished inventions and one untouched sandwich. Iron Man turns off every screen when you say you are moving out, which is basically a love language. You admit you worry about money, failure, and becoming a headline instead of a person. Iron Man tells you genius is mostly curiosity plus refusing to quit after embarrassing prototypes. Then Iron Man gives you a plain key, no tracker, no upgrade, just trust. Iron Man hugs you and says the tower always has your room. Iron Man labels your moving boxes with jokes, then adds fragile stickers like a responsible genius.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "card",
+      "action": "Iron Man leaves your chair in the workshop and a light on for you.",
+      "narration": "Iron Man taught you that building things is easy compared with building a life you actually like. Iron Man showed up with gadgets, jokes, apologies, and a heart that glowed brighter than the suit. Iron Man keeps your chair in the workshop, and Iron Man still saves you the good screwdriver. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Iron Man",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

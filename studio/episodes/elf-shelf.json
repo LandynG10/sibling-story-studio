@@ -1,0 +1,94 @@
+{
+  "id": "elf-shelf",
+  "name": "Elf on the Shelf",
+  "title": "What If Elf on the Shelf Was In Your Family?",
+  "genre": "Christmas comedy",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#c1272d",
+    "bottom": "#c1272d",
+    "hair": "#5a3421",
+    "hair_style": "hat",
+    "accessory": "red pointed hat and white collar",
+    "build": "small"
+  },
+  "home": "a cozy house where every shelf is a lookout post",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Elf on the Shelf perches above the crib, boy reaches for twinkling lights, Elf on the Shelf freezes mid pose",
+      "narration": "You are one, and Elf on the Shelf already has a favorite shelf above your crib. Every morning Elf on the Shelf is somewhere new, watching you learn to crawl, clap, and throw peas with surprising accuracy. Your parents swear Elf on the Shelf never moves, but you catch Elf on the Shelf beside the cookie jar at midnight. Elf on the Shelf reports your first steps to Santa like breaking news. You wave at Elf on the Shelf, and somehow the lights twinkle back. Growing up watched sounds strange, but Elf on the Shelf makes every ordinary morning feel like a tiny Christmas mystery.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "sign",
+      "action": "Boy points at Elf on the Shelf hiding in a shop window, Elf on the Shelf ducks behind a sign, boy laughs",
+      "narration": "At four, you learn Elf on the Shelf has rules, and touching Elf on the Shelf is apparently a household emergency. Elf on the Shelf hides in cereal boxes, stockings, and once inside your shoe, which feels deeply personal. At the store you spot Elf on the Shelf in a window and shout like you found a celebrity. Elf on the Shelf stays perfectly still while strangers stare at you instead. That night Elf on the Shelf leaves a note praising your patience. You cannot hug Elf on the Shelf, so you draw Elf on the Shelf a card and leave it facing the shelf.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Boy hides Elf on the Shelf note in homework, classmates point, Elf on the Shelf appears on classroom shelf",
+      "narration": "At eight, Elf on the Shelf starts grading your behavior like a tiny red supervisor. Elf on the Shelf leaves notes about homework, tooth brushing, and the mysterious case of the missing brownie. You try staying up to catch Elf on the Shelf moving, armed with a flashlight and absolutely no plan. Elf on the Shelf waits until you blink, then appears wearing your sunglasses. At school you tell everyone Elf on the Shelf knows Santa personally. Nobody believes you until Elf on the Shelf shows up on the classroom shelf, holding your lost library card like evidence.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "clipboard",
+      "action": "Boy presents a clipboard contract, Elf on the Shelf inspects it, boy shrugs at tiny footprints in flour",
+      "narration": "At twelve, you negotiate with Elf on the Shelf like a lawyer who still needs a ride to practice. You offer Elf on the Shelf better hiding spots in exchange for fair reports and fewer notes about your messy room. Elf on the Shelf responds by appearing in the laundry basket holding one sock. You sprinkle flour to track Elf on the Shelf, then find tiny footprints spelling out a smiley face. Elf on the Shelf is not spying, exactly. Elf on the Shelf is running the world's smallest surveillance program, and somehow you are both the suspect and the favorite employee.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Boy waves at Elf on the Shelf in a cafe window, date laughs, Elf on the Shelf holds a tiny invite",
+      "narration": "At sixteen, Elf on the Shelf becomes impossible to explain on a first date. Elf on the Shelf appears in the cafe window, then on your dashboard, then somehow inside a sealed gift bag. Your date asks if Elf on the Shelf follows you everywhere, and you answer with the confidence of someone lying badly. Elf on the Shelf leaves two candy canes and a note that says be kind, be home by ten. You pretend to be embarrassed, but Elf on the Shelf remembered your favorite flavor. Some families have curfews. Yours has Elf on the Shelf with excellent handwriting.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "card",
+      "action": "Adult boy places a card by the shelf, Elf on the Shelf sits beside a tiny mug, both face the lights",
+      "narration": "At twenty one, you come home and find Elf on the Shelf waiting in the same spot from your baby pictures. Elf on the Shelf looks smaller now, but the shelf still feels like headquarters. You leave Elf on the Shelf a card thanking Elf on the Shelf for every report, note, and ridiculous hiding place. That night Elf on the Shelf appears beside two mugs, one normal and one thimble sized. You finally understand Elf on the Shelf was never watching to catch you. Elf on the Shelf was watching because somebody had to remember every version of you.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "nursery",
+      "prop": "ribbon",
+      "action": "Boy ties a ribbon by the shelf, Elf on the Shelf waves from the lights, boy toasts with cocoa",
+      "narration": "Elf on the Shelf taught you that being seen can feel like being loved. Elf on the Shelf kept the magic small, daily, and a little bit nosy. Now Elf on the Shelf has a permanent shelf, a tiny mug, and your full respect. Elf on the Shelf would approve. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Elf on the Shelf",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

@@ -1,0 +1,94 @@
+{
+  "id": "itachi",
+  "name": "Itachi",
+  "title": "What If Itachi Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f0d0b8",
+    "top": "#23232e",
+    "bottom": "#23232e",
+    "hair": "#1a1a22",
+    "hair_style": "long",
+    "accessory": "red cloud cloak and forehead protector",
+    "build": "tall"
+  },
+  "home": "a quiet house with crows on the roof and dango in the pantry",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Itachi gently pokes baby forehead, crow watches from window",
+      "narration": "You are born into a quiet room, and Itachi speaks so softly the nurses lean in. Itachi holds you like you are made of glass and moonlight. When you cry, Itachi hums one low note until your breathing slows. Itachi places a tiny crow plush beside your crib and calls it a guardian. Your parents joke that Itachi has already planned your whole childhood, and Itachi only smiles. Then Itachi pokes your forehead very gently, a promise he will repeat for years whenever words feel too heavy. Itachi checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "cookie",
+      "action": "Itachi shares dango skewers, boy feeds crow plush",
+      "narration": "At four, Itachi makes snack time feel like a secret ceremony. Itachi lines up dango skewers by color and lets you choose the bravest one. When thunder scares you, Itachi tells a story about a crow who carried the storm away. Itachi teaches you to breathe slowly, counting each breath like footsteps on a bridge. You ask why crows follow Itachi, and Itachi says they appreciate good manners. Then Itachi carries you to bed, cloak swaying, while the house feels calm enough to hear your dreams. Itachi laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Itachi helps with reading, boy sounds out words, crow taps window",
+      "narration": "At eight, Itachi helps you read by turning every page into a tiny mission. Itachi never rushes you, even when the same word defeats you five times. When classmates tease your crow plush, Itachi appears at pickup and the teasing quietly evaporates. Itachi shows you how to apologize properly, bow, mean it, and bring snacks. Your teacher says you are thoughtful, and Itachi looks prouder than if you had won a trophy. Then Itachi pokes your forehead outside school, and you pretend to be annoyed while smiling. Itachi watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Itachi folds paper crow, boy presents family tradition speech",
+      "narration": "At twelve, Itachi folds paper crows while you practice a speech about family traditions. Itachi listens to every draft, even the one where you mostly complain about vegetables. When you freeze during rehearsal, Itachi teaches you to find one friendly face and speak to them. Itachi says courage is not loud, it is choosing kindness when anger would be easier. You deliver the speech without shaking, and Itachi claps exactly twice, which is thunderous for Itachi. Then Itachi buys dango for the whole class and disappears before anyone can thank him properly. Itachi keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Itachi adjusts boy jacket, gives calm advice, watches from distance",
+      "narration": "At sixteen, Itachi helps you get ready for the dance with impossible calm. Itachi fixes your jacket, checks your breath, and reminds you to actually listen when people talk. When nerves hit, Itachi sits with you on the porch until the crows settle. Itachi says protecting someone starts with respecting what they choose. You come home glowing, and Itachi has tea ready like he predicted the whole evening. Then Itachi pokes your forehead and says he is proud, and that sentence stays with you all year. Itachi pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Itachi pours tea, opens old notebook of childhood drawings",
+      "narration": "At twenty one, you find Itachi saving every drawing you ever gave him in a worn notebook. Itachi admits he carried heavy things quietly so your childhood could stay light. Itachi says he would choose your ordinary days over any grand destiny. You tell Itachi he does not have to carry everything alone anymore. Itachi looks surprised, then relieved, like a door finally opened from the inside. Then Itachi pokes your forehead one more time, and you poke his back, and Itachi laughs like a kid. Itachi looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "ribbon",
+      "action": "Paper crows hang from ceiling, Itachi and boy share dango",
+      "narration": "Itachi taught you love can be quiet and still move mountains. Itachi still leaves dango in your bag, no note, just sweetness. You keep a paper crow from Itachi for hard days. Some families shout love, but Itachi whispered his into your inner voice. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Itachi",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

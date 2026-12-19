@@ -1,0 +1,94 @@
+{
+  "id": "gingy",
+  "name": "Gingy",
+  "title": "What If Gingy Was In Your Family?",
+  "genre": "fairy tale comedy",
+  "visual": {
+    "skin": "#b97843",
+    "top": "#a86432",
+    "bottom": "#8e5a32",
+    "hair": "#ffffff",
+    "hair_style": "bald",
+    "accessory": "gumdrop buttons and icing smile",
+    "build": "small"
+  },
+  "home": "a candy cottage kitchen that always smells like cinnamon",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "cookie",
+      "action": "Gingy dances beside the crib, boy reaches for gumdrop buttons, Gingy giggles and hops back",
+      "narration": "You are one, and Gingy is the only relative who must be kept away from your teething phase. Gingy dances beside your crib, icing smile bright, gumdrop buttons shining like treasure. You reach for Gingy with both hands and Gingy hops back, laughing in a tiny gingerbread voice. Gingy sings baking songs, counts your toes like ingredients, and calls you the sweetest batch ever made. Your parents build Gingy a safe shelf with a railing. Gingy still sneaks down for peekaboo. Gingy takes a tiny bow, because Gingy believes applause should never go to waste. Growing up with Gingy means learning early that loved ones are not snacks.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "bread",
+      "action": "Gingy rides in boy's pocket, boy points at a bakery, Gingy waves at gingerbread houses",
+      "narration": "At four, Gingy rides in your coat pocket and gives directions like a tiny tour guide. Gingy knows every bakery window in town and critiques gingerbread houses with professional jealousy. When a dog sniffs too close, Gingy climbs your scarf and declares diplomatic immunity. Gingy teaches you to decorate cookies without eating all the frosting first, a lesson Gingy fails personally. You save Gingy a crumb sized chair at tea parties. Gingy takes a tiny bow, because Gingy believes applause should never go to waste. Gingy sits proudly, legs swinging, telling stories about a fox, a river, and why Gingy never trusts shortcuts.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "gingerbread",
+      "action": "Boy presents a gingerbread project, Gingy waves from a lunchbox, classmates clap",
+      "narration": "At eight, Gingy becomes your school project partner and local celebrity. Gingy explains baking science, royal icing architecture, and why gumdrops make excellent buttons. Your classmates ask if Gingy is edible, and you deliver a speech about boundaries. Gingy bows from your lunchbox like a Broadway star. When your gingerbread house collapses, Gingy helps you rebuild with pretzel beams and patience. Gingy says broken cookies still taste like effort. You win a ribbon for creativity. Gingy takes a tiny bow, because Gingy believes applause should never go to waste. Gingy wears it as a cape for a week, announcing entrances at breakfast.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Boy builds a crumb proof contraption, Gingy tests it, boy catches Gingy from a ribbon slide",
+      "narration": "At twelve, you build Gingy a crumb proof travel case with windows, seatbelts, and a snack compartment Gingy insists is for emergencies. Gingy tests every feature by bouncing, spinning, and demanding a theme song. When older kids tease you for carrying Gingy, Gingy roasts them with bakery puns until they retreat. Gingy is small, brave, and verbally undefeated. Later Gingy admits being fragile gets tiring. You promise Gingy that careful does not mean lesser. Gingy takes a tiny bow, because Gingy believes applause should never go to waste. Gingy hugs your thumb and says you are the best oven mitt a cookie could ask for.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Gingy peeks from boy's pocket at a dance, boy laughs, Gingy gives a tiny thumbs up",
+      "narration": "At sixteen, Gingy hides in your pocket at the winter dance as emotional support and snack security. Gingy whispers compliments for you to use and vetoes every cheesy line. When you feel awkward, Gingy reminds you that confidence is just frosting applied with belief. Your date discovers Gingy and immediately wants the whole story. Gingy performs it with sound effects. Gingy takes a tiny bow, because Gingy believes applause should never go to waste. You realize Gingy has been teaching you charm your whole life: be sweet, be brave, and never let anyone take a bite out of your confidence.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "mugs",
+      "action": "Adult boy sets a tiny mug for Gingy, Gingy dances on the table, boy laughs",
+      "narration": "At twenty one, you set a thimble mug beside your cocoa and Gingy dances across the table like no time passed. Gingy is a little stale around the edges, but the icing smile still works. You thank Gingy for teaching you that small and fragile can still be fearless. Gingy bows, then demands a parade route through the kitchen. You carry Gingy on your shoulder past the cookie jar, honoring the old treaty. Gingy whispers that you turned out sweet. Gingy takes a tiny bow, because Gingy believes applause should never go to waste. Coming from Gingy, that is the highest award in the bakery.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "nursery",
+      "prop": "cookie",
+      "action": "Gingy waves from a tiny chair, boy raises a mug, Gingy dances",
+      "narration": "Gingy taught you that brave comes in small, spiced packages. Gingy made boundaries funny and kindness delicious. Now Gingy gets the good shelf and a tiny mug. Gingy would take a bow. Gingy takes a tiny bow, because Gingy believes applause should never go to waste. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Gingy",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

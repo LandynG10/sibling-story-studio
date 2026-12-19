@@ -1,0 +1,94 @@
+{
+  "id": "raven",
+  "name": "Raven",
+  "title": "What If Raven Was in Your Family?",
+  "genre": "sisters",
+  "visual": {
+    "skin": "#d9c8e8",
+    "top": "#3b2a63",
+    "bottom": "#24183f",
+    "hair": "#5b3a8a",
+    "hair_style": "hood",
+    "accessory": "purple hood and red forehead gem",
+    "build": "small"
+  },
+  "home": "a quiet tower room above the city",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Raven dims the lights and floats a blanket over you while you watch the gem glow.",
+      "narration": "You are born in a quiet tower room where Raven keeps the lights low and the blankets warm. Raven senses your feelings before you cry, then floats a bottle closer with careful magic. When visitors get too loud, Raven closes the curtains and creates a pocket of calm around your crib. You stare at the red gem on Raven forehead, and Raven lets you touch it once, gently. By bedtime, Raven is meditating beside you, one hand on the crib, breathing slowly until you sleep. Raven also keeps a soft blanket folded by your chair, warmed before you even ask.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "card",
+      "action": "Raven reads you a story while floating pillows into a fort.",
+      "narration": "At four, Raven builds you a pillow fort without touching a single pillow, which you consider the greatest trick in history. Raven reads stories in a calm voice, doing tiny character voices only when you beg with professional puppy eyes. When a thunderstorm scares you, Raven teaches you to breathe in, breathe out, and name the feeling. You call the feeling spiky, and Raven nods like spiky is a valid weather report. Then Raven makes tea, warms your socks with magic, and lets you win at quiet hide and seek. Raven saves your drawings in a quiet folder, arranged by color and the mood of each day.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Raven helps you focus on homework while you arrange pencils by color.",
+      "narration": "At eight, Raven helps you focus on homework by turning the room quiet enough to hear your own thoughts. Raven teaches you that feelings are information, not orders, especially when a classmate makes you angry. When you come home upset, Raven does not rush to fix it, because Raven knows listening is a kind of spell. You practice breathing, write the angry words down, then tear the page into confetti. Raven smiles, barely, and makes cocoa with exactly three marshmallows. Raven practices praise in a calm voice, because encouragement should land gently and stay. Raven keeps the cocoa warm.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "contraption",
+      "action": "Raven steadies your science project with magic while you glue the final piece.",
+      "narration": "At twelve, Raven helps with your science project by steadying the model while you glue, paint, and panic in organized stages. Raven refuses to use magic for the answer, but Raven will absolutely use magic to stop a falling volcano. When your presentation nerves spike, Raven teaches you a grounding trick involving feet, breath, and one boring object. You present without fainting, which Raven calls a heroic outcome. Later, Raven gives you a smooth stone for your pocket and says calm can travel with you. Raven keeps a spare stone in her pocket for you, smooth, cool, and ready for nervous hands.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Raven waits outside the dance in her hood while you wave from the door.",
+      "narration": "At sixteen, Raven inspects your school dance plans with the calm of a monk and the suspicion of a detective. Raven asks whether your friends respect your boundaries, whether you have a ride, and whether the music will be emotionally survivable. You ask Raven to act normal, so Raven wears the hood up and stands perfectly still under a streetlight. When the dance gets overwhelming, Raven is outside with water and a quiet bench. Raven never says I told you so, because Raven empathy is stronger than Raven pride. Raven packs water and tissues for your friends, then pretends foresight is simply good manners.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "mugs",
+      "action": "Raven meditates beside you, then listens while you talk about leaving.",
+      "narration": "At twenty one, you find Raven meditating as the city wakes below the tower. Raven opens one eye when you mention moving out, which for Raven is basically a dramatic gasp. You admit you fear losing the calm you learned at home, and Raven reminds you calm is a practice, not an address. Raven gives you a small stone, a spare key, and a hug that lasts longer than expected. Then Raven makes tea and sits with you until the fear feels smaller than the morning. Raven labels your moving boxes neatly, then adds one small note that simply says breathe.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "cave",
+      "prop": "card",
+      "action": "Raven leaves your cushion by the window and a stone on the seat.",
+      "narration": "Raven taught you that quiet can be strong and feelings can be weather, not destiny. Raven showed up with tea, breath, boundaries, and loyalty that never needed volume. Raven keeps your cushion by the window, and Raven still saves you the calm corner. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Raven",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

@@ -1,0 +1,94 @@
+{
+  "id": "cindy",
+  "name": "Cindy",
+  "title": "What If Cindy Lou Who Was In Your Family?",
+  "genre": "Christmas heart story",
+  "visual": {
+    "skin": "#f2c79b",
+    "top": "#e8a7bf",
+    "bottom": "#d97b9c",
+    "hair": "#f2d06b",
+    "hair_style": "buns",
+    "accessory": "red bow and tall Who hair",
+    "build": "small"
+  },
+  "home": "a Whoville house where singing starts before breakfast",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Cindy sings softly by the crib, boy reaches for Cindy's bow, Cindy giggles",
+      "narration": "You are one, and Cindy sings to you before you know what words are. Cindy leans over your crib, bow bobbing, and turns every cry into a tiny harmony. Cindy believes Christmas lives in people, not packages, which is easy to say when Cindy is holding the best package: you. Cindy decorates your nursery with paper hearts and teaches the neighbors your name in song. When the house gets loud, Cindy finds the quiet corner and hums until you sleep. Cindy hums the last note softly, and the whole street seems to hum back. Cindy is small, certain, and already convinced kindness can fix almost anything.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "action": "Cindy shares cookies with neighbors, boy waves, Cindy leads a tiny carol line",
+      "narration": "At four, Cindy takes you caroling and assigns you the important job of holding the cookie tin. Cindy knows every neighbor, every dog, and which porch needs extra cheer. Cindy shares cookies with the grumpiest house on the street first, because Cindy says grumpy is often just lonely wearing a coat. You watch doors open and faces soften. Cindy never forces a smile, but Cindy makes smiling feel contagious. On the walk home Cindy carries you when your boots get heavy. Cindy hums the last note softly, and the whole street seems to hum back. Whoville sings behind you like the whole town is breathing together.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Cindy helps boy make cards, Cindy delivers one to a lonely classmate, boy smiles",
+      "narration": "At eight, Cindy helps you make cards for kids who never get picked first. Cindy writes messages that sound simple until they make someone cry in a good way. When a classmate sits alone, Cindy moves your whole lunch table with the confidence of a tiny mayor. You ask Cindy why Cindy cares so much. Cindy says hearts grow when you use them, which sounds like a poster until you watch it work. Cindy teaches you to notice people before they ask. That lesson follows you into every room for the rest of your life.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "calendar",
+      "action": "Cindy marks a kindness calendar, boy adds a note, Cindy hangs it by the door",
+      "narration": "At twelve, Cindy starts a kindness calendar and refuses to let December own generosity. Cindy schedules soup for a sick neighbor, letters for grandparents, and a surprise song for the mail carrier. You tease Cindy for planning feelings, then secretly add your own entries. Cindy catches you and pretends not to, which is its own kind of kindness. When you mess up and snap at a friend, Cindy helps you apologize without making it a performance. Cindy believes repair is a celebration too. Cindy hums the last note softly, and the whole street seems to hum back. You start believing Cindy, even on your worst days.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Cindy waves boy into a community choir, boy sings nervously, Cindy beams",
+      "narration": "At sixteen, Cindy drags you into the community choir and promises nobody will notice if you mouth the words. Cindy notices, of course, and sings louder beside you until your voice finds courage. Your friends tease you until Cindy invites them too and suddenly everyone is harmonizing badly. Cindy has a gift for turning embarrassment into belonging. When you worry about fitting in, Cindy reminds you that Whoville was never about matching. Cindy says a heart can grow three sizes and still have room. Cindy hums the last note softly, and the whole street seems to hum back. You carry that line like a lantern.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "mugs",
+      "action": "Adult boy and Cindy toast by paper hearts, Cindy sings softly, boy joins in",
+      "narration": "At twenty one, you come home and Cindy is hanging paper hearts in the same nursery window. Cindy is older, wiser, and still certain that people matter more than presents. You tell Cindy that Cindy taught you to notice lonely corners and walk toward them. Cindy cries happy tears and immediately turns it into a song. You join in, off key and unashamed. Cindy hands you cocoa and the good chair. Some people change the world loudly. Cindy hums the last note softly, and the whole street seems to hum back. Cindy changed yours one neighbor, one card, one brave little hello at a time.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "nursery",
+      "prop": "card",
+      "action": "Cindy gives boy a paper heart, boy smiles, Cindy waves to neighbors",
+      "narration": "Cindy taught you that kindness is a practice, not a season. Cindy made room for everyone, especially the lonely. Now Cindy gets your voice in the choir, every year. Cindy would start the song. Cindy hums the last note softly, and the whole street seems to hum back. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Cindy",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

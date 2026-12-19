@@ -1,0 +1,181 @@
+"""Batch 30 sibling episodes: scripts to Adam voice to acting renders.
+
+Resumable. Reads chunk data, writes episode JSON, acting briefs, character
+sheet, and batch30-manifest.json for FounderOS. Then voices and renders
+each episode in order, skipping verified finished files. Nothing posts.
+"""
+import argparse
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
+WORKSPACE = REPO.parents[1]
+CHUNKS = WORKSPACE / 'sibling_story' / 'batch30'
+BUILD = ROOT / 'build'
+PREVIEWS = WORKSPACE / 'your_files' / 'raised_by_series' / 'previews' / 'batch30'
+KOKORO_PY = WORKSPACE / 'tools' / 'kokoro_venv' / 'bin' / 'python'
+MODEL = WORKSPACE / 'elge_trial_reel_factory_repo' / 'vendor_local' / 'kokoro' / 'kokoro-v1.0.int8.onnx'
+VOICES = WORKSPACE / 'elge_trial_reel_factory_repo' / 'vendor_local' / 'kokoro' / 'voices-v1.0.bin'
+sys.path.insert(0, str(ROOT / 'engine'))
+from produce import validate, split_sentences, make_frame, boy, guest  # noqa: E402
+from acting_briefs import episode_brief  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
+
+
+def load_episodes():
+    episodes = []
+    for i in (1, 2, 3):
+        path = CHUNKS / f'chunk{i}.json'
+        if not path.exists():
+            raise SystemExit(f'missing {path}')
+        episodes.extend(json.loads(path.read_text()))
+    if len(episodes) != 30:
+        raise SystemExit(f'expected 30 episodes, got {len(episodes)}')
+    ids = [e['id'] for e in episodes]
+    if len(set(ids)) != 30:
+        raise SystemExit('duplicate episode ids')
+    for ep in episodes:
+        ep.setdefault('guest', ep['name'])
+        ep.setdefault('continuity', 'Original alternate universe fan story. Original art, original script.')
+        ep.setdefault('status', 'batch30_scripted')
+        ep.setdefault('rights_status', 'pending_review')
+        ep.setdefault('voice', 'adam (kokoro am_adam, speed 0.88)')
+        ep['target_seconds'] = sum(c['seconds'] for c in ep['chapters'])
+        for chapter in ep['chapters']:
+            chapter.setdefault('mood', 'comedy to emotional payoff')
+            chapter.setdefault('camera', 'acting beats follow narration')
+        text = ' '.join(c['narration'] for c in ep['chapters']).lower()
+        for banned in ('your brother', 'your sister', 'your sibling'):
+            if banned in text:
+                raise SystemExit(f"{ep['id']} narration contains banned phrase: {banned}")
+        validate(ep)
+    return episodes
+
+
+def write_manifest(episodes, statuses):
+    rows = []
+    for ep in episodes:
+        row = statuses.get(ep['id'], {'status': 'scripted'})
+        rows.append({
+            'id': ep['id'], 'title': ep['title'], 'character': ep['name'],
+            'genre': ep.get('genre', 'Sibling series'), **row,
+        })
+    manifest = {'updatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'episodes': rows}
+    for dest in (BUILD / 'batch30-manifest.json', PREVIEWS / 'batch30-manifest.json'):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(json.dumps(manifest, indent=2) + '\n')
+    return manifest
+
+
+def character_sheet(episodes):
+    cols, rows = 5, 6
+    cell_w, cell_h = 384, 470
+    sheet = Image.new('RGB', (cols * cell_w, rows * cell_h), '#171c25')
+    for i, ep in enumerate(episodes):
+        x0, y0 = (i % cols) * cell_w, (i // cols) * cell_h
+        cell = Image.new('RGB', (cell_w, cell_h), '#2b2f3a')
+        d = ImageDraw.Draw(cell)
+        guest(d, 255, 420, 1.2, episode_id=ep['id'], pose='wave', visual=ep.get('visual'))
+        boy(d, 105, 418, 12, 1.2, scale=.72, pose='wave', expression='happy')
+        d.rounded_rectangle((14, 428, cell_w - 14, 462), radius=10, fill='#fff3db')
+        label = f"{ep['name']} · {ep.get('genre', '')}"
+        d.text((cell_w / 2, 445), label[:42], fill='#241f20', anchor='mm')
+        sheet.paste(cell, (x0, y0))
+    PREVIEWS.mkdir(parents=True, exist_ok=True)
+    out = PREVIEWS / 'batch30-characters.png'
+    sheet.save(out)
+    return out
+
+
+def prepare(episodes):
+    statuses = {}
+    if (BUILD / 'batch30-manifest.json').exists():
+        try:
+            old = json.loads((BUILD / 'batch30-manifest.json').read_text())
+            statuses = {e['id']: {k: v for k, v in e.items() if k not in ('id', 'title', 'character', 'genre')}
+                        for e in old.get('episodes', [])}
+        except Exception:
+            statuses = {}
+    for ep in episodes:
+        (ROOT / 'episodes' / f"{ep['id']}.json").write_text(json.dumps(ep, indent=2) + '\n')
+        brief, beats = episode_brief(ep)
+        (ROOT / 'briefs' / f"{ep['id']}-acting-brief.md").write_text(brief)
+        statuses.setdefault(ep['id'], {'status': 'scripted'})
+        print(ep['id'], 'scripted', beats, 'beats', flush=True)
+    sheet = character_sheet(episodes)
+    write_manifest(episodes, statuses)
+    print('character sheet', sheet, flush=True)
+    return statuses
+
+
+def probe(path):
+    out = subprocess.check_output([
+        'ffprobe', '-v', 'error', '-show_entries', 'format=duration,size',
+        '-show_entries', 'stream=codec_type,codec_name,width,height',
+        '-of', 'json', str(path)], text=True)
+    return json.loads(out)
+
+
+def render_all(episodes, statuses, limit=None):
+    done = 0
+    for ep in episodes:
+        if limit and done >= limit:
+            break
+        out_video = PREVIEWS / f"{ep['id']}.mp4"
+        if out_video.exists() and statuses.get(ep['id'], {}).get('status') in ('ready_needs_approval', 'approved', 'posted'):
+            print(ep['id'], 'already ready, skipping', flush=True)
+            continue
+        build = BUILD / ep['id']
+        build.mkdir(parents=True, exist_ok=True)
+        statuses[ep['id']] = {'status': 'voicing', 'updatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+        write_manifest(episodes, statuses)
+        print(ep['id'], 'voicing with Adam', flush=True)
+        subprocess.run([
+            str(KOKORO_PY), str(ROOT / 'engine' / 'narrator.py'),
+            str(ROOT / 'episodes' / f"{ep['id']}.json"), '--out', str(build),
+            '--model', str(MODEL), '--voices', str(VOICES)], check=True)
+        statuses[ep['id']] = {'status': 'rendering', 'updatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+        write_manifest(episodes, statuses)
+        print(ep['id'], 'rendering acting video', flush=True)
+        subprocess.run([
+            sys.executable, str(ROOT / 'engine' / 'produce.py'), 'render',
+            str(build / 'episode-retimed.json'), '--out', str(build),
+            '--audio', str(build / 'adam-narration.wav'), '--fps', '8',
+            '--out-width', '1280'], check=True)
+        PREVIEWS.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(build / 'animatic.mp4', out_video)
+        info = probe(out_video)
+        duration = float(info['format']['duration'])
+        streams = {(s['codec_type'], s['codec_name']) for s in info['streams']}
+        if ('video', 'h264') not in streams or ('audio', 'aac') not in streams:
+            raise SystemExit(f"{ep['id']} missing video or audio stream: {streams}")
+        statuses[ep['id']] = {
+            'status': 'ready_needs_approval', 'videoFile': f'batch30/{ep["id"]}.mp4',
+            'durationSeconds': round(duration, 2),
+            'updatedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        }
+        write_manifest(episodes, statuses)
+        done += 1
+        print(ep['id'], 'ready', round(duration, 1), 'seconds', flush=True)
+    ready = sum(1 for v in statuses.values() if v.get('status') == 'ready_needs_approval')
+    print(f'batch30 ready {ready} of {len(episodes)}', flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--limit', type=int)
+    args = parser.parse_args()
+    episodes = load_episodes()
+    statuses = prepare(episodes)
+    if not args.prepare_only:
+        render_all(episodes, statuses, limit=args.limit)
+
+
+if __name__ == '__main__':
+    main()

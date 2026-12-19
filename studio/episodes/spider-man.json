@@ -1,0 +1,94 @@
+{
+  "id": "spider-man",
+  "name": "Spider-Man",
+  "title": "What If Spider-Man Was in Your Family?",
+  "genre": "heroes",
+  "visual": {
+    "skin": "#d93636",
+    "top": "#c1272d",
+    "bottom": "#2456a6",
+    "hair": "#f5f5f5",
+    "hair_style": "mask",
+    "accessory": "white eye lenses and web pattern",
+    "build": "tall"
+  },
+  "home": "a small apartment with webs in every corner",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "present",
+      "action": "Spider-Man webs a mobile above the crib while you grab at tiny paper stars.",
+      "narration": "You are born in a tiny apartment where Spider-Man has already webbed a mobile above your crib. Spider-Man keeps checking the ceiling corners for spiders, villains, and dust, because Spider-Man worries like it is a second job. When you cry, Spider-Man swings in upside down and makes silly faces through the mask until you hiccup with laughter. Spider-Man calls you the newest member of the neighborhood, then immediately apologizes for giving a newborn responsibilities. By bedtime, Spider-Man is asleep on the wall beside you, one hand still holding the edge of your blanket. Spider-Man also webs your drawings to the fridge, then apologizes to the fridge for the extra responsibility.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "action": "Spider-Man carries you on his shoulders past a bakery while you point at every pigeon.",
+      "narration": "At four, Spider-Man turns every walk into a parade of pigeons, buses, and people who need directions. Spider-Man carries you on his shoulders, buys you a cookie, and somehow gives half of it to a kid who dropped theirs. You ask why Spider-Man helps everybody, and Spider-Man says the neighborhood is basically a giant group chat with better snacks. When your balloon escapes, Spider-Man catches it, returns it, and still arrives home late for dinner. Spider-Man always has an excuse, usually involving traffic, gravity, or a manhole cover with attitude. Spider-Man keeps a spare umbrella by the door for you, even though Spider-Man usually just gets rained on dramatically.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Spider-Man helps you make a class card while you glue webs onto the corners.",
+      "narration": "At eight, Spider-Man helps you make a card for your teacher and gets glue on the mask, the table, and one very patient houseplant. Spider-Man teaches you that being smart is cool, even when the cool kids pretend homework is a personality flaw. When a classmate teases your science poster, Spider-Man does not swoop in, because Spider-Man wants you to use your words first. You do, and the poster wins a ribbon for best volcano that does not explode. Spider-Man celebrates with rooftop pizza and a victory dance that nearly webs the chimney. Spider-Man labels your lunch with a tiny web heart, then pretends it was a scientific experiment.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "contraption",
+      "action": "Spider-Man tests your bridge project with toy cars while you record the results.",
+      "narration": "At twelve, Spider-Man helps you build a bridge from craft sticks, string, and unreasonable confidence. Spider-Man keeps suggesting web fluid, then remembers the rules and switches to normal glue like a reformed genius. When your bridge holds ten toy cars, Spider-Man cheers so loudly the neighbors knock on the wall. You ask whether Spider-Man ever gets tired of saving people, and Spider-Man admits some days feel heavier than buildings. Then Spider-Man makes hot chocolate, fixes your wobbly chair, and reminds you that asking for help is also a superpower. Spider-Man practices helping without taking over, which is harder than catching a bus and twice as important.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Spider-Man swings you to the dance door, then waves from a lamppost.",
+      "narration": "At sixteen, Spider-Man offers to swing you to the school dance, which sounds amazing until you imagine arriving with windblown hair and web on your shoes. Spider-Man packs mints, tissues, and a tiny sewing kit because Spider-Man has survived enough torn costumes to respect emergencies. When your date asks how you know Spider-Man, you say he is family, and Spider-Man waves from a lamppost like that explains everything. Later, when the music ends and your ride is late, Spider-Man walks you home at street level. Spider-Man talks the whole way, nervous, funny, and proud. Spider-Man saves you the window seat every time, even when the city lights are showing off.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Spider-Man sits on the fire escape with two mugs while you talk about moving out.",
+      "narration": "At twenty one, you find Spider-Man on the fire escape with two mugs and a view of every light you grew up under. Spider-Man jokes about rent, laundry, and the villain known as adult paperwork, but Spider-Man keeps glancing at your packed boxes. You admit you are scared to leave, and Spider-Man says courage usually feels like nausea with better branding. Then Spider-Man gives you a spare key and a webbed note that says call anytime, even at three in the morning. Spider-Man means it, especially at three in the morning. Spider-Man keeps your childhood drawings in a shoebox, filed under reasons to keep going on hard days.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "card",
+      "action": "Spider-Man leaves a web heart on the window and saves you the sunny spot.",
+      "narration": "Spider-Man taught you that responsibility is not a burden you carry alone, even when Spider-Man tries to prove otherwise. Spider-Man showed up late, bruised, broke, and still somehow exactly when you needed him. The apartment is small, the city is loud, and Spider-Man always made room for you. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Spider-Man",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

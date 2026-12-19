@@ -300,9 +300,121 @@ def dog_max(d,x,y,t,pose='idle'):
         d.text((x+58,y-126),'Z',font=font(24),fill='#f3dfb7')
         d.text((x+78,y-146),'Z',font=font(17),fill='#f3dfb7')
 
+
+def guest_generic(d,x,y,t,visual,pose='soft'):
+    """Recognizable guest from episode visual spec: palette, hair, accessory.
+    Same acting arm language as Grinch so every genre moves on the line."""
+    skin=visual.get('skin','#f2c79b'); top=visual.get('top','#3f5a6b')
+    bottom=visual.get('bottom','#26222a'); hair=visual.get('hair','#30211d')
+    style=visual.get('hair_style','spiky'); accessory=(visual.get('accessory') or '').lower()
+    build=visual.get('build','tall')
+    torso_w={'tall':46,'stocky':62,'small':38}.get(build,46)
+    leg_h={'tall':150,'stocky':128,'small':104}.get(build,150)
+    head_r={'tall':40,'stocky':44,'small':42}.get(build,40)
+    bob=math.sin(t*5)*3; y+=bob
+    for side in (-1,1):
+        stride=math.sin(t*7)*14*side if pose=='walk' else 0
+        d.rounded_rectangle((x+side*26-13+stride,y-leg_h,x+side*26+13+stride,y-16),radius=7,fill=bottom,outline=INK,width=4)
+        d.rounded_rectangle((x+side*26-22+stride,y-20,x+side*26+24+stride,y),radius=8,fill='#f8e8c7',outline=INK,width=4)
+    torso_top=y-leg_h-150
+    if 'cape' in accessory:
+        d.polygon([(x-torso_w,torso_top+8),(x+torso_w,torso_top+8),(x+torso_w+18,y-24),(x-torso_w-18,y-24)],fill=bottom,outline=INK,width=4)
+    d.rounded_rectangle((x-torso_w,torso_top,x+torso_w,y-leg_h+12),radius=22,fill=top,outline=INK,width=4)
+    if 'emblem' in accessory or 'symbol' in accessory:
+        d.ellipse((x-17,torso_top+34,x+17,torso_top+68),fill='#ffd778',outline=INK,width=3)
+        d.text((x,torso_top+51),'★',font=font(20),fill='#8e2f26',anchor='mm')
+    if 'belt' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-18,x+torso_w,y-leg_h+2),fill='#dfba65',outline=INK,width=3)
+    sway=math.sin(t*5)*7
+    arm_targets={
+        'crossed':[(38,-205),(-38,-205)],'cry':[(-18,-330),(22,-330)],
+        'write':[(-58,-205),(-18,-198)],'take':[(-88,-238),(58,-205)],
+        'give':[(-92,-222),(58,-205)],'inspect':[(-62,-228),(62,-228)],
+        'place':[(-70,-300),(58,-210)],'point':[(-96,-258),(58,-205)],
+        'furious':[(-78,-300),(78,-300)],'remove':[(-82,-318),(62,-215)],
+        'leave':[(-72,-190+sway),(72,-190-sway)],'scarf':[(-58,-238),(58,-238)],
+        'talk':[(-76,-238+sway),(76,-252-sway)],'notice':[(-70,-250),(82,-300)],
+        'build':[(-58,-190+sway),(58,-190-sway)],'freeze':[(-84,-272),(84,-272)],
+        'recount':[(-88,-300),(70,-220)],'curtains':[(-96,-300),(58,-215)],
+        'agree':[(-58,-205),(70,-248)],'cocoa':[(-62,-225),(62,-225)],
+        'laugh':[(-48,-185),(48,-185)],'clipboard':[(-62,-225),(62,-225)],
+        'vindicated':[(-96,-285),(58,-205)],'sit':[(-62,-175),(62,-175)],
+        'door':[(-88,-245),(58,-205)],'pour':[(-78,-240),(62,-215)],
+        'window':[(-92,-285),(58,-205)],'soft':[(-62,-205),(62,-205)],
+        'toast':[(-58,-205),(82,-300)],'wave':[(-62,-205),(84,-318+sway)],
+        'carry':[(-58,-220),(58,-220)],'present':[(-88,-232),(58,-205)],
+        'decorate':[(-82,-318),(62,-215)],'walk':[(-72,-190+sway),(72,-190-sway)],
+        'shrug':[(-88,-255),(88,-255)],
+    }
+    targets=arm_targets.get(pose,arm_targets['soft'])
+    shoulder_y=torso_top+22
+    for idx,(tx,ty) in enumerate(targets):
+        side=-1 if idx==0 else 1
+        shoulder=(x+side*(torso_w-4),shoulder_y); hand=(x+tx,y+ty+ (150-leg_h))
+        elbow=((shoulder[0]+hand[0])/2+side*10,(shoulder[1]+hand[1])/2+16)
+        line(d,[shoulder,elbow,hand],fill=top,width=24)
+        line(d,[shoulder,elbow,hand],width=3)
+        d.ellipse((hand[0]-10,hand[1]-10,hand[0]+10,hand[1]+10),fill=skin,outline=INK,width=3)
+    if pose=='scarf' or 'scarf' in accessory:
+        d.rounded_rectangle((x-58,torso_top-22,x+58,torso_top+34),radius=24,fill='#e8dcc0',outline=INK,width=4)
+    cy=torso_top-head_r+8
+    if style=='ears':
+        for side in (-1,1):
+            d.polygon([(x+side*28,cy-head_r+8),(x+side*62,cy-head_r-52),(x+side*58,cy-8)],fill=hair,outline=INK,width=3)
+    d.ellipse((x-head_r,cy-head_r,x+head_r,cy+head_r),fill=skin,outline=INK,width=4)
+    if style=='spiky':
+        pts=[]
+        for i in range(7):
+            pts.append((x-head_r+i*(2*head_r/6),cy-head_r+16))
+            pts.append((x-head_r+(i+.5)*(2*head_r/6),cy-head_r-34-((i%3)*10)))
+        d.polygon(pts+[(x+head_r,cy-head_r+22),(x-head_r,cy-head_r+22)],fill=hair,outline=INK,width=3)
+    elif style in ('long','braids'):
+        d.pieslice((x-head_r-4,cy-head_r-8,x+head_r+4,cy+head_r),180,360,fill=hair,outline=INK,width=3)
+        for side in (-1,1):
+            d.rounded_rectangle((x+side*(head_r-6)-13,cy-18,x+side*(head_r-6)+13,cy+118),radius=12,fill=hair,outline=INK,width=3)
+            if style=='braids':
+                for yy in range(int(cy+8),int(cy+112),22):
+                    line(d,[(x+side*(head_r-6)-11,yy),(x+side*(head_r-6)+11,yy+12)],fill=INK,width=2)
+    elif style=='buns':
+        d.pieslice((x-head_r-4,cy-head_r-8,x+head_r+4,cy+head_r),180,360,fill=hair,outline=INK,width=3)
+        for side in (-1,1): d.ellipse((x+side*head_r-20,cy-head_r-30,x+side*head_r+20,cy-head_r+10),fill=hair,outline=INK,width=3)
+    elif style=='hat':
+        d.pieslice((x-head_r-8,cy-head_r-30,x+head_r+8,cy-head_r+34),180,360,fill=top,outline=INK,width=4)
+        d.rounded_rectangle((x-head_r-18,cy-head_r+8,x+head_r+18,cy-head_r+26),radius=8,fill=top,outline=INK,width=3)
+        if 'm' in accessory: d.text((x,cy-head_r-8),'M',font=font(24),fill='#fff',anchor='mm')
+    elif style=='mask':
+        d.pieslice((x-head_r-4,cy-head_r-8,x+head_r+4,cy+head_r),180,360,fill=top,outline=INK,width=3)
+        d.rectangle((x-head_r,cy-24,x+head_r,cy+18),fill=top,outline=INK,width=3)
+    elif style=='hood':
+        d.pieslice((x-head_r-12,cy-head_r-16,x+head_r+12,cy+head_r+16),180,360,fill=top,outline=INK,width=4)
+    elif style=='mohawk':
+        d.polygon([(x-16,cy-head_r+18),(x,cy-head_r-58),(x+16,cy-head_r+18)],fill=hair,outline=INK,width=3)
+    if 'blindfold' in accessory:
+        d.rectangle((x-head_r,cy-18,x+head_r,cy+4),fill=INK)
+    elif 'glasses' in accessory:
+        for dx in (-18,18): d.ellipse((x+dx-15,cy-16,x+dx+15,cy+14),outline=INK,width=4)
+    else:
+        for dx in (-18,18):
+            d.ellipse((x+dx-12,cy-15,x+dx+12,cy+9),fill='#fff6da',outline=INK,width=3)
+            d.ellipse((x+dx-4,cy-8,x+dx+5,cy+4),fill=INK)
+    brow_drop=8 if pose in ('furious','recount') else -4 if pose in ('laugh','soft','toast') else 0
+    line(d,[(x-30,cy-28+brow_drop),(x-6,cy-22+brow_drop)],width=6)
+    line(d,[(x+30,cy-28+brow_drop),(x+6,cy-22+brow_drop)],width=6)
+    if pose=='laugh':
+        d.pieslice((x-16,cy+12,x+18,cy+42),0,180,fill='#5c2e2e',outline=INK,width=3)
+    elif pose in ('soft','toast','agree','wave','present'):
+        d.arc((x-13,cy+10,x+15,cy+34),20,150,fill=INK,width=4)
+    elif pose=='cry':
+        d.arc((x-14,cy+22,x+16,cy+44),200,340,fill=INK,width=4)
+    else:
+        line(d,[(x-11,cy+26),(x+13,cy+26)],width=4)
+
 GUESTS={'grinch':guest_grinch,'santa':guest_santa,'elsa-anna':guest_sisters}
-def guest(d,x,y,t,annoyed=True,episode_id='grinch',pose='crossed'):
-    GUESTS.get(episode_id,guest_grinch)(d,x,y,t,annoyed,pose=pose)
+def guest(d,x,y,t,annoyed=True,episode_id='grinch',pose='crossed',visual=None):
+    if visual:
+        guest_generic(d,x,y,t,visual,pose=pose)
+    else:
+        GUESTS.get(episode_id,guest_grinch)(d,x,y,t,annoyed,pose=pose)
 
 def tree(d,x,y,lit):
     d.rectangle((x-11,y-38,x+11,y),fill='#604438')
@@ -571,7 +683,7 @@ def make_frame(ep,t,cc,cap,chapter_index=0,local_t=None):
     if beat['prop'] in ('invite','homework','card'): prop_x=bx+86; prop_y=320
     if beat['prop'] in ('cookie','gingerbread','box','rock','note','money'): prop_x=bx+88; prop_y=330
     if beat['prop']=='tree_toy': prop_x=bx+92; prop_y=390
-    guest(d,gx,438,t,annoyed=beat['guest_pose'] in ('crossed','furious','recount'),episode_id=ep.get('id','grinch'),pose=beat['guest_pose'])
+    guest(d,gx,438,t,annoyed=beat['guest_pose'] in ('crossed','furious','recount'),episode_id=ep.get('id','grinch'),pose=beat['guest_pose'],visual=ep.get('visual'))
     if ep.get('id')=='grinch': dog_max(d,dogx,452,t,pose=beat['dog_pose'])
     boy(d,bx,435,a,t,scale=1.1,pose=beat['boy_pose'],expression=beat['expression'])
     prop(d,beat['prop'],prop_x,prop_y,t)
@@ -595,7 +707,7 @@ def make_frame(ep,t,cc,cap,chapter_index=0,local_t=None):
 def audio_duration(path):
     return float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1',str(path)],text=True).strip())
 
-def render(ep,out,preview=None,audio=None,fps=24):
+def render(ep,out,preview=None,audio=None,fps=24,out_width=1920):
     if not shutil.which('ffmpeg'): raise RuntimeError('ffmpeg missing')
     total=ep['target_seconds'] if preview is None else min(preview,ep['target_seconds'])
     if total<=0: raise ValueError('preview must be positive')
@@ -605,7 +717,7 @@ def render(ep,out,preview=None,audio=None,fps=24):
     args=['ffmpeg','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{W}x{H}','-framerate',str(fps),'-i','-']
     if audio: args+=['-i',str(audio),'-map','0:v','-map','1:a','-c:a','aac','-b:a','160k']
     else: args+=['-an']
-    args+=['-vf','scale=1920:1080:flags=lanczos','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(dest)]
+    args+=['-vf',f'scale={out_width}:{out_width*9//16}:flags=lanczos','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-movflags','+faststart',str(dest)]
     proc=subprocess.Popen(args,stdin=subprocess.PIPE)
     ch=list(timeline(ep)); subs=list(cues(ep)); ci=si=0
     try:

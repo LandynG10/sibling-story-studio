@@ -1,0 +1,94 @@
+{
+  "id": "gojo",
+  "name": "Gojo",
+  "title": "What If Gojo Was in Your Family?",
+  "genre": "anime",
+  "visual": {
+    "skin": "#f6d7c3",
+    "top": "#1c2438",
+    "bottom": "#1c2438",
+    "hair": "#f4f4f8",
+    "hair_style": "spiky",
+    "accessory": "black blindfold and round sunglasses",
+    "build": "tall"
+  },
+  "home": "a bright apartment where sweets are stored like emergency supplies",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Gojo waves fingers, toys float just out of reach, baby giggles",
+      "narration": "You are born, and Gojo immediately announces that the strongest baby has arrived. Gojo floats your mobile in slow circles, then acts surprised when you stare at it. When you cry, Gojo offers a lollipop to the nurse, a sticker to the doctor, and total confidence to everyone. Gojo says his Infinity will keep every germ, mosquito, and bad dream at a respectful distance. Your first blanket has tiny clouds, and Gojo calls it a domain expansion for naps. Then Gojo falls asleep sitting up, blindfold on, still somehow knowing when you stir. Gojo checks the room once more, then relaxes when you smile in your sleep peacefully tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "cookie",
+      "action": "Gojo buys every sweet in shop, boy carries tiny bag",
+      "narration": "At four, Gojo treats the bakery like a treasure vault with frosting. Gojo buys one of everything, then lets you pick first because Gojo is generous and dramatic. When rain starts, Gojo walks you home under an invisible umbrella and waves at confused neighbors. Gojo teaches you to count using mochi, which works until Gojo eats the number seven. You ask why Gojo wears a blindfold, and Gojo says the world is simply too dazzling. Then Gojo carries you on his shoulders, announcing your arrival to every pigeon in town. Gojo laughs at your serious face, then saves you the last bite without being asked tonight.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "card",
+      "action": "Gojo pops into classroom, teacher stunned, boy hides face",
+      "narration": "At eight, Gojo appears at school pickup wearing sunglasses indoors and holding three juice boxes. Gojo asks your teacher if you are the strongest student, then accepts a gold star on your behalf. When a bully takes your pencil, Gojo returns it without moving, which confuses everyone beautifully. Gojo helps with homework by explaining fractions using cake slices he keeps eating. Your classmates beg Gojo to do a trick, and Gojo makes paper airplanes orbit your desk. Then Gojo walks you home backward, talking the whole way, never bumping into anything. Gojo watches from the doorway, proud and trying very hard not to make a scene today again.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "school",
+      "prop": "contraption",
+      "action": "Gojo builds marble run, boy tests it, marbles float",
+      "narration": "At twelve, Gojo turns your science fair project into a marble run with suspiciously perfect physics. Gojo labels one section Limitless and another section snack break. When the marble gets stuck, Gojo nudges space itself and calls it tutoring. Gojo tells you being strong means nothing if you are boring about it. You win second place, and Gojo demands a recount from the vending machine. Then Gojo buys everyone in class a soda, because Gojo believes celebration is also a technique. Gojo keeps the ribbon, the notes, and every small proof that you tried your best that year.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Gojo styles boy hair, takes fifty photos, gives thumbs up",
+      "narration": "At sixteen, Gojo styles your hair for the dance and takes fifty photos before you can blink. Gojo lends you sunglasses you absolutely do not need indoors. When your date arrives, Gojo introduces himself as your emergency exit and personal hype man. Gojo promises not to teleport into the gym, which is a strangely specific promise. You come home and Gojo is waiting with fries, asking for every detail like a talk show host. Then Gojo says you looked cool, and for once Gojo sounds completely sincere. Gojo pretends not to worry, then checks the clock three times before you get home that night.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "town",
+      "prop": "mugs",
+      "action": "Gojo removes blindfold briefly, slides sweet box across table",
+      "narration": "At twenty one, you visit Gojo and find the sweet box from your childhood bakery still saved. Gojo admits that being the strongest made people expect answers he did not always have. Gojo says you were the first person who just wanted him at breakfast, not in a battle. Gojo laughs, but his eyes look tired when the blindfold comes off for a second. You split the last mochi exactly in half, and Gojo calls it your finest technique. Then Gojo walks you out, still joking, still watching until you turn the corner safely. Gojo looks at the old keepsake, then at you, like both of you grew up well.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "town",
+      "prop": "ribbon",
+      "action": "Gojo ties ribbon on sunglasses, boy laughs, both wave",
+      "narration": "Gojo taught you confidence is a gift you can hand to other people. Gojo still arrives late, early, and somehow already inside the room. You keep Gojo's spare sunglasses for emergencies and excellent entrances. Some families pass down recipes, but Gojo passed down nerve and joy. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Gojo",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}

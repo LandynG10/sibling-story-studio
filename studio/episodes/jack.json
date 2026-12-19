@@ -1,0 +1,94 @@
+{
+  "id": "jack",
+  "name": "Jack",
+  "title": "What If Jack Skellington Was In Your Family?",
+  "genre": "spooky Christmas musical",
+  "visual": {
+    "skin": "#f5f0e6",
+    "top": "#1d1d24",
+    "bottom": "#1d1d24",
+    "hair": "#1d1d24",
+    "hair_style": "bald",
+    "accessory": "bat bow tie and pinstripe suit",
+    "build": "tall"
+  },
+  "home": "a crooked Halloween Town house with a Christmas tree in the corner",
+  "chapters": [
+    {
+      "age": 1,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Jack hangs pumpkin lights over the crib, boy reaches, Jack bows theatrically",
+      "narration": "You are one, and Jack treats your nursery like a stage that deserves better lighting. Jack hangs pumpkin lights beside paper snowflakes, sings lullabies in a minor key, and bows whenever you clap. Jack is thrilled by your first tooth, calling it a tiny milestone in skeleton appreciation. When you cry at thunder, Jack conducts the storm like an orchestra until you giggle. Jack never tries to make you spooky before you are ready. Jack bows to the moment, because Jack believes wonder deserves good manners and applause. Jack just leaves a soft bat plush in your crib and whispers that curiosity is a wonderful haunting.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 4,
+      "seconds": 45,
+      "location": "town",
+      "prop": "present",
+      "action": "Jack presents a wrapped skull shaped gift, boy opens it to find a snow globe, Jack dances",
+      "narration": "At four, Jack discovers Christmas wrapping paper and becomes unstoppable. Jack wraps your shoes, your cereal, and once the family dog, who files a formal complaint with his eyes. Jack gives you a snow globe with a tiny graveyard inside and calls it seasonal balance. At the market Jack compliments everyone's costumes, even people who are not wearing costumes. You learn to say thank you while Jack curtsies to a mailbox. Jack means well in every direction at once. Jack bows to the moment, because Jack believes wonder deserves good manners and applause. Living with Jack is like living inside a parade that occasionally asks deep questions.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 8,
+      "seconds": 45,
+      "location": "school",
+      "prop": "homework",
+      "action": "Boy presents a science project, Jack applauds from the back, Jack holds a pumpkin diagram",
+      "narration": "At eight, Jack helps with your science fair project on why holidays feel different. Jack builds a model town where Halloween and Christmas share one crooked street. Your teacher asks Jack to stop applauding during other presentations, which Jack finds emotionally difficult. Jack teaches you to ask what things mean instead of copying what everyone else does. When classmates call your project weird, Jack bows and thanks them for noticing. You stand taller beside Jack. Jack bows to the moment, because Jack believes wonder deserves good manners and applause. Jack has never fit neatly into one holiday, and Jack makes that look like freedom instead of failure.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 12,
+      "seconds": 45,
+      "location": "cave",
+      "prop": "contraption",
+      "action": "Boy and Jack test a gift wrapping contraption, ribbons fly, Jack catches a present gracefully",
+      "narration": "At twelve, Jack builds a gift wrapping machine that produces beautiful boxes and mild chaos. Jack labels every invention with dramatic names, including the Ribbon Tornado and the Polite Guillotine for wrapping paper. You help Jack slow down, read instructions, and apologize to the neighbors for glitter in their yard. Jack listens, which surprises everyone. Jack admits enthusiasm sometimes outruns permission. You write that on a card and tape it above Jack's workbench. Jack reads it daily like a royal decree. Jack bows to the moment, because Jack believes wonder deserves good manners and applause. Growing up with Jack means learning that wonder needs manners too.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 16,
+      "seconds": 45,
+      "location": "town",
+      "prop": "invite",
+      "action": "Jack waves from a theater marquee, boy laughs with friends, Jack presents a tiny pumpkin corsage",
+      "narration": "At sixteen, Jack attends your school play and cries during the curtain call. Jack brings flowers shaped like bats and compliments the lighting crew by name. Your friends think Jack is the coolest relative alive, mostly because Jack treats teenagers like interesting people. When you feel caught between groups, Jack tells you identity is not a costume you pick once. Jack still loves Halloween, still adores Christmas, and still asks questions at full volume. Jack bows to the moment, because Jack believes wonder deserves good manners and applause. You start letting yourself like more than one thing without apologizing for the combination.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 45,
+      "location": "nursery",
+      "prop": "mugs",
+      "action": "Adult boy and Jack toast beside pumpkin lights and a small tree, Jack bows, boy smiles",
+      "narration": "At twenty one, you decorate with Jack using pumpkin lights on one side and tinsel on the other. Jack conducts your playlist, names each ornament, and saves the crooked star for last. You tell Jack that Jack taught you curiosity can be a home. Jack goes quiet, then bows so low his bow tie nearly touches the floor. Jack says you were never a project or a holiday to conquer. You were family, which Jack calls the best discovery of all. Jack bows to the moment, because Jack believes wonder deserves good manners and applause. The tree glows orange and gold, perfectly wrong together.",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    },
+    {
+      "age": 21,
+      "seconds": 30,
+      "location": "nursery",
+      "prop": "lights",
+      "action": "Jack twirls under mixed lights, boy claps, Jack presents a tiny pumpkin ornament",
+      "narration": "Jack taught you to ask what things mean and love more than one world. Jack made weird feel welcome. Now Jack gets both holidays, your respect, and the good chair. Jack would bow twice. Jack bows to the moment, because Jack believes wonder deserves good manners and applause. Who should be in your family in the next timeline?",
+      "mood": "comedy to emotional payoff",
+      "camera": "acting beats follow narration"
+    }
+  ],
+  "guest": "Jack",
+  "continuity": "Original alternate universe fan story. Original art, original script.",
+  "status": "batch30_scripted",
+  "rights_status": "pending_review",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
+  "target_seconds": 300
+}
