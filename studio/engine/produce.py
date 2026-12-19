@@ -306,11 +306,11 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     Same acting arm language as Grinch so every genre moves on the line."""
     skin=visual.get('skin','#f2c79b'); top=visual.get('top','#3f5a6b')
     bottom=visual.get('bottom','#26222a'); hair=visual.get('hair','#30211d')
-    style=visual.get('hair_style','spiky'); accessory=(visual.get('accessory') or '').lower()
+    style=visual.get('hair_style','spiky'); accessory=((visual.get('accessory') or '')+' '+(visual.get('held') or '')).lower()
     build=visual.get('build','tall')
-    torso_w={'tall':46,'stocky':62,'small':38}.get(build,46)
-    leg_h={'tall':150,'stocky':128,'small':104}.get(build,150)
-    head_r={'tall':40,'stocky':44,'small':42}.get(build,40)
+    torso_w={'tall':54,'stocky':70,'small':46}.get(build,54)
+    leg_h={'tall':132,'stocky':112,'small':92}.get(build,132)
+    head_r={'tall':52,'stocky':56,'small':54}.get(build,52)
     bob=math.sin(t*5)*3; y+=bob
     for side in (-1,1):
         stride=math.sin(t*7)*14*side if pose=='walk' else 0
@@ -371,6 +371,63 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     if 'belt' in accessory:
         belt_color='#2456c8' if 'blue belt' in accessory else '#dfba65'
         d.rectangle((x-torso_w,y-leg_h-18,x+torso_w,y-leg_h+2),fill=belt_color,outline=INK,width=3)
+    # Kid readable outfit patterns: trim, buttons, spots, panels, muscles.
+    if 'white trim' in accessory:
+        line(d,[(x,torso_top+8),(x,y-leg_h)],fill='#fff6ea',width=7)
+        for dy in (34,66,98): d.ellipse((x-7,torso_top+dy,x+7,torso_top+dy+14),fill='#fff6ea',outline=INK,width=2)
+    if 'sweater pattern' in accessory:
+        for dy in (28,58,88):
+            for dx in range(-38,42,19):
+                d.polygon([(x+dx,torso_top+dy),(x+dx+9,torso_top+dy+12),(x+dx,torso_top+dy+24),(x+dx-9,torso_top+dy+12)],outline='#f2d8ae',width=2)
+    if 'collar belt' in accessory:
+        d.polygon([(x-34,torso_top+2),(x,torso_top+36),(x+34,torso_top+2),(x+20,torso_top-8),(x-20,torso_top-8)],fill='#fff6ea',outline=INK,width=3)
+        d.rectangle((x-torso_w,y-leg_h-24,x+torso_w,y-leg_h),fill=INK)
+        d.rectangle((x-16,y-leg_h-22,x+16,y-leg_h-2),fill=None,outline='#ffd778',width=5)
+    if 'spots' in accessory:
+        for dx,dy in [(-30,36),(24,58),(-12,92),(30,112)]:
+            d.ellipse((x+dx-11,torso_top+dy-8,x+dx+11,torso_top+dy+8),fill='#8e5a32')
+    if 'bell collar' in accessory:
+        d.rectangle((x-38,torso_top-6,x+38,torso_top+16),fill='#c1272d',outline=INK,width=3)
+        d.ellipse((x-13,torso_top+12,x+13,torso_top+38),fill='#ffd778',outline=INK,width=3)
+    if 'coal buttons' in accessory:
+        for dy in (36,72,108): d.ellipse((x-9,torso_top+dy,x+9,torso_top+dy+18),fill=INK)
+    if 'fur trim' in accessory or 'bells' in accessory:
+        for dx in range(-42,46,21): d.ellipse((x+dx-11,torso_top+118,x+dx+11,torso_top+140),fill='#5a4030',outline=INK,width=2)
+        for dx in (-30,0,30): d.ellipse((x+dx-9,torso_top+52,x+dx+9,torso_top+70),fill='#ffd778',outline=INK,width=2)
+    if 'icing outline' in accessory:
+        d.rounded_rectangle((x-torso_w+8,torso_top+10,x+torso_w-8,y-leg_h-4),radius=18,outline='#fff6ea',width=5)
+    if 'dress bow' in accessory:
+        for side in (-1,1): d.polygon([(x,torso_top+42),(x+side*34,torso_top+24),(x+side*34,torso_top+60)],fill='#c1272d',outline=INK,width=3)
+        d.polygon([(x-torso_w,torso_top+86),(x+torso_w,torso_top+86),(x+torso_w+18,y-leg_h+14),(x-torso_w-18,y-leg_h+14)],fill='#f2b8c8',outline=INK,width=3)
+    if 'high collar' in accessory:
+        d.rounded_rectangle((x-38,torso_top-34,x+38,torso_top+28),radius=14,fill=top,outline=INK,width=4)
+    if 'jacket zipper' in accessory:
+        line(d,[(x,torso_top+6),(x,y-leg_h)],fill='#2456c8',width=8)
+        d.rectangle((x-torso_w,torso_top,x+torso_w,torso_top+24),fill='#f5f0e6',outline=INK,width=3)
+    if 'kimono pattern' in accessory:
+        line(d,[(x-34,torso_top+4),(x+18,y-leg_h-8)],fill='#7a3b4a',width=9)
+        line(d,[(x+34,torso_top+4),(x-18,y-leg_h-8)],fill='#7a3b4a',width=9)
+        for dx,dy in [(-28,52),(22,82),(-8,112)]:
+            d.ellipse((x+dx-10,torso_top+dy-10,x+dx+10,torso_top+dy+10),outline='#fff6ea',width=3)
+    if 'jacket straps' in accessory:
+        for dx in (-28,28): line(d,[(x+dx,torso_top+8),(x+dx,y-leg_h)],fill='#3a2a22',width=9)
+        d.rectangle((x-torso_w,torso_top+62,x+torso_w,torso_top+82),fill='#3a2a22',outline=INK,width=2)
+    if 'diamonds' in accessory:
+        for dx,dy,c in [(-26,42,'#2456a6'),(24,42,'#c1274d'),(-26,92,'#c1274d'),(24,92,'#2456a6')]:
+            d.polygon([(x+dx,torso_top+dy-20),(x+dx+17,torso_top+dy),(x+dx,torso_top+dy+20),(x+dx-17,torso_top+dy)],fill=c,outline=INK,width=2)
+    if 'armor panels' in accessory:
+        for dy in (24,58,92): line(d,[(x-torso_w+8,torso_top+dy),(x+torso_w-8,torso_top+dy)],fill='#f2c14e',width=4)
+        line(d,[(x,torso_top+70),(x,y-leg_h)],fill='#f2c14e',width=4)
+    if 'muscles' in accessory:
+        for side in (-1,1):
+            d.ellipse((x+side*(torso_w+8)-30,torso_top+16,x+side*(torso_w+8)+30,torso_top+82),fill=skin,outline=INK,width=4)
+        d.arc((x-34,torso_top+34,x+2,torso_top+82),300,80,fill='#3f7a42',width=4)
+        d.arc((x-2,torso_top+34,x+34,torso_top+82),100,240,fill='#3f7a42',width=4)
+    if 'trunks' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-30,x+torso_w,y-leg_h+16),fill='#c1272d',outline=INK,width=3)
+    if 'gem belt' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-20,x+torso_w,y-leg_h+2),fill='#dfba65',outline=INK,width=3)
+        for dx in (-30,0,30): d.ellipse((x+dx-8,y-leg_h-17,x+dx+8,y-leg_h-1),fill='#c1272d',outline=INK,width=2)
     sway=math.sin(t*5)*7
     arm_targets={
         'crossed':[(38,-205),(-38,-205)],'cry':[(-18,-330),(22,-330)],
@@ -394,13 +451,16 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     }
     targets=arm_targets.get(pose,arm_targets['soft'])
     shoulder_y=torso_top+22
+    hands=[]
     for idx,(tx,ty) in enumerate(targets):
         side=-1 if idx==0 else 1
         shoulder=(x+side*(torso_w-4),shoulder_y); hand=(x+tx,y+ty+ (150-leg_h))
         elbow=((shoulder[0]+hand[0])/2+side*10,(shoulder[1]+hand[1])/2+16)
-        line(d,[shoulder,elbow,hand],fill=top,width=24)
+        line(d,[shoulder,elbow,hand],fill=top,width=30)
         line(d,[shoulder,elbow,hand],width=3)
-        d.ellipse((hand[0]-10,hand[1]-10,hand[0]+10,hand[1]+10),fill=skin,outline=INK,width=3)
+        glove='#c1272d' if 'red gloves' in accessory else '#fff6ea' if 'white gloves' in accessory else skin
+        d.ellipse((hand[0]-13,hand[1]-13,hand[0]+13,hand[1]+13),fill=glove,outline=INK,width=3)
+        hands.append(hand)
     if pose=='scarf' or 'scarf' in accessory:
         d.rounded_rectangle((x-58,torso_top-22,x+58,torso_top+34),radius=24,fill='#e8dcc0',outline=INK,width=4)
     cy=torso_top-head_r+8
@@ -543,6 +603,125 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         d.arc((x-14,cy+22,x+16,cy+44),200,340,fill=INK,width=4)
     else:
         line(d,[(x-11,cy+26),(x+13,cy+26)],width=4)
+
+    # Signature held prop in the free hand: instant kid readable identity.
+    hx,hy=hands[0] if hands else (x-80,y-220)
+    hx-=18; hy+=6+math.sin(t*5)*3
+    held=(visual.get('held') or '').lower()
+    if 'report scroll' in held:
+        d.rounded_rectangle((hx-16,hy-42,hx+22,hy+30),radius=8,fill='#fff6ea',outline=INK,width=3)
+        d.text((hx+3,hy-18),'✓',font=font(24),fill='#2e7d4f',anchor='mm')
+        for yy in (-2,12): line(d,[(hx-8,hy+yy),(hx+14,hy+yy)],fill='#986e50',width=2)
+    elif 'paint can' in held:
+        d.rounded_rectangle((hx-24,hy-28,hx+24,hy+30),radius=5,fill='#c8d4dc',outline=INK,width=3)
+        d.rectangle((hx-24,hy-28,hx+24,hy-8),fill='#7fb8d8',outline=INK,width=2)
+        d.arc((hx-22,hy-52,hx+22,hy-16),180,360,fill=INK,width=3)
+    elif 'syrup' in held:
+        d.rounded_rectangle((hx-18,hy-36,hx+18,hy+34),radius=9,fill='#8e4a22',outline=INK,width=3)
+        d.rectangle((hx-9,hy-50,hx+9,hy-34),fill='#c1272d',outline=INK,width=2)
+        d.ellipse((hx-12,hy-14,hx+12,hy+16),fill='#f2d8ae',outline=INK,width=2)
+    elif held.startswith('bell '):
+        d.ellipse((hx-20,hy-20,hx+20,hy+20),fill='#ffd778',outline=INK,width=3)
+        line(d,[(hx-20,hy+8),(hx+20,hy+8)],fill='#b8862e',width=4)
+    elif 'pumpkin' in held:
+        d.ellipse((hx-30,hy-26,hx+30,hy+28),fill='#e07a2e',outline=INK,width=3)
+        d.rectangle((hx-5,hy-40,hx+7,hy-24),fill='#3f6b3a',outline=INK,width=2)
+        for dx in (-16,16):
+            d.polygon([(hx+dx-9,hy-8),(hx+dx+9,hy-8),(hx+dx,hy+6)],fill=INK)
+        d.arc((hx-18,hy+2,hx+18,hy+24),15,165,fill=INK,width=4)
+    elif 'broom' in held:
+        line(d,[(hx+18,hy-58),(hx-8,hy+34)],fill='#8e5a32',width=7)
+        d.polygon([(hx-8,hy+30),(hx-34,hy+76),(hx+18,hy+76)],fill='#dfba65',outline=INK,width=3)
+    elif 'bells' in held:
+        for dx,dy in [(-16,-12),(14,2),(-4,24)]:
+            d.ellipse((hx+dx-14,hy+dy-14,hx+dx+14,hy+dy+14),fill='#ffd778',outline=INK,width=3)
+    elif 'icing bag' in held:
+        d.polygon([(hx-22,hy-42),(hx+22,hy-42),(hx+4,hy+34),(hx-6,hy+34)],fill='#fff6ea',outline=INK,width=3)
+        d.ellipse((hx-8,hy+30,hx+8,hy+46),fill='#e06a8a',outline=INK,width=2)
+    elif 'invitation' in held:
+        d.rounded_rectangle((hx-30,hy-24,hx+30,hy+28),radius=5,fill='#fff6ea',outline=INK,width=3)
+        d.polygon([(hx-30,hy-24),(hx,hy+6),(hx+30,hy-24)],outline='#c1272d',width=4)
+        d.ellipse((hx-8,hy+2,hx+8,hy+18),fill='#c1272d')
+    elif 'needle' in held:
+        line(d,[(hx-28,hy+34),(hx+30,hy-42)],fill='#c8d4dc',width=5)
+        d.ellipse((hx+20,hy-50,hx+38,hy-32),outline=INK,width=3)
+        d.arc((hx-42,hy-10,hx+20,hy+52),20,300,fill='#c1272d',width=4)
+    elif 'energy ball' in held:
+        for r,c in [(34,'#7fb8ff'),(25,'#bfe8ff'),(15,'#fff')]:
+            d.ellipse((hx-r,hy-r,hx+r,hy+r),fill=c,outline='#2456c8',width=2)
+    elif 'candy bag' in held:
+        d.polygon([(hx-24,hy-18),(hx+24,hy-18),(hx+18,hy+38),(hx-18,hy+38)],fill='#e06a8a',outline=INK,width=3)
+        for dx,c in [(-14,'#ffd778'),(2,'#7fb8d8'),(16,'#a8d8a0')]:
+            d.ellipse((hx+dx-10,hy-38,hx+dx+10,hy-18),fill=c,outline=INK,width=2)
+    elif 'crow' in held:
+        d.ellipse((hx-30,hy-16,hx+24,hy+24),fill='#17171c',outline=INK,width=3)
+        d.ellipse((hx+12,hy-34,hx+42,hy-4),fill='#17171c',outline=INK,width=3)
+        d.polygon([(hx+38,hy-22),(hx+62,hy-14),(hx+38,hy-8)],fill='#dfba65',outline=INK,width=2)
+        d.ellipse((hx+24,hy-24,hx+32,hy-16),fill='#c1272d')
+        d.polygon([(hx-24,hy+8),(hx-58,hy+34),(hx-12,hy+24)],fill='#17171c',outline=INK,width=2)
+    elif 'discount tag' in held:
+        d.polygon([(hx-28,hy-34),(hx+24,hy-34),(hx+36,hy),(hx+10,hy+42),(hx-28,hy+20)],fill='#ffd778',outline=INK,width=3)
+        d.text((hx,hy+2),'%',font=font(34),fill='#c1272d',anchor='mm')
+    elif 'meat' in held:
+        d.ellipse((hx-34,hy-30,hx+26,hy+30),fill='#b85a4a',outline=INK,width=3)
+        line(d,[(hx+18,hy+18),(hx+42,hy+42)],fill='#fff6ea',width=13)
+        d.ellipse((hx+34,hy+34,hx+56,hy+56),fill='#fff6ea',outline=INK,width=3)
+    elif 'dragon ball' in held:
+        d.ellipse((hx-28,hy-28,hx+28,hy+28),fill='#e8872e',outline=INK,width=3)
+        for dx,dy in [(-12,-10),(12,-10),(0,8),(-14,16)]:
+            d.text((hx+dx,hy+dy),'★',font=font(17),fill='#c1272d',anchor='mm')
+    elif 'ramen' in held:
+        d.pieslice((hx-36,hy-22,hx+36,hy+42),0,180,fill='#2456c8',outline=INK,width=3)
+        d.ellipse((hx-36,hy-28,hx+36,hy-2),fill='#f2d8ae',outline=INK,width=3)
+        for dx in (-18,0,18): d.arc((hx+dx-12,hy-34,x+dx+12,hy-8),180,360,fill='#dfba65',width=4)
+        line(d,[(hx+12,hy-24),(hx+44,hy-58)],fill='#8e5a32',width=5)
+        line(d,[(hx+24,hy-20),(hx+54,hy-48)],fill='#8e5a32',width=5)
+    elif 'wooden box' in held:
+        d.rounded_rectangle((hx-34,hy-40,hx+30,hy+42),radius=7,fill='#8e5a32',outline=INK,width=4)
+        for yy in (-14,12): line(d,[(hx-34,hy+yy),(hx+30,hy+yy)],fill='#5a3a22',width=4)
+        d.rectangle((hx-8,hy-48,hx+8,hy-38),fill='#3a2a22')
+    elif 'toy blades' in held:
+        for a in (-34,28):
+            line(d,[(hx,hy+30),(hx+a,hy-52)],fill='#c8d4dc',width=8)
+            line(d,[(hx,hy+30),(hx-a//3,hy+48)],fill='#3a2a22',width=7)
+    elif 'tangerine' in held:
+        d.ellipse((hx-26,hy-20,hx+26,hy+32),fill='#e8872e',outline=INK,width=3)
+        d.ellipse((hx-4,hy-38,hx+24,hy-18),fill='#3f8a4f',outline=INK,width=2)
+    elif 'batarang' in held:
+        d.polygon([(hx-42,hy),(hx-14,hy-18),(hx-6,hy-4),(hx,hy-22),(hx+6,hy-4),(hx+14,hy-18),(hx+42,hy),(hx+16,hy+14),(hx,hy+6),(hx-16,hy+14)],fill='#17171c',outline='#ffd778',width=2)
+    elif 'web ball' in held:
+        d.ellipse((hx-26,hy-26,hx+26,hy+26),fill='#fff6ea',outline=INK,width=3)
+        for a in range(6):
+            import math as _m
+            line(d,[(hx,hy),(hx+_m.cos(a)*25,hy+_m.sin(a)*25)],fill='#8a94a6',width=2)
+    elif 'dumbbell' in held:
+        line(d,[(hx-42,hy),(hx+42,hy)],fill=INK,width=10)
+        for dx in (-42,-28,28,42): d.rounded_rectangle((hx+dx-9,hy-30,hx+dx+9,hy+30),radius=5,fill='#3a4658',outline=INK,width=3)
+    elif 'repulsor' in held:
+        d.ellipse((hx-28,hy-28,hx+28,hy+28),fill='#bfe8ff',outline='#fff',width=5)
+        d.ellipse((hx-13,hy-13,hx+13,hy+13),fill='#fff')
+    elif 'thing hand' in held:
+        d.rounded_rectangle((hx-20,hy-6,hx+22,hy+38),radius=14,fill='#f2d8c8',outline=INK,width=3)
+        for dx in (-16,-5,6,17):
+            d.rounded_rectangle((hx+dx-5,hy-42,hx+dx+5,hy+2),radius=5,fill='#f2d8c8',outline=INK,width=2)
+        line(d,[(hx-18,hy+28),(hx+20,hy+28)],fill='#8a6b5a',width=3)
+    elif 'mallet' in held:
+        line(d,[(hx-8,hy+52),(hx+22,hy-28)],fill='#8e5a32',width=9)
+        d.rounded_rectangle((hx-22,hy-66,hx+58,hy-22),radius=12,fill='#c1274d',outline=INK,width=4)
+        d.rectangle((hx+2,hy-66,hx+26,hy-22),fill='#2456a6',outline=INK,width=2)
+    elif 'spell book' in held:
+        d.rounded_rectangle((hx-30,hy-40,hx+30,hy+40),radius=6,fill='#3b2a63',outline='#dfba65',width=4)
+        d.polygon([(hx,hy-22),(hx+7,hy-6),(hx+24,hy-6),(hx+10,hy+5),(hx+15,hy+22),(hx,hy+12),(hx-15,hy+22),(hx-10,hy+5),(hx-24,hy-6),(hx-7,hy-6)],fill='#ffd778')
+    elif 'mushroom' in held:
+        d.pieslice((hx-36,hy-42,hx+36,hy+22),180,360,fill='#c1272d',outline=INK,width=3)
+        for dx,dy in [(-18,-24),(14,-30),(0,-10)]:
+            d.ellipse((hx+dx-8,hy+dy-8,hx+dx+8,hy+dy+8),fill='#fff6ea')
+        d.rounded_rectangle((hx-18,hy-8,hx+18,hy+36),radius=10,fill='#f2d8ae',outline=INK,width=3)
+        for dx in (-9,9): d.ellipse((hx+dx-3,hy+8,hx+dx+3,hy+18),fill=INK)
+    elif 'gold ring' in held:
+        d.ellipse((hx-30,hy-30,hx+30,hy+30),outline='#ffd778',width=13)
+        d.ellipse((hx-30,hy-30,hx+30,hy+30),outline='#b8862e',width=2)
+
 
 GUESTS={'grinch':guest_grinch,'santa':guest_santa,'elsa-anna':guest_sisters}
 def guest(d,x,y,t,annoyed=True,episode_id='grinch',pose='crossed',visual=None):

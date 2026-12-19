@@ -43,6 +43,8 @@ VISUAL_OVERRIDES = {
     'batman': {'accessory': 'pointed cowl ears cape bat emblem and yellow belt'},
 }
 
+HELD_PROPS = {'elf-shelf': 'report scroll white trim', 'kevin': 'paint can sweater pattern', 'buddy': 'syrup bottle collar belt', 'rudolph': 'bell collar spots', 'jack': 'pumpkin', 'frosty': 'broom coal buttons stick arms', 'krampus': 'bells fur trim', 'gingy': 'icing bag icing outline', 'cindy': 'invitation dress bow', 'sally': 'needle thread', 'vegeta': 'energy ball', 'gojo': 'candy bag high collar', 'itachi': 'crow', 'saitama': 'discount tag red gloves', 'luffy': 'meat', 'goku': 'dragon ball', 'naruto': 'ramen bowl jacket zipper', 'nezuko': 'wooden box kimono pattern', 'mikasa': 'toy blades jacket straps', 'nami': 'tangerine map', 'batman': 'batarang utility belt', 'spider-man': 'web ball', 'superman': 'trunks red boots', 'hulk': 'dumbbell muscles torn pants', 'iron-man': 'repulsor armor panels', 'wednesday': 'thing hand white collar', 'harley': 'mallet diamonds', 'raven': 'spell book gem belt', 'mario': 'mushroom white gloves', 'sonic': 'gold ring white gloves'}
+
 def load_episodes():
     episodes = []
     for i in (1, 2, 3):
@@ -57,6 +59,7 @@ def load_episodes():
         raise SystemExit('duplicate episode ids')
     for ep in episodes:
         ep.get('visual', {}).update(VISUAL_OVERRIDES.get(ep['id'], {}))
+        ep.get('visual', {})['held'] = HELD_PROPS.get(ep['id'], '')
         ep.setdefault('guest', ep['name'])
         ep.setdefault('continuity', 'Original alternate universe fan story. Original art, original script.')
         ep.setdefault('status', 'batch30_scripted')
