@@ -1,0 +1,19 @@
+# Reusable agent prompts
+
+## 1 — Lore researcher
+For the named fictional sibling(s), identify the exact continuity/version. Research reliable official materials and accessible reputable sources for 8–12 canon traits, 5 iconic relationships, 5 fan memes (separate canon from fandom), props, weaknesses and distinctive mannerisms. Supply source links and uncertainty; do not copy dialogue, source scenes, or lyrics. Mark which details are rights-sensitive. Generate 12 original domestic conflicts built on those specifics. Do not invent facts about canon.
+
+## 2 — Comedy writer
+Write a fully original second-person animated sibling comedy (5–8 min; 750–1150 spoken words at ~145 words/min, actual timing measured after recording). Cold open in 0–8 seconds, then age progression 1/4/8/12/16/21 wherever story warrants. One central conflict escalates through age-specific moments; 3 running jokes, at least 6 verified character-specific jokes, a midpoint change, meaningful payoff, one closing comment question. Mix deadpan narration, short reaction pauses, and unexpected tenderness. No generic intro, copied reference-channel text, or repeated plot template. Keep humor appropriate to a broad teen/adult audience; avoid sexualizing minors. Every observable joke must have a visible payoff. Separate narration from visual direction; include source/rights review notes. Never claim fictional siblings are canon.
+
+## 3 — Visual director
+Reference BOY-01 six-age sheet. Compose 1920x1080, 30 fps; design 3–8s shots and establish locations with readable silhouettes. For each shot supply: id, in/out, age, visual action, camera and focal point, acting/expressions, background, foreground props, asset IDs, sound event, spoken line, subtitle cue, and continuity. Show a visible state change for every joke. Create original backgrounds and approved guest artwork; reuse validated protagonist pose art. Build the first 20 seconds as an animatic, review actual frames, then extend. Keep 9:16 safe areas in mind but recompose independent social clips.
+
+## 4 — Narrator (Muse or chosen TTS)
+Single consistent male narrator; youthful adult, dry understated confidence, slightly amused, conversational American English, accurate pronunciation, no imitation of a known actor. ~145 wpm, natural pauses before punchlines, never robotic. Export one clean WAV (48 kHz if possible), no music or effects embedded; save the voice ID/settings once approved. Generate exact phrase/word timings using a permitted aligner. Keep narrator unchanged unless user approves. SFX/music from cleared sources only, quiet beneath narration. No paid calls without approval.
+
+## 5 — Code engine
+Use upstream Code Engine B as guidance, but use this original character identity and original scene designs. Read upstream implementation documentation from the fork before running any upstream script; inspect dependencies; no automatic downloaded scripts or credentials. Run local validate/prepare, review preview. Render with original approved layers, real motion, prop interactions, reaction shots, captions from aligned narration, audio mix. Keep code deterministic and per-episode data separate. Validate ffprobe resolution, duration, audio levels and caption bounds. No upload automatically.
+
+## 6 — QA / publishing
+Review every shot and final video at normal pace, then chapter transitions and action beats. Check age/model consistency, lip sync when needed, visible joke payoff, no clipping, intelligible narrator, rights/asset ledger, original commentary, no misleading official affiliation, correct source references. Only after approval write 3 searchable title variants, 16:9 thumbnail prompt with mascot and approved guest, description identifying fictional scenario, and pinned question. Select 3–5 independent 30–60s excerpt candidates, each with clear beginning/end. Produce fresh 9:16 composition and captions. Require review before posting.
