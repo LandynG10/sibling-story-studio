@@ -21,10 +21,12 @@ The full episode JSON has chapter-level timing, camera and visual direction. Pro
 - assets/character-bible.md: mascot identity, age variants and production art contract.
 - prompts/production.md: research, writing, directing, QA, thumbnail and social cut prompts.
 - episodes/grinch.json: 5–8 minute first-draft pilot and scene notes.
-- episodes/backlog.json: Christmas priority and evergreen idea bank, with specific joke hooks.
+- episodes/backlog.json: 42 Christmas and evergreen ideas with specific joke hooks.
+- episodes/seasonal-treatments.md: six additional detailed Christmas production treatments.
+- engine/briefs.py: generate all 42 episode-specific agent prompts via `python studio/engine/briefs.py`.
 - engine/produce.py: validate, prepare, render local preview.
 - tests/: deterministic schema, caption and timeline tests.
-- assets/mascot-reference.png: original age sheet distributed in the personal production bundle (not required by the rough procedural renderer).
+- assets/mascot-reference.png: original age sheet saved separately in the owner's ChatGPT Library as One boy, six ages.png (not required by the rough procedural renderer; keep the reference private unless the owner explicitly decides to publish it).
 
 ## Rights and editorial
 Named fictional siblings are concepts for original commentary/parody storytelling, not official licensed episodes. Existing-character likenesses, logos, source clips, music and voices may require rights; use cleared art and legal/rights review before commercial release. Santa and folklore-based original designs are a lower-risk starting point. The mascot art is original. Do not copy another channel's scripts, shot sequences, music or designs. Never claim the repo makes monetization automatic. Keep secrets and unreleased masters out of the public fork; make a separate private repository for confidential creative assets if desired.
