@@ -397,9 +397,19 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         for i,c in enumerate(['#e06a8a','#7fb8d8','#ffd778']):
             d.ellipse((x-10,torso_top+30+i*34,x+10,torso_top+50+i*34),fill=c,outline=INK,width=2)
         for dx in (-28,28): line(d,[(x+dx,torso_top+24),(x+dx,torso_top+118)],fill='#fff6ea',width=4)
-    if 'web pattern' in accessory:
-        for dx in range(-36,40,18): line(d,[(x+dx,torso_top+6),(x+dx,y-leg_h+4)],fill=INK,width=2)
-        for dy in range(24,140,24): line(d,[(x-torso_w+4,torso_top+dy),(x+torso_w-4,torso_top+dy)],fill=INK,width=2)
+    if 'web pattern' in accessory or 'radiating webs' in accessory:
+        # Radiating web lines from chest center over the whole top
+        for a in range(12):
+            import math as _m
+            line(d,[(x,torso_top+56),(x+_m.cos(a*0.52)*torso_w,torso_top+56+_m.sin(a*0.52)*96)],fill=INK,width=2)
+        for r in (22,42,64,88):
+            d.ellipse((x-r,torso_top+56-r*0.72,x+r,torso_top+56+r*0.72),outline=INK,width=2)
+        # Webs down both legs and boots
+        for side in (-1,1):
+            lx=x+side*26
+            for dy in range(14,150,22):
+                d.arc((lx-15,y-leg_h+dy-12,lx+15,y-leg_h+dy+12),0,180,fill=INK,width=2)
+            for dx in (-9,0,9): line(d,[(lx+dx,y-leg_h+4),(lx+dx,y-8)],fill=INK,width=2)
         d.ellipse((x-13,torso_top+42,x+13,torso_top+68),fill=INK)
         for a in range(8):
             import math as _m
@@ -472,9 +482,22 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         line(d,[(x,torso_top+70),(x,y-leg_h)],fill='#f2c14e',width=4)
     if 'muscles' in accessory:
         for side in (-1,1):
-            d.ellipse((x+side*(torso_w+8)-30,torso_top+16,x+side*(torso_w+8)+30,torso_top+82),fill=skin,outline=INK,width=4)
-        d.arc((x-34,torso_top+34,x+2,torso_top+82),300,80,fill='#3f7a42',width=4)
-        d.arc((x-2,torso_top+34,x+34,torso_top+82),100,240,fill='#3f7a42',width=4)
+            d.ellipse((x+side*(torso_w+8)-34,torso_top+12,x+side*(torso_w+8)+34,torso_top+92),fill=skin,outline=INK,width=4)
+            d.arc((x+side*(torso_w+8)-22,torso_top+30,x+side*(torso_w+8)+22,torso_top+78),300,90,fill='#3f7a42',width=4)
+        # Pecs
+        for side in (-1,1):
+            d.rounded_rectangle((x+side*38-34,torso_top+22,x+side*38+34,torso_top+64),radius=16,fill=skin,outline='#3f7a42',width=4)
+        # Six pack: three rows, two columns, shaded
+        for row in range(3):
+            for side in (-1,1):
+                ax=x+side*20; ay=torso_top+76+row*30
+                d.rounded_rectangle((ax-19,ay,ax+19,ay+26),radius=9,fill='#6fbf73',outline='#3f7a42',width=3)
+                d.arc((ax-14,ay+4,ax+14,ay+22),20,160,fill='#3f7a42',width=2)
+        line(d,[(x,torso_top+70),(x,torso_top+166)],fill='#3f7a42',width=4)
+        # Veins and traps
+        for side in (-1,1):
+            line(d,[(x+side*58,torso_top+18),(x+side*34,torso_top+44)],fill='#3f7a42',width=3)
+            line(d,[(x+side*(torso_w+2),torso_top+44),(x+side*(torso_w-14),torso_top+78)],fill='#3f7a42',width=3)
     if 'trunks' in accessory:
         d.rectangle((x-torso_w,y-leg_h-30,x+torso_w,y-leg_h+16),fill='#c1272d',outline=INK,width=3)
     if 'open vest' in accessory:
@@ -603,6 +626,33 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         d.polygon([(x-30,torso_top+8),(x+30,torso_top+8),(x+24,y-leg_h+20),(x-24,y-leg_h+20)],fill='#17171c',outline=INK,width=3)
         d.ellipse((x-12,torso_top+2,x+12,torso_top+26),fill='#dfba65',outline=INK,width=2)
         d.ellipse((x-6,torso_top+8,x+6,torso_top+20),fill='#c1272d')
+    # Texture layer: side shading and fabric folds on every outfit.
+    for dx in (-30,-12,14,30):
+        d.arc((x+dx-12,torso_top+96,x+dx+12,torso_top+150),20,160,fill='#8a94a6',width=3)
+    if 'red sweater' in accessory:
+        for dy in range(20,140,14):
+            for dx in range(-42,46,14): line(d,[(x+dx,torso_top+dy),(x+dx+7,torso_top+dy+8)],fill='#8e1f24',width=2)
+    if 'fur collar' in accessory:
+        for dx in range(-36,40,18): d.text((x+dx,torso_top+58),'✿',font=font(17),fill='#f2d8ae',anchor='mm')
+    if 'snowball' in accessory:
+        for dx,dy in [(-38,60),(28,84),(-18,118),(40,132)]:
+            d.text((x+dx,torso_top+dy),'✦',font=font(18),fill='#bfe0f2',anchor='mm')
+    if 'fur jagged' in accessory:
+        for dx in range(-46,50,13):
+            line(d,[(x+dx,torso_top+24),(x+dx-6,torso_top+74)],fill='#17110d',width=3)
+            line(d,[(x+dx,torso_top+70),(x+dx+6,torso_top+116)],fill='#17110d',width=3)
+    if 'kimono pattern' in accessory:
+        for dx in range(-36,42,24):
+            for dy in (34,58):
+                d.text((x+dx,torso_top+dy),'✿',font=font(16),fill='#ffffff',anchor='mm')
+    if 'armor panels' in accessory or 'shoulder guards' in accessory:
+        for dy in (18,48,78,108): line(d,[(x-torso_w+10,torso_top+dy),(x+torso_w-10,torso_top+dy)],fill='#8a94a6',width=3)
+    if 'overalls' in accessory:
+        d.rounded_rectangle((x-26,torso_top+78,x+26,torso_top+118),radius=8,outline='#dfba65',width=3)
+        for dx in (-40,40): line(d,[(x+dx,torso_top+50),(x+dx,y-leg_h)],fill='#dfba65',width=2)
+    if 'dress' in accessory or 'nightgown' in accessory:
+        for dx in range(-36,42,18):
+            for dy in (86,112): d.ellipse((x+dx-4,torso_top+dy,x+dx+4,torso_top+dy+8),fill='#ffffff')
     if 'gem belt' in accessory:
         d.rectangle((x-torso_w,y-leg_h-20,x+torso_w,y-leg_h+2),fill='#dfba65',outline=INK,width=3)
         for dx in (-30,0,30): d.ellipse((x+dx-8,y-leg_h-17,x+dx+8,y-leg_h-1),fill='#c1272d',outline=INK,width=2)
@@ -790,7 +840,7 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         d.arc((x-4,cy-head_r+8,x+22,cy-head_r+34),300,120,fill=hair,width=6)
     if 'widow peak' in accessory:
         d.polygon([(x-16,cy-head_r+18),(x,cy-head_r+42),(x+16,cy-head_r+18)],fill=hair,outline=INK,width=2)
-    if 'scar' in accessory:
+    if 'cheek scar' in accessory:
         line(d,[(x-28,cy+2),(x-16,cy+18)],fill='#c98a6a',width=3)
         line(d,[(x-28,cy+18),(x-16,cy+2)],fill='#c98a6a',width=3)
     if 'stitched smile' in accessory:
@@ -818,6 +868,12 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         for side in (-1,1):
             d.polygon([(x+side*34,cy-16),(x+side*6,cy-6),(x+side*10,cy+6),(x+side*32,cy-2)],fill='#fff')
             d.polygon([(x+side*30,cy-head_r+12),(x+side*38,cy-head_r-52),(x+side*12,cy-head_r+2)],fill='#17171c',outline=INK,width=3)
+    if 'radiating webs' in accessory:
+        for a in range(10):
+            import math as _m
+            line(d,[(x,cy+8),(x+_m.cos(a*0.63)*head_r,cy+8+_m.sin(a*0.63)*head_r)],fill=INK,width=2)
+        for r in (16,30,44):
+            d.ellipse((x-r,cy+8-r,x+r,cy+8+r),outline=INK,width=2)
     if 'teardrop lenses' in accessory:
         for side in (-1,1):
             d.polygon([(x+side*38,cy-22),(x+side*6,cy-14),(x+side*12,cy+18),(x+side*34,cy+10)],fill='#fff',outline=INK,width=4)
