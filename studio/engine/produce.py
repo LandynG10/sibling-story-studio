@@ -314,10 +314,43 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
     bob=math.sin(t*5)*3; y+=bob
     for side in (-1,1):
         stride=math.sin(t*7)*14*side if pose=='walk' else 0
-        d.rounded_rectangle((x+side*26-13+stride,y-leg_h,x+side*26+13+stride,y-16),radius=7,fill=bottom,outline=INK,width=4)
-        shoe='#c1272d' if 'red shoes' in accessory else '#f8e8c7'
-        d.rounded_rectangle((x+side*26-22+stride,y-20,x+side*26+24+stride,y),radius=8,fill=shoe,outline=INK,width=4)
-        if 'red shoes' in accessory: d.rectangle((x+side*26-22+stride,y-13,x+side*26+24+stride,y-7),fill='#fff')
+        lx=x+side*26+stride
+        if 'shorts' in accessory:
+            short_c='#3a5a8c' if 'blue shorts' in accessory else '#2456a6' if 'denim' in accessory else bottom
+            if 'split shorts' in accessory: short_c='#c1274d' if side<0 else '#2456a6'
+            d.rounded_rectangle((lx-17,y-leg_h,lx+17,y-leg_h+58),radius=8,fill=short_c,outline=INK,width=4)
+            d.rounded_rectangle((lx-12,y-leg_h+54,lx+12,y-16),radius=7,fill=skin,outline=INK,width=3)
+        elif 'torn pants' in accessory:
+            d.rounded_rectangle((lx-16,y-leg_h,lx+16,y-58),radius=7,fill=bottom,outline=INK,width=4)
+            for dx in (-14,-4,6):
+                d.polygon([(lx+dx,y-58),(lx+dx+9,y-58),(lx+dx+4,y-38)],fill=bottom,outline=INK,width=2)
+            d.rounded_rectangle((lx-13,y-52,lx+13,y-14),radius=7,fill=skin,outline=INK,width=3)
+        else:
+            d.rounded_rectangle((lx-14,y-leg_h,lx+14,y-16),radius=7,fill=bottom,outline=INK,width=4)
+            if 'pinstripe pants' in accessory:
+                for dx in (-8,0,8): line(d,[(lx+dx,y-leg_h+6),(lx+dx,y-20)],fill='#f5f0e6',width=2)
+            if 'leg wraps' in accessory:
+                for yy in range(int(y-86),int(y-18),16): line(d,[(lx-14,yy),(lx+14,yy+8)],fill='#f2ead8',width=5)
+        if 'boots' in accessory:
+            boot_c='#c1272d' if 'red boots' in accessory else '#2456c8' if 'blue boots' in accessory else '#f5f0e6' if 'white boots' in accessory else '#dfba65' if 'gold boots' in accessory else '#6b4423' if 'brown boots' in accessory else INK
+            d.rounded_rectangle((lx-16,y-58,lx+16,y-8),radius=8,fill=boot_c,outline=INK,width=3)
+            d.rounded_rectangle((lx-22,y-20,lx+26,y),radius=8,fill=boot_c,outline=INK,width=4)
+        elif 'hooves' in accessory:
+            d.rounded_rectangle((lx-18,y-24,lx+20,y),radius=7,fill='#3a2a22',outline=INK,width=3)
+            line(d,[(lx+1,y-24),(lx+1,y-2)],fill='#f2ead8',width=3)
+        elif 'bare feet' in accessory:
+            d.rounded_rectangle((lx-20,y-18,lx+26,y),radius=9,fill=skin,outline=INK,width=3)
+            for dx in (8,16,24): d.ellipse((lx+dx-5,y-10,lx+dx+5,y),fill=skin,outline=INK,width=2)
+        elif 'sandals' in accessory:
+            d.rounded_rectangle((lx-20,y-14,lx+26,y),radius=6,fill='#8e5a32',outline=INK,width=3)
+            line(d,[(lx-12,y-14),(lx+8,y-30)],fill='#5a3a22',width=5)
+            line(d,[(lx+18,y-14),(lx+2,y-30)],fill='#5a3a22',width=5)
+        else:
+            shoe='#c1272d' if 'red shoes' in accessory or 'pink shoes' in accessory else '#6b4423' if 'brown shoes' in accessory else INK if 'black shoes' in accessory else '#fff6ea' if 'icing shoes' in accessory else '#f8e8c7'
+            d.rounded_rectangle((lx-22,y-20,lx+26,y),radius=8,fill=shoe,outline=INK,width=4)
+            if 'red shoes' in accessory: d.rectangle((lx-22,y-13,lx+26,y-7),fill='#fff')
+            if 'curl shoes' in accessory:
+                d.arc((lx+8,y-42,lx+38,y-12),300,120,fill=shoe,width=8)
     torso_top=y-leg_h-150
     if 'cape' in accessory or 'cloak' in accessory:
         cape_color='#f5f0e6' if 'white cape' in accessory else '#c1272d' if 'red cape' in accessory else bottom
@@ -425,6 +458,34 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         d.arc((x-2,torso_top+34,x+34,torso_top+82),100,240,fill='#3f7a42',width=4)
     if 'trunks' in accessory:
         d.rectangle((x-torso_w,y-leg_h-30,x+torso_w,y-leg_h+16),fill='#c1272d',outline=INK,width=3)
+    if 'open vest' in accessory:
+        d.polygon([(x-24,torso_top+8),(x+24,torso_top+8),(x+14,y-leg_h-6),(x-14,y-leg_h-6)],fill=skin,outline=INK,width=3)
+        line(d,[(x-8,torso_top+52),(x+10,torso_top+70)],fill='#c98a6a',width=4)
+        line(d,[(x+10,torso_top+52),(x-8,torso_top+70)],fill='#c98a6a',width=4)
+    if 'blue undershirt' in accessory:
+        d.polygon([(x-30,torso_top+4),(x+30,torso_top+4),(x,y-leg_h-34)],fill='#2456c8',outline=INK,width=3)
+    if 'blue shoulders' in accessory:
+        for side in (-1,1):
+            d.rounded_rectangle((x+side*torso_w-(34 if side>0 else 0),torso_top,x+side*torso_w+(0 if side>0 else 34),torso_top+58),radius=12,fill='#2456c8',outline=INK,width=3)
+    if 'white apron' in accessory:
+        d.rounded_rectangle((x-30,torso_top+52,x+30,y-leg_h+8),radius=12,fill='#fff6ea',outline=INK,width=3)
+        line(d,[(x-30,torso_top+52),(x+30,torso_top+52)],fill='#e8a7bf',width=6)
+    if 'patchwork skirt' in accessory:
+        for i,c in enumerate(['#c98aa0','#7fb8a0','#dfba65','#8a6bb8']):
+            d.polygon([(x-torso_w+i*27,torso_top+104),(x-torso_w+(i+1)*27,torso_top+104),(x-torso_w+(i+1)*30,y-leg_h+22),(x-torso_w+i*30-8,y-leg_h+22)],fill=c,outline=INK,width=2)
+    if 'uniform buttons' in accessory or 'dress buttons' in accessory:
+        for dy in (34,64,94): d.ellipse((x-6,torso_top+dy,x+6,torso_top+dy+12),fill='#ffd778',outline=INK,width=2)
+    if 'cream belly' in accessory:
+        d.ellipse((x-30,torso_top+40,x+30,torso_top+124),fill='#f2d8ae',outline=INK,width=3)
+    if 'chain' in accessory:
+        for i in range(7):
+            cx=x-42+i*14; cy2=torso_top+34+abs(i-3)*7
+            d.ellipse((cx-7,cy2-7,cx+7,cy2+7),outline='#8a94a6',width=3)
+    if 'cloak hem' in accessory or 'cloak dress' in accessory:
+        d.polygon([(x-torso_w,torso_top+96),(x+torso_w,torso_top+96),(x+torso_w+16,y-leg_h+30),(x-torso_w-16,y-leg_h+30)],fill=bottom,outline=INK,width=3)
+    if 'black belt' in accessory:
+        d.rectangle((x-torso_w,y-leg_h-22,x+torso_w,y-leg_h+2),fill=INK,outline=INK,width=2)
+        d.rectangle((x-14,y-leg_h-20,x+14,y-leg_h),fill=None,outline='#ffd778',width=4)
     if 'gem belt' in accessory:
         d.rectangle((x-torso_w,y-leg_h-20,x+torso_w,y-leg_h+2),fill='#dfba65',outline=INK,width=3)
         for dx in (-30,0,30): d.ellipse((x+dx-8,y-leg_h-17,x+dx+8,y-leg_h-1),fill='#c1272d',outline=INK,width=2)
@@ -458,9 +519,16 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
         elbow=((shoulder[0]+hand[0])/2+side*10,(shoulder[1]+hand[1])/2+16)
         line(d,[shoulder,elbow,hand],fill=top,width=30)
         line(d,[shoulder,elbow,hand],width=3)
-        glove='#c1272d' if 'red gloves' in accessory else '#fff6ea' if 'white gloves' in accessory else skin
+        glove='#c1272d' if 'red gloves' in accessory else '#fff6ea' if 'white gloves' in accessory else INK if 'black gloves' in accessory else skin
         d.ellipse((hand[0]-13,hand[1]-13,hand[0]+13,hand[1]+13),fill=glove,outline=INK,width=3)
         hands.append(hand)
+        if 'wristbands' in accessory:
+            d.ellipse((hand[0]-16,hand[1]-16,hand[0]+16,hand[1]+16),outline='#2456c8',width=7)
+        if 'shoulder tattoo' in accessory and side<0:
+            d.text((shoulder[0],shoulder[1]+18),'✿',font=font(26),fill='#2456a6',anchor='mm')
+        if 'stick arms' in accessory:
+            line(d,[shoulder,elbow,hand],fill='#6b4423',width=7)
+            for a in (-18,0,18): line(d,[hand,(hand[0]+a,hand[1]-22)],fill='#6b4423',width=4)
     if pose=='scarf' or 'scarf' in accessory:
         d.rounded_rectangle((x-58,torso_top-22,x+58,torso_top+34),radius=24,fill='#e8dcc0',outline=INK,width=4)
     cy=torso_top-head_r+8
@@ -685,6 +753,8 @@ def guest_generic(d,x,y,t,visual,pose='soft'):
             line(d,[(hx,hy+30),(hx+a,hy-52)],fill='#c8d4dc',width=8)
             line(d,[(hx,hy+30),(hx-a//3,hy+48)],fill='#3a2a22',width=7)
     elif 'tangerine' in held:
+        line(d,[(hx+30,hy-86),(hx+30,hy+72)],fill='#3a7a8c',width=9)
+        d.ellipse((hx+16,hy-104,hx+44,hy-76),fill='#7fb8d8',outline=INK,width=3)
         d.ellipse((hx-26,hy-20,hx+26,hy+32),fill='#e8872e',outline=INK,width=3)
         d.ellipse((hx-4,hy-38,hx+24,hy-18),fill='#3f8a4f',outline=INK,width=2)
     elif 'batarang' in held:
