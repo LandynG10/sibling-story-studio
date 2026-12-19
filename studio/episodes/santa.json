@@ -6,7 +6,7 @@
   "status": "first_draft",
   "target_seconds": 315,
   "rights_status": "pending_review",
-  "voice": "studio-narrator-v1 (Muse or approved external WAV)",
+  "voice": "adam (kokoro am_adam, speed 0.88)",
   "chapters": [
     {
       "age": 1,

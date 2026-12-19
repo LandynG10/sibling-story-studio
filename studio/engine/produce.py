@@ -54,7 +54,7 @@ def prepare(ep,out):
     (out/'narration.txt').write_text('\n\n'.join(c['narration'] for c in ep['chapters'])+'\n')
     (out/'estimated.srt').write_text('\n\n'.join(f'{i}\n{stamp(a)} --> {stamp(b)}\n{t}' for i,(a,b,t) in enumerate(cues(ep),1))+'\n')
     (out/'shot-plan.json').write_text(json.dumps([dict(c,start=a,end=b) for a,b,c in timeline(ep)],indent=2))
-    (out/'voice-handoff.txt').write_text('Use a single youthful adult male dry comic narrator. Export narration-only WAV from Muse; no embedded music. This SRT is approximate. Align to the actual voice, adjust chapter and shot lengths, then render.\n')
+    (out/'voice-handoff.txt').write_text('Narrator is Adam: Kokoro am_adam at speed 0.88 via studio/engine/narrator.py against the local Kokoro server. It writes adam-narration.wav, timing.json, adam.srt and episode-retimed.json. Render the retimed episode with --audio adam-narration.wav. This estimated SRT is approximate until Adam timing replaces it.\n')
     (out/'report.json').write_text(json.dumps(validate(ep),indent=2))
 
 def line(d,pts,fill=INK,width=4):
