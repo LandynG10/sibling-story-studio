@@ -3,13 +3,15 @@
 Locked narrator: Adam, Kokoro local voice am_adam, speed 0.88.
 Runs against the local Kokoro server on the owner's MacBook
 (http://127.0.0.1:8880/v1), the same setup as the Elge trial reel
-factory. Zero cloud calls. Voice first, timeline second, render third:
+factory, or directly from local Kokoro ONNX model files with
+--model and --voices. Zero cloud calls either way. Voice first, timeline second, render third:
 this step measures real chapter durations from Adam's audio, writes
 timing.json, rebuilds captions from measured timing, and emits a
 retimed episode JSON whose chapter seconds match the voice, ready for
 produce.py render --audio.
 """
 import argparse
+import io
 import json
 import pathlib
 import subprocess
@@ -48,6 +50,39 @@ def synth(text, base_url=DEFAULT_BASE_URL, voice=VOICE, speed=SPEED, opener=None
             "Start it on the MacBook first (trial reel factory setup, "
             "Kokoro on 127.0.0.1:8880), then rerun. No silent fallback."
         ) from exc
+
+
+def local_synth_fn(model_path, voices_path):
+    """Direct Kokoro ONNX synthesis, no server needed.
+
+    Same locked Adam voice and speed. Use when the model files are on
+    disk but the FastAPI server is not running, for example in the
+    Dash workspace. Requires the kokoro_onnx package in that Python.
+    """
+    try:
+        from kokoro_onnx import Kokoro
+    except ImportError as exc:
+        raise RuntimeError(
+            "kokoro_onnx is not installed in this Python. Run with the "
+            "Kokoro venv Python or start the local Kokoro server instead."
+        ) from exc
+    import numpy as np
+    kokoro = Kokoro(str(model_path), str(voices_path))
+
+    def synth_local(text, base_url=None, voice=VOICE, speed=SPEED, opener=None):
+        samples, sample_rate = kokoro.create(
+            text, voice=voice, speed=speed, lang="en-us")
+        pcm = np.clip(samples, -1.0, 1.0)
+        pcm = (pcm * 32767).astype("<i2")
+        buf = io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(int(sample_rate))
+            w.writeframes(pcm.tobytes())
+        return buf.getvalue()
+
+    return synth_local
 
 
 def wav_seconds(path):
@@ -98,7 +133,7 @@ def concat_wavs(parts, dest, pause_seconds=PAUSE_SECONDS):
     return dest
 
 
-def narrate(episode, out, base_url=DEFAULT_BASE_URL, voice=VOICE, speed=SPEED, opener=None):
+def narrate(episode, out, base_url=DEFAULT_BASE_URL, voice=VOICE, speed=SPEED, opener=None, synth_fn=None):
     out = pathlib.Path(out)
     chapter_dir = out / "adam-chapters"
     chapter_dir.mkdir(parents=True, exist_ok=True)
@@ -107,7 +142,7 @@ def narrate(episode, out, base_url=DEFAULT_BASE_URL, voice=VOICE, speed=SPEED, o
     cursor = 0.0
     for i, chapter in enumerate(episode["chapters"]):
         part = chapter_dir / f"chapter-{i:02d}-age-{chapter['age']}.wav"
-        part.write_bytes(synth(chapter["narration"], base_url, voice, speed, opener))
+        part.write_bytes((synth_fn or synth)(chapter["narration"], base_url, voice, speed, opener))
         seconds = wav_seconds(part)
         timing.append({
             "index": i,
@@ -152,9 +187,14 @@ def main():
     p.add_argument("--base-url", default=DEFAULT_BASE_URL)
     p.add_argument("--voice", default=VOICE)
     p.add_argument("--speed", type=float, default=SPEED)
+    p.add_argument("--model", help="Kokoro ONNX model path for direct local synthesis")
+    p.add_argument("--voices", help="Kokoro voices bin path for direct local synthesis")
     a = p.parse_args()
+    if bool(a.model) != bool(a.voices):
+        p.error("--model and --voices must be passed together")
     episode = json.loads(pathlib.Path(a.episode).read_text())
-    print(json.dumps(narrate(episode, a.out, a.base_url, a.voice, a.speed), indent=2))
+    synth_fn = local_synth_fn(a.model, a.voices) if a.model else None
+    print(json.dumps(narrate(episode, a.out, a.base_url, a.voice, a.speed, synth_fn=synth_fn), indent=2))
     print("Next: python studio/engine/produce.py render "
           f"{a.out}/episode-retimed.json --out {a.out} --audio {a.out}/adam-narration.wav")
 
