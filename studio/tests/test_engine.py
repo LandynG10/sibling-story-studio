@@ -40,6 +40,13 @@ class Engine(unittest.TestCase):
             text=(ROOT/'briefs'/f'{name}-acting-brief.md').read_text()
             self.assertIn('acting',text.lower())
             self.assertIn('static',text.lower())
+    def test_narration_names_character_not_your_brother(self):
+        for name in ('grinch','santa','elsa-anna'):
+            ep=json.loads((ROOT/'episodes'/f'{name}.json').read_text())
+            text=' '.join(c['narration'] for c in ep['chapters']).lower()
+            self.assertNotIn('your brother',text,name)
+            self.assertNotIn('your sister',text,name)
+            self.assertNotIn('your sibling',text,name)
     def test_backlog_unique(self):
         b=json.loads((ROOT/'episodes/backlog.json').read_text()); ids=[x['id'] for x in b['episodes']]
         self.assertEqual(len(ids),len(set(ids))); self.assertTrue(set(b['seasonal_release_order'])<=set(ids))

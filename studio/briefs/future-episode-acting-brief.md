@@ -31,6 +31,15 @@ Characters act the line out. Nobody just stands there while narration happens.
 10. Save an acting brief beside every episode script. Future episodes inherit
     this brief automatically. No static standing scenes.
 
+## Naming rule
+
+Narration says the character name, the Grinch, Santa, Elsa, Anna, instead of
+your brother or your sister. Repeat the name at sentence starts and key beats
+instead of leaning on he, she, or they, so the viewer always knows who is
+acting and stays engaged. The premise can live in the title and hook. Inside
+the story, names carry it. Closing vote asks who should be in your family in
+the next timeline.
+
 ## Beat format
 
 Boy pose and expression | guest pose | pet pose | prop | extra figure |

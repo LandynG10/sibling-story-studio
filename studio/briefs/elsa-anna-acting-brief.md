@@ -2,6 +2,7 @@
 
 Saved December 18, 2026. Every narration sentence has a visible acting beat.
 Characters move and react to the line being spoken. No static standing scenes.
+Narration names the character, never your brother or your sister, so the viewer stays engaged.
 
 ## Chapter 1: age 1, nursery
 Chapter action: Baby reaches for milk; ice forms on bottle; Anna tries warm blanket.
@@ -14,7 +15,7 @@ Chapter action: Baby reaches for milk; ice forms on bottle; Anna tries warm blan
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: One of them is so excited to have a brother that she has planned eightee.
 4. You live in Arendelle.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: The other accidentally turns your bottle into a popsicle..
-5. Your sisters are Elsa and Anna.
+5. You just got Elsa and Anna.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: You live in Arendelle..
 6. You don't understand royal politics, but you do understand that lunch is currently frozen solid.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: You don't understand royal politics, but you do understand that lunch is.
@@ -170,25 +171,25 @@ Chapter action: Boy eats cereal; Elsa chills orange juice only; Anna passes past
 
 1. Your cereal is a normal temperature.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: Your cereal is a normal temperature..
-2. Your sisters are beside you, arguing gently about which pastry is best.
-   Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: Your sisters are beside you, arguing gently about which pastry is best..
+2. Elsa and Anna are beside you, arguing gently about which pastry is best.
+   Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: Elsa and Anna are beside you, arguing gently about which pastry is best..
 3. You realize that the best part about growing up with them wasn't living in a castle or having magical snow days.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: You realize that the best part about growing up with them wasn't living .
 4. It was learning that being loved doesn't mean you have to be in charge of everyone else's happiness.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: You realize that the best part about growing up with them wasn't living .
-5. You can be the brother.
+5. You can just be yourself.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: It was learning that being loved doesn't mean you have to be in charge o.
-6. You can let them be the sisters.
-   Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: It was learning that being loved doesn't mean you have to be in charge o.
+6. Elsa and Anna can carry the royal stuff.
+   Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: You can just be yourself..
 7. You can even eat breakfast without a royal planning committee.
-   Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: You can let them be the sisters..
+   Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: Elsa and Anna can carry the royal stuff..
 8. Then Elsa asks if you'd like an ice cube in your juice.
    Beat: boy carry (happy), guest cocoa, pet idle, prop cookie, extra none, camera two. Action: You can even eat breakfast without a royal planning committee..
 9. You carefully cover the cereal bowl with your hand.
    Beat: boy point (happy), guest point, pet idle, prop cookie, extra none, camera two. Action: Then Elsa asks if you'd like an ice cube in your juice..
 10. Some childhood lessons never leave you.
    Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera two. Action: You carefully cover the cereal bowl with your hand..
-11. Which siblings should be next?
-   Beat: boy walk (happy), guest walk, pet idle, prop cookie, extra none, camera two. Action: Some childhood lessons never leave you..
+11. Who should be in your family in the next timeline?
+   Beat: boy present (happy), guest soft, pet idle, prop cookie, extra none, camera boy. Action: Who should be in your family in the next timeline?.
 
 Total sentence beats: 80.
