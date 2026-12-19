@@ -27,6 +27,22 @@ from acting_briefs import episode_brief  # noqa: E402
 from PIL import Image, ImageDraw  # noqa: E402
 
 
+VISUAL_OVERRIDES = {
+    'kevin': {'hair_style': 'swoop'}, 'buddy': {'hair_style': 'curly'},
+    'harley': {'hair_style': 'pigtails'},
+    'mario': {'accessory': 'red cap big mustache blue overalls'},
+    'sonic': {'accessory': 'blue quills tan belly red shoes and gold rings'},
+    'superman': {'accessory': 'red cape chest shield and hair curl'},
+    'batman': {'accessory': 'pointed cowl ears cape chest emblem and yellow belt'},
+    'goku': {'accessory': 'blue belt wristbands and chest symbol'},
+    'vegeta': {'accessory': 'white gloves gold chest armor and widow peak'},
+    'luffy': {'accessory': 'straw hat with red band and scar'},
+    'cindy': {'accessory': 'red bow tall Who hair and pink dress'},
+    'raven': {'accessory': 'purple hood cloak and red forehead gem'},
+    'superman': {'hair_style': 'swoop'},
+    'batman': {'accessory': 'pointed cowl ears cape bat emblem and yellow belt'},
+}
+
 def load_episodes():
     episodes = []
     for i in (1, 2, 3):
@@ -40,6 +56,7 @@ def load_episodes():
     if len(set(ids)) != 30:
         raise SystemExit('duplicate episode ids')
     for ep in episodes:
+        ep.get('visual', {}).update(VISUAL_OVERRIDES.get(ep['id'], {}))
         ep.setdefault('guest', ep['name'])
         ep.setdefault('continuity', 'Original alternate universe fan story. Original art, original script.')
         ep.setdefault('status', 'batch30_scripted')
