@@ -1,0 +1,36 @@
+# Sibling Story Studio — production workspace
+
+An original animated comedy anthology. One boy, one narrator, alternate sibling timelines. The development name is provisional; no channel has been published. Upstream: [Stickman Video Director](https://github.com/doorlessai/stickman-video-director), MIT. We retain upstream unchanged and add our own independent pipeline here.
+
+## Start
+Python 3.10+, Pillow, FFmpeg, FFprobe. Install Pillow from the official PyPI package if needed. No generative-video API, account, or secret is needed for the local animatic. From repo root:
+
+```bash
+python -m pip install -r studio/requirements.txt
+python studio/engine/produce.py validate studio/episodes/grinch.json
+python studio/engine/produce.py prepare studio/episodes/grinch.json --out studio/build/grinch
+python studio/engine/produce.py render studio/episodes/grinch.json --out studio/build/grinch --preview 20
+python -m unittest discover -s studio/tests
+```
+
+The preview is a rough, deliberately silent animation/blocking test (not a publication-ready episode). Use `--audio path/to/muse-narration.wav` to mux a narration track only when its duration matches the episode timeline (or preview length). Use prepared narration.txt in Muse; export one consistent voice; obtain word-level timing and revise the shot schedule before doing a full final render. The renderer creates an MP4 and an SRT; approximate caption timing is explicitly not word-aligned. For production, extend the scene art/rig with individually staged action, use the upstream Code Engine B, and QA actual audio, motion and continuity before release.
+
+The full episode JSON has chapter-level timing, camera and visual direction. Production requires splitting chapters into ~3–8-second shots, a final voice recording, licensed/cleared character artwork and music, and reviewing each shot. No auto-publishing, paid API calls or rights clearance is claimed.
+
+## Contents
+- assets/character-bible.md: mascot identity, age variants and production art contract.
+- prompts/production.md: research, writing, directing, QA, thumbnail and social cut prompts.
+- episodes/grinch.json: 5–8 minute first-draft pilot and scene notes.
+- episodes/backlog.json: Christmas priority and evergreen idea bank, with specific joke hooks.
+- engine/produce.py: validate, prepare, render local preview.
+- tests/: deterministic schema, caption and timeline tests.
+- assets/mascot-reference.png: original age sheet distributed in the personal production bundle (not required by the rough procedural renderer).
+
+## Rights and editorial
+Named fictional siblings are concepts for original commentary/parody storytelling, not official licensed episodes. Existing-character likenesses, logos, source clips, music and voices may require rights; use cleared art and legal/rights review before commercial release. Santa and folklore-based original designs are a lower-risk starting point. The mascot art is original. Do not copy another channel's scripts, shot sequences, music or designs. Never claim the repo makes monetization automatic. Keep secrets and unreleased masters out of the public fork; make a separate private repository for confidential creative assets if desired.
+
+## Milestones
+1. Validate a 20-second animatic and consistent voice.
+2. Finish pilot art/poses/action, research/rights checks and full narrated cut.
+3. Batch seasonal scripts using the same mascot, but individually directed visual jokes.
+4. Extract motivated 9:16 scenes with recomposed framing; never simply crop away a character.
